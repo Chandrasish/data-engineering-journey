@@ -1,3 +1,4 @@
+from datetime import datetime as dt
 import os
 import pandas as pd
 import numpy as np
@@ -12,7 +13,12 @@ def clean(from_path, to_path, columns):
 
     df['FTHG'] = pd.to_numeric(df['FTHG'], errors='coerce').astype('Int64')
     df['FTAG'] = pd.to_numeric(df['FTAG'], errors='coerce').astype('Int64')
-    df['Date'] = pd.to_datetime(df['Date'], dayfirst=True, format='mixed', errors='coerce').dt.date
+    date_str = df['Date'].astype(str).str.strip()
+    iso_mask = date_str.str.match(r'^\d{4}-\d{2}-\d{2}$')
+    parsed_dates = pd.Series(pd.NaT, index=df.index, dtype='datetime64[ns]')
+    parsed_dates.loc[iso_mask] = pd.to_datetime(date_str.loc[iso_mask], format='%Y-%m-%d', errors='coerce')
+    parsed_dates.loc[~iso_mask] = pd.to_datetime(date_str.loc[~iso_mask], dayfirst=True, format='mixed', errors='coerce')
+    df['Date'] = parsed_dates.dt.date
 
     head = os.path.dirname(to_path)
     if head and not os.path.exists(head):
