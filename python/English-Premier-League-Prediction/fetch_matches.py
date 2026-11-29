@@ -1,8 +1,8 @@
+from io import BytesIO
 import os
 import pandas as pd
 import requests
 import numpy as np
-from datetime import datetime
 
 try:
     from dotenv import load_dotenv, find_dotenv
@@ -21,10 +21,12 @@ def convert_team_name(team):
         'Burnley FC': 'Burnley',
         'Cardiff City FC': 'Cardiff',
         'Chelsea FC': 'Chelsea',
+        'Coventry City FC': 'Coventry',
         'Crystal Palace FC': 'Crystal Palace',
         'Everton FC': 'Everton',
         'Fulham FC': 'Fulham',
         'Huddersfield Town AFC': 'Huddersfield',
+        'Hull City AFC': 'Hull',
         'Ipswich Town FC': 'Ipswich',
         'Leeds United FC': 'Leeds',
         'Leicester City FC': 'Leicester',
@@ -32,6 +34,7 @@ def convert_team_name(team):
         'Luton Town FC': 'Luton',
         'Manchester City FC': 'Man City',
         'Manchester United FC': 'Man United',
+        'Middlesbrough FC': 'Middlesbrough',
         'Newcastle United FC': 'Newcastle',
         'Norwich City FC': 'Norwich City',
         'Nottingham Forest FC': "Nott'm Forest",
@@ -55,24 +58,28 @@ def get_fixtures(raw_data_path, year_from, year_to):
     def format_file_path(year):
         return os.path.join(raw_data_path, f'{year}-{year + 1}.csv')
 
-    for year in range(year_from, year_to + 1):
-        url = format_api_url(year)
-        file_path = format_file_path(year)
-        try:
-            needs_refresh = not os.path.exists(file_path) or year > year_to - 2
-            if not needs_refresh and os.path.exists(file_path):
-                existing_df = pd.read_csv(file_path)
-                if 'Date' in existing_df.columns:
-                    existing_df = existing_df[existing_df['Date'].notna()]
-                if 'FTR' in existing_df.columns and existing_df['FTR'].isna().any():
-                    needs_refresh = True
-            if needs_refresh:
-                df = pd.read_csv(url)
-                df.to_csv(file_path, index=False)
-                print(f'Saved fixtures for {year}-{year + 1}...')
-        except Exception as exc:
-            print(f'Failed to save fixtures for {year}-{year + 1}: {exc}')
-            continue
+    with requests.Session() as session:
+        session.headers.update({'User-Agent': 'EPL-Predictor/1.0'})
+        for year in range(year_from, year_to + 1):
+            url = format_api_url(year)
+            file_path = format_file_path(year)
+            try:
+                needs_refresh = not os.path.exists(file_path) or year > year_to - 2
+                if not needs_refresh and os.path.exists(file_path):
+                    existing_df = pd.read_csv(file_path)
+                    if 'Date' in existing_df.columns:
+                        existing_df = existing_df[existing_df['Date'].notna()]
+                    if 'FTR' in existing_df.columns and existing_df['FTR'].isna().any():
+                        needs_refresh = True
+                if needs_refresh:
+                    resp = session.get(url, timeout=15)
+                    resp.raise_for_status()
+                    df = pd.read_csv(BytesIO(resp.content))
+                    df.to_csv(file_path, index=False)
+                    print(f'Saved fixtures for {year}-{year + 1}...')
+            except Exception as exc:
+                print(f'Failed to save fixtures for {year}-{year + 1}: {exc}')
+                continue
 
 
 def get_current_fixtures(raw_data_current_path):

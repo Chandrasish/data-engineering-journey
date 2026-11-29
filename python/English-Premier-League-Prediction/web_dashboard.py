@@ -1,5 +1,5 @@
 from run_pipeline import magic
-from flask import Flask, request, Response, render_template_string
+from flask import Flask, request, Response
 import sqlite3
 import json
 import threading
@@ -438,9 +438,7 @@ def index():
     </body>
     </html>
     """
-    response = Response(render_template_string(html), mimetype='text/html')
-    response.headers['Access-Control-Allow-Origin'] = '*'
-    return response
+    return Response(html, mimetype='text/html')
 
 
 def _run_refresh():
@@ -452,27 +450,34 @@ def _run_refresh():
             _refresh_running = False
 
 
+def _query_rows(query, params=()):
+    try:
+        with sqlite3.connect(database_path) as conn:
+            cur = conn.cursor()
+            cur.execute(query, params)
+            rows = cur.fetchall()
+            columns = [x[0] for x in cur.description]
+        return columns, rows
+    except sqlite3.OperationalError:
+        return [], []
+
+
 @app.route('/refresh')
 def start_new_prediction():
     global _refresh_running
     with _refresh_lock:
         if _refresh_running:
-            return _json_response("Refresh already in progress.", status=409)
+            return Response(json.dumps("Refresh already in progress."), status=409, mimetype='application/json')
         _refresh_running = True
 
     t = threading.Thread(target=_run_refresh, daemon=True)
     t.start()
-    return _json_response("Process started.")
+    return Response(json.dumps("Process started."), status=200, mimetype='application/json')
 
 
 @app.route('/rankings')
 def rankings():
-    with sqlite3.connect(database_path) as conn:
-        cur = conn.cursor()
-        cur.execute('SELECT * FROM prediction_rankings')
-        rankings_raw = cur.fetchall()
-        columns = [x[0] for x in cur.description]
-
+    columns, rankings_raw = _query_rows('SELECT * FROM prediction_rankings')
     rankings_list = [
         dict(zip(columns[1:], ranking[1:]))
         for ranking in rankings_raw
@@ -482,12 +487,7 @@ def rankings():
 
 @app.route('/summary')
 def summary():
-    with sqlite3.connect(database_path) as conn:
-        cur = conn.cursor()
-        cur.execute('SELECT * FROM summary')
-        rows = cur.fetchall()
-        columns = [x[0] for x in cur.description]
-
+    columns, rows = _query_rows('SELECT * FROM summary')
     summary_dict = dict(zip(columns, rows[0])) if rows else {}
     return _json_response(summary_dict)
 
@@ -514,12 +514,7 @@ def _build_team_filter(req_params_raw):
 def predictions():
     clause, params = _build_team_filter(request.data)
     query = 'SELECT * FROM prediction_results' + (f' WHERE{clause}' if clause else '')
-
-    with sqlite3.connect(database_path) as conn:
-        cur = conn.cursor()
-        cur.execute(query, params)
-        predictions_raw = cur.fetchall()
-        columns = [x[0] for x in cur.description]
+    columns, predictions_raw = _query_rows(query, params)
 
     predictions_list = [
         dict(zip(columns[1:], prediction[1:]))
@@ -534,12 +529,7 @@ def previous_results():
     season_start = datetime.datetime(CURRENT_YEAR, 7, 1).date().strftime('%Y-%m-%d')
     clause, params = _build_team_filter(request.data)
     query = 'SELECT * FROM previous_results WHERE Date > ? AND Date <= ?' + (f' AND{clause}' if clause else '')
-
-    with sqlite3.connect(database_path) as conn:
-        cur = conn.cursor()
-        cur.execute(query, [season_start, today] + params)
-        previous_results_raw = cur.fetchall()
-        columns = [x[0] for x in cur.description]
+    columns, previous_results_raw = _query_rows(query, [season_start, today] + params)
 
     results_list = [
         dict(zip(columns[1:], result[1:]))

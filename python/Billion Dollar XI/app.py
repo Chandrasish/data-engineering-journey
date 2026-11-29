@@ -94,6 +94,16 @@ class GameServerHandler(http.server.SimpleHTTPRequestHandler):
             self.send_header("Cache-Control", "no-store, no-cache, must-revalidate")
             self.send_header("Pragma", "no-cache")
 
+    def _serve_static_file(self, file_path, content_type):
+        with open(file_path, "rb") as f:
+            content = f.read()
+        self.send_response(200)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(content)))
+        self._send_security_headers()
+        self.end_headers()
+        self.wfile.write(content)
+
     def do_HEAD(self):
         # Deny default SimpleHTTPRequestHandler directory scanning on HEAD requests
         self.do_GET()
@@ -124,49 +134,19 @@ class GameServerHandler(http.server.SimpleHTTPRequestHandler):
             self.wfile.write(b'{"status":"ok"}')
             return
 
-        if path == "/api/shutdown":
-            self.send_response(200)
-            self.send_header("Content-Type", "application/json")
-            self._send_security_headers(is_api=True)
-            self.end_headers()
-            self.wfile.write(b'{"status":"shutting_down"}')
-            schedule_shutdown()
-            return
-
         if path in ("/", "/index.html"):
             last_ping = time.time()
-            with open(BASE_DIR / "index.html", "rb") as f:
-                content = f.read()
-            self.send_response(200)
-            self.send_header("Content-Type", "text/html; charset=utf-8")
-            self.send_header("Content-Length", str(len(content)))
-            self._send_security_headers()
-            self.end_headers()
-            self.wfile.write(content)
+            self._serve_static_file(BASE_DIR / "index.html", "text/html; charset=utf-8")
             return
 
         if path == "/styles.css":
-            with open(BASE_DIR / "styles.css", "rb") as f:
-                content = f.read()
-            self.send_response(200)
-            self.send_header("Content-Type", "text/css; charset=utf-8")
-            self.send_header("Content-Length", str(len(content)))
-            self._send_security_headers()
-            self.end_headers()
-            self.wfile.write(content)
+            self._serve_static_file(BASE_DIR / "styles.css", "text/css; charset=utf-8")
             return
 
         if path == "/peerjs.min.js":
             peer_file = BASE_DIR / "peerjs.min.js"
             if peer_file.exists():
-                with open(peer_file, "rb") as f:
-                    content = f.read()
-                self.send_response(200)
-                self.send_header("Content-Type", "application/javascript; charset=utf-8")
-                self.send_header("Content-Length", str(len(content)))
-                self._send_security_headers()
-                self.end_headers()
-                self.wfile.write(content)
+                self._serve_static_file(peer_file, "application/javascript; charset=utf-8")
                 return
 
         if path == "/api/state":
@@ -178,7 +158,7 @@ class GameServerHandler(http.server.SimpleHTTPRequestHandler):
                 seat = 0
             with game_lock:
                 all_states = game.render_all_states()
-                single_state = game.render_state(seat)
+                single_state = all_states.get(seat) or game.render_state(seat)
             payload = json.dumps({"state": single_state, "states": all_states}).encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
@@ -242,7 +222,7 @@ class GameServerHandler(http.server.SimpleHTTPRequestHandler):
             with game_lock:
                 game.handle_action(act, arg, seat=seat)
                 all_states = game.render_all_states()
-                single_state = game.render_state(0)
+                single_state = all_states.get(0) or game.render_state(0)
             payload = json.dumps({"state": single_state, "states": all_states}).encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
@@ -258,7 +238,7 @@ class GameServerHandler(http.server.SimpleHTTPRequestHandler):
             with game_lock:
                 game.new_game(rows, mode)
                 all_states = game.render_all_states()
-                single_state = game.render_state(0)
+                single_state = all_states.get(0) or game.render_state(0)
             payload = json.dumps({"state": single_state, "states": all_states}).encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type", "application/json")

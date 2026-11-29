@@ -277,16 +277,23 @@
         rows.push({ name: "Robo Capital", type: "bot", diff: botSelect.value });
       }
 
-      net.gameStarted = true;
       fetch("/api/new_game", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ mode: selectedMode, rows })
       })
-      .then(res => res.json())
+      .then(res => {
+        if (!res.ok) throw new Error("Failed to start game");
+        return res.json();
+      })
       .then(data => {
+        net.gameStarted = true;
         if (data.state) applyState(data.state);
         if (data.states) broadcastStatesToGuests(data.states);
+      })
+      .catch(err => {
+        console.error("Start online game error:", err);
+        alert("Could not start online game. Please try again.");
       })
       .finally(() => {
         isStartingGame = false;
@@ -306,15 +313,22 @@
         { name: p2Name, type: "bot", diff: p2Diff }
       ];
 
-      net.gameStarted = true;
       fetch("/api/new_game", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ mode: selectedMode, rows })
       })
-      .then(res => res.json())
+      .then(res => {
+        if (!res.ok) throw new Error("Failed to start game");
+        return res.json();
+      })
       .then(data => {
+        net.gameStarted = true;
         if (data.state) applyState(data.state);
+      })
+      .catch(err => {
+        console.error("Start local game error:", err);
+        alert("Could not start game. Please try again.");
       })
       .finally(() => {
         isStartingGame = false;
@@ -542,7 +556,10 @@
       fetch("/api/ping").catch(() => {});
     }, 2000);
 
+    let shutdownSent = false;
     function notifyShutdown() {
+      if (shutdownSent) return;
+      shutdownSent = true;
       if (pickTimerInterval) {
         clearInterval(pickTimerInterval);
         pickTimerInterval = null;

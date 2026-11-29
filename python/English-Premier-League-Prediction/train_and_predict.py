@@ -103,14 +103,9 @@ def train_classifier(clf, X_train, y_train):
     
 def predict_labels(clf, features, target):
     ''' Makes predictions using a fit classifier based on F1 score. '''
-    
-    # Start the clock, make predictions, then stop the clock
-    start = time()
     y_pred = clf.predict(features)
-    end = time()
-    # Print and return results
-    # print("Made predictions in {:.4f} seconds.".format(end - start))
-    return f1_score(target, y_pred, labels=['H','D','A'], average = None), sum(target == y_pred) / float(len(y_pred)), clf.score(features, target), y_pred
+    acc = float(np.mean(np.asarray(target) == np.asarray(y_pred)))
+    return f1_score(target, y_pred, labels=['H', 'D', 'A'], average=None), acc, acc, y_pred
 
 
 def train_predict(clf, X_train, y_train, X_test, y_test):

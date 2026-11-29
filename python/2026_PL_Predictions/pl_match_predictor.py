@@ -329,12 +329,12 @@ class PLPredictor:
         print(f"PREDICTING: {home_team} vs {away_team}")
         print("=" * 50)
 
-        home_elo = self.latest_elo[home_team]
-        away_elo = self.latest_elo[away_team]
-        home_stats = self._stats_from_history(self.latest_all_history[home_team])
-        away_stats = self._stats_from_history(self.latest_all_history[away_team])
-        home_venue = self._stats_from_history(self.latest_home_history[home_team])
-        away_venue = self._stats_from_history(self.latest_away_history[away_team])
+        home_elo = self.latest_elo.get(home_team, self.BASE_ELO)
+        away_elo = self.latest_elo.get(away_team, self.BASE_ELO)
+        home_stats = self._stats_from_history(self.latest_all_history.get(home_team, ()))
+        away_stats = self._stats_from_history(self.latest_all_history.get(away_team, ()))
+        home_venue = self._stats_from_history(self.latest_home_history.get(home_team, ()))
+        away_venue = self._stats_from_history(self.latest_away_history.get(away_team, ()))
 
         feature_row = self._build_feature_tuple(
             home_elo, away_elo, home_stats, away_stats, home_venue, away_venue

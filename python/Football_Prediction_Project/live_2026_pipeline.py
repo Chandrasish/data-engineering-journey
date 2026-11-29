@@ -47,6 +47,7 @@ ORG_TO_UK_TEAM = {
     'AFC Bournemouth': 'Bournemouth',
     'Brentford FC': 'Brentford',
     'Brighton & Hove Albion FC': 'Brighton',
+    'Burnley FC': 'Burnley',
     'Chelsea FC': 'Chelsea',
     'Coventry City FC': 'Coventry',
     'Crystal Palace FC': 'Crystal Palace',
@@ -55,13 +56,23 @@ ORG_TO_UK_TEAM = {
     'Hull City AFC': 'Hull',
     'Ipswich Town FC': 'Ipswich',
     'Leeds United FC': 'Leeds',
+    'Leicester City FC': 'Leicester',
     'Liverpool FC': 'Liverpool',
+    'Luton Town FC': 'Luton',
     'Manchester City FC': 'Man City',
     'Manchester United FC': 'Man United',
+    'Middlesbrough FC': 'Middlesbrough',
     'Newcastle United FC': 'Newcastle',
+    'Norwich City FC': 'Norwich',
     'Nottingham Forest FC': "Nott'm Forest",
+    'Sheffield United FC': 'Sheffield United',
+    'Southampton FC': 'Southampton',
     'Sunderland AFC': 'Sunderland',
     'Tottenham Hotspur FC': 'Tottenham',
+    'Watford FC': 'Watford',
+    'West Bromwich Albion FC': 'West Brom',
+    'West Ham United FC': 'West Ham',
+    'Wolverhampton Wanderers FC': 'Wolves',
 }
 
 STAT_COLS = ['Goals', 'Shots', 'ShotsOnTarget', 'Corners', 'Fouls', 'YellowCards']
@@ -72,10 +83,14 @@ def load_historical_matches(session):
     """Download and combine EPL match CSVs from football-data.co.uk (2019-20 to 2026-27)."""
     frames = []
     for code in SEASON_CODES:
-        url = f'https://www.football-data.co.uk/mmz428/{code}/E0.csv'
-        resp = session.get(url, headers={'User-Agent': 'Mozilla/5.0'}, timeout=20)
-        resp.raise_for_status()
-        df = pd.read_csv(io.StringIO(resp.text))
+        url = f'https://www.football-data.co.uk/mmz4281/{code}/E0.csv'
+        try:
+            resp = session.get(url, headers={'User-Agent': 'Mozilla/5.0'}, timeout=20)
+            resp.raise_for_status()
+            df = pd.read_csv(io.StringIO(resp.text))
+        except (requests.RequestException, pd.errors.ParserError) as exc:
+            print(f'Skipping season {code}: {exc}')
+            continue
         if not all(c in df.columns for c in REQ_COLS):
             print(f'Skipping season {code}: missing required columns')
             continue
@@ -83,6 +98,9 @@ def load_historical_matches(session):
         df['Date'] = pd.to_datetime(df['Date'], dayfirst=True, format='mixed')
         frames.append(df)
         print(f'Loaded {len(df)} played matches from season {code}')
+
+    if not frames:
+        raise RuntimeError('No historical match CSVs could be loaded from football-data.co.uk')
 
     return pd.concat(frames, ignore_index=True).sort_values('Date').reset_index(drop=True)
 

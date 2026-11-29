@@ -13,19 +13,19 @@ def get_rankings(from_file, to_file, date=None, include_prediction=False, predic
     df = pd.read_csv(from_file)
 
     scores = dict()
-    for _, row in df.iterrows():
-        if type(row['Date']) is float:
+    for row in df.itertuples(index=False):
+        if pd.isna(row.Date):
             continue
-        if date and datetime.strptime(row['Date'], '%Y-%m-%d') > datet:
+        if date and datetime.strptime(str(row.Date), '%Y-%m-%d') > datet:
             break
         # That means this row is a prediction value
-        if not include_prediction and row['FTHG'] == 0 and row['FTAG'] == 0 and row['FTR'] != 'D':
+        if not include_prediction and row.FTHG == 0 and row.FTAG == 0 and row.FTR != 'D':
             break
         # Meaning this game is not played and not predicted yet
-        if pd.isna(row['FTR']):
+        if pd.isna(row.FTR):
             break
-        home = row['HomeTeam']
-        away = row['AwayTeam']
+        home = row.HomeTeam
+        away = row.AwayTeam
         if home not in scores:
             scores[home] = {
                 'match_played': 0,
@@ -43,13 +43,13 @@ def get_rankings(from_file, to_file, date=None, include_prediction=False, predic
 
         scores[home]['match_played'] += 1
         scores[away]['match_played'] += 1
-        match_goal_diff = row['FTHG'] - row['FTAG']
+        match_goal_diff = row.FTHG - row.FTAG
         scores[home]['goal_diff'] += match_goal_diff
         scores[away]['goal_diff'] -= match_goal_diff
-        if row['FTR'] == 'H':
+        if row.FTR == 'H':
             scores[home]['points'] += 3
             scores[home]['win'] += 1
-        elif row['FTR'] == 'A':
+        elif row.FTR == 'A':
             scores[away]['points'] += 3
             scores[away]['win'] += 1
         else:

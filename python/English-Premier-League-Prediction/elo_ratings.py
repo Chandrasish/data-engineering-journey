@@ -53,18 +53,18 @@ def add_elo_ratings_all(cleaned_folder_path, from_year, to_year):
         df = pd.read_csv(csv_path)
         home_elos, away_elos = [], []
 
-        for _, row in df.iterrows():
-            ht = row['HomeTeam']
-            at = row['AwayTeam']
+        for row in df.itertuples(index=False):
+            ht = row.HomeTeam
+            at = row.AwayTeam
             h_elo = ratings.get(ht, DEFAULT_ELO)
             a_elo = ratings.get(at, DEFAULT_ELO)
 
             home_elos.append(round(h_elo, 2))
             away_elos.append(round(a_elo, 2))
 
-            ftr = row['FTR']
-            if ftr in ('H', 'D', 'A') and pd.notna(row['FTHG']) and pd.notna(row['FTAG']):
-                gd = float(row['FTHG']) - float(row['FTAG'])
+            ftr = row.FTR
+            if ftr in ('H', 'D', 'A') and pd.notna(row.FTHG) and pd.notna(row.FTAG):
+                gd = float(row.FTHG) - float(row.FTAG)
                 ratings[ht], ratings[at] = update_elo(h_elo, a_elo, ftr, gd)
 
         df['HomeElo'] = pd.Series(home_elos, index=df.index)

@@ -8,31 +8,14 @@ import sqlite3
 
 # clean the original raw data by storing only the columns that we need, and removing the rest.
 def clean(from_path, to_path, columns):
-    def convert_date(date):
-        if pd.isna(date) or date == '':
-            return None
-        date_str = str(date).strip()
-        if len(date_str.split('-')) == 3:
-            return date_str
-
-        year = date_str.split('/')[-1]
-        if len(year) == 4:
-            return dt.strptime(date_str, '%d/%m/%Y').date()
-        return dt.strptime(date_str, '%d/%m/%y').date()
-
-    def convert_score(score):
-        if math.isnan(score):
-            return score
-        return int(score)
-
     df = pd.read_csv(from_path, on_bad_lines='skip')
-    df = df[columns]
+    df = df[columns].copy()
     df = df[pd.notnull(df['Date'])]
 
-    df['FTHG'] = df['FTHG'].apply(convert_score)
-    df['FTAG'] = df['FTAG'].apply(convert_score)
-    df['Date'] = df['Date'].apply(convert_date)
-    
+    df['FTHG'] = pd.to_numeric(df['FTHG'], errors='coerce').astype('Int64')
+    df['FTAG'] = pd.to_numeric(df['FTAG'], errors='coerce').astype('Int64')
+    df['Date'] = pd.to_datetime(df['Date'], dayfirst=True, format='mixed', errors='coerce').dt.date
+
     head = os.path.dirname(to_path)
     if head and not os.path.exists(head):
         os.makedirs(head)
@@ -80,9 +63,9 @@ def get_match_results_against(file_path, cleaned_folder_path, final_path, from_y
         df = pd.concat([historical_df, pd.read_csv(current_path)], ignore_index=True, sort=False)
     else:
         df = combine_matches(cleaned_folder_path, final_path, from_year, to_year, make_file=False)
-    for _, row in df.iterrows():
-        HT = row['HomeTeam']
-        AT = row['AwayTeam']
+    for row in df.itertuples(index=False):
+        HT = row.HomeTeam
+        AT = row.AwayTeam
 
         if HT not in team_detail:
             team_detail[HT] = {}
@@ -109,7 +92,7 @@ def get_match_results_against(file_path, cleaned_folder_path, final_path, from_y
         TD_HT_AT['match_played'] += 1
         TD_AT_HT['match_played'] += 1
 
-        game_result = row['FTR']
+        game_result = row.FTR
         if game_result == 'H':
             TD_HT_AT['win'] += 1
         elif game_result == 'A':
@@ -133,11 +116,15 @@ def save_new_data_to_database(database_path, final_data_file, prediction_results
     predicted_keys = set(zip(prediction_results_df['Date'], prediction_results_df['HomeTeam'], prediction_results_df['AwayTeam']))
     previous_results_df = pd.read_csv(final_data_file)
     previous_results_df = previous_results_df[["Date", "HomeTeam", "AwayTeam", "FTHG", "FTAG", "FTR"]]
+    not_predicted = [
+        key not in predicted_keys
+        for key in zip(previous_results_df['Date'], previous_results_df['HomeTeam'], previous_results_df['AwayTeam'])
+    ]
     previous_results_df = previous_results_df.loc[
         previous_results_df['FTHG'].notna()
         & previous_results_df['FTAG'].notna()
         & previous_results_df['FTR'].isin(['H', 'D', 'A'])
-        & ~previous_results_df.apply(lambda r: (r['Date'], r['HomeTeam'], r['AwayTeam']) in predicted_keys, axis=1)
+        & pd.Series(not_predicted, index=previous_results_df.index)
     ]
     
     standing_result_df = pd.read_csv(standing_predictions_file)

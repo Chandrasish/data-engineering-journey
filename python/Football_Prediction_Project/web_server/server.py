@@ -14,6 +14,7 @@ from zoneinfo import ZoneInfo
 import webbrowser
 
 from flask import Flask, jsonify, render_template
+import pandas as pd
 
 app = Flask(__name__, static_url_path='/static')
 
@@ -21,11 +22,20 @@ BASE_DIR = Path(__file__).resolve().parent
 PROJECT_DIR = BASE_DIR.parent
 IST = ZoneInfo('Asia/Kolkata')
 
-with open(PROJECT_DIR / 'predictions' / 'pl_predictions.csv', 'rb') as f:
-    _RAW_PREDICTIONS = pickle.load(f)
+_PRED_PATH = PROJECT_DIR / 'predictions' / 'pl_predictions.csv'
+_STATS_PATH = PROJECT_DIR / 'prem_clean_fixtures_and_dataframes' / '2019_2020_2021_2022_2023_2024_additional_stats_dict.txt'
 
-with open(PROJECT_DIR / 'prem_clean_fixtures_and_dataframes' / '2019_2020_2021_2022_2023_2024_additional_stats_dict.txt', 'rb') as f:
-    additional_stats_dict = pickle.load(f)
+if _PRED_PATH.exists():
+    with open(_PRED_PATH, 'rb') as f:
+        _RAW_PREDICTIONS = pickle.load(f)
+else:
+    _RAW_PREDICTIONS = pd.DataFrame()
+
+if _STATS_PATH.exists():
+    with open(_STATS_PATH, 'rb') as f:
+        additional_stats_dict = pickle.load(f)
+else:
+    additional_stats_dict = {}
 
 MAX_DISPLAY_GAMES = 50
 MAX_ADDITIONAL_DISPLAY_GAMES = 5

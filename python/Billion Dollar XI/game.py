@@ -289,7 +289,8 @@ class BillionDollarGame:
             v = value(x["pid"], self.season)
             gain = (v - x["paid"]) / x["paid"] if x["paid"] else 0
             r = row(x["pid"], self.season)
-            s = (10 if a >= 31 else 5 if a >= 29 else 0) + (5 if gain >= 0.5 else 0) + (4 if r["rating"] < 6.8 else 0) + (4 if gain <= -0.4 and a >= 27 else 0)
+            rating = r["rating"] if r else 6.8
+            s = (10 if a >= 31 else 5 if a >= 29 else 0) + (5 if gain >= 0.5 else 0) + (4 if rating < 6.8 else 0) + (4 if gain <= -0.4 and a >= 27 else 0)
             if s >= threshold:
                 candidates.append((x["pid"], s))
         candidates.sort(key=lambda o: o[1], reverse=True)
@@ -469,7 +470,7 @@ class BillionDollarGame:
             except (ValueError, TypeError):
                 return
             cost = scout_price(actor_team["scout_count"])
-            if pid in self.pool and pid in BY_ID and self.max_spend(actor_team) >= cost:
+            if stat in SCOUT_STATS and pid in self.pool and pid in BY_ID and self.max_spend(actor_team) >= cost:
                 key = f"{pid}:{self.season}"
                 if stat not in actor_team["scouted"].get(key, []):
                     self.scout(actor_team, pid, stat)
@@ -558,7 +559,7 @@ class BillionDollarGame:
                     p = BY_ID[x["pid"]]
                     rr = row(x["pid"], self.season)
                     if open_mode:
-                        v = rr["value"]
+                        v = rr["value"] if rr else 0
                         cells.append(f"<div class='slot'><span class='pos'>{pos}</span><span class='nm'>{esc(short_name(p['name']))}</span><span class='val'>{fmt(v)}</span><span class='d {cls(v - x['paid'])}'>{pct(v, x['paid'])}</span></div>")
                     else:
                         cells.append(f"<div class='slot'><span class='pos'>{pos}</span><span class='nm'>{x['tag']}</span><span class='val'>age {age(x['pid'], self.season)}</span><span class='val'>paid {fmt(x['paid'])}</span></div>")
@@ -653,6 +654,8 @@ class BillionDollarGame:
     def render_pick_html(self):
         t = self.get_team(self.actor)
         mx = self.max_spend(t)
+        cost = scout_price(t["scout_count"])
+        can_scout = mx >= cost
         cards = []
         for i, pid in enumerate(self.pool):
             r = row(pid, self.season)
@@ -664,12 +667,10 @@ class BillionDollarGame:
             if "league" in unlocked:
                 lg_html = esc(r["league"])
             else:
-                cost = scout_price(t["scout_count"])
-                can_scout = mx >= cost
                 lg_html = f"<button class='btn ghost small scout' onclick='sendAction(\"scout\", \"{pid}:league\")' {'disabled' if not can_scout else ''}>🔒 {fmt(cost)}</button>"
 
-            age_val = age(pid, self.season) if "age" in unlocked else f"<button class='btn ghost small scout' onclick='sendAction(\"scout\", \"{pid}:age\")' {'disabled' if mx < scout_price(t['scout_count']) else ''}>🔒 {fmt(scout_price(t['scout_count']))}</button>"
-            rtg_val = f"{r['rating']:.1f}" if "rating" in unlocked else f"<button class='btn ghost small scout' onclick='sendAction(\"scout\", \"{pid}:rating\")' {'disabled' if mx < scout_price(t['scout_count']) else ''}>🔒 {fmt(scout_price(t['scout_count']))}</button>"
+            age_val = age(pid, self.season) if "age" in unlocked else f"<button class='btn ghost small scout' onclick='sendAction(\"scout\", \"{pid}:age\")' {'disabled' if not can_scout else ''}>🔒 {fmt(cost)}</button>"
+            rtg_val = f"{r['rating']:.1f}" if "rating" in unlocked else f"<button class='btn ghost small scout' onclick='sendAction(\"scout\", \"{pid}:rating\")' {'disabled' if not can_scout else ''}>🔒 {fmt(cost)}</button>"
 
             stats_items = [("Age", age_val), ("Apps", r["apps"]), ("Goals", r["g"]), ("Assists", r["a"])]
             if self.pick_pos in ("GK", "DEF"):
@@ -732,7 +733,7 @@ class BillionDollarGame:
         rows_html = []
         for x in sorted(t["squad"], key=lambda q: POS_ORDER.index(BY_ID[q["pid"]]["pos"])):
             p = BY_ID[x["pid"]]
-            r = row(x["pid"], self.season)
+            r = row(x["pid"], self.season) or {"league": "—", "apps": 0, "g": 0, "a": 0, "cs": 0, "rating": 0.0}
             cs = r["cs"] if p["pos"] in ("GK", "DEF") else "–"
             sell_btn = f"<button class='btn danger small' onclick='sendAction(\"sell\", \"{x['pid']}\")' {'disabled' if left <= 0 else ''}>Sell</button>"
             rows_html.append(f"""<tr>
@@ -758,7 +759,7 @@ class BillionDollarGame:
         rows_html = []
         for x in sorted(t["squad"], key=lambda q: POS_ORDER.index(BY_ID[q["pid"]]["pos"])):
             p = BY_ID[x["pid"]]
-            r = row(x["pid"], self.season)
+            r = row(x["pid"], self.season) or {"league": "—", "apps": 0, "g": 0, "a": 0, "cs": 0, "rating": 0.0}
             cs = r["cs"] if p["pos"] in ("GK", "DEF") else "–"
             rows_html.append(f"""<tr>
               <td><b>{x['tag']}</b></td><td>{p['pos']}</td><td class="num">{age(x['pid'], self.season)}</td>
@@ -804,8 +805,10 @@ class BillionDollarGame:
             for x in sorted(t["squad"], key=lambda q: POS_ORDER.index(BY_ID[q["pid"]]["pos"])):
                 p = BY_ID[x["pid"]]
                 v = value(x["pid"], FINAL)
+                final_row = row(x["pid"], FINAL)
+                club_name = final_row["club"] if final_row else "—"
                 p_rows.append(f"""<tr>
-                  <td><span class="note">{x['tag']}</span> <b>{esc(p['name'])}</b><div class="note">{p['pos']} · {esc(p['nat'])} · {esc(row(x['pid'], FINAL)['club'])}</div></td>
+                  <td><span class="note">{x['tag']}</span> <b>{esc(p['name'])}</b><div class="note">{p['pos']} · {esc(p['nat'])} · {esc(club_name)}</div></td>
                   <td class="num">{fmt(x['paid'])}</td><td class="num">{fmt(v)}</td><td class="num {cls(v - x['paid'])}">{pct(v, x['paid'])}</td>
                 </tr>""")
             for x in t["sold"]:
