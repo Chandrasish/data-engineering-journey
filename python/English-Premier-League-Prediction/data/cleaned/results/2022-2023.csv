@@ -1,0 +1,381 @@
+Date,HomeTeam,AwayTeam,FTHG,FTAG,FTR,HomeElo,AwayElo,Elo_diff
+2022-08-05,Crystal Palace,Arsenal,0,2,A,1515.76,1587.52,-71.76
+2022-08-06,Fulham,Liverpool,2,2,D,1428.5,1720.75,-292.25
+2022-08-06,Bournemouth,Aston Villa,2,0,H,1462.87,1496.15,-33.28
+2022-08-06,Leeds,Wolves,2,1,H,1474.49,1486.28,-11.79
+2022-08-06,Newcastle,Nott'm Forest,2,0,H,1537.46,1499.9,37.56
+2022-08-06,Tottenham,Southampton,4,1,H,1611.64,1443.78,167.86
+2022-08-06,Everton,Chelsea,0,1,A,1464.99,1613.16,-148.17
+2022-08-07,Leicester,Brentford,2,2,D,1532.77,1495.72,37.05
+2022-08-07,Man United,Brighton,1,2,A,1550.22,1527.48,22.74
+2022-08-07,West Ham,Man City,0,2,A,1529.84,1721.99,-192.15
+2022-08-13,Aston Villa,Everton,2,1,H,1482.07,1454.69,27.38
+2022-08-13,Arsenal,Leicester,4,2,H,1602.71,1529.91,72.8
+2022-08-13,Brighton,Newcastle,0,0,D,1544.28,1548.51,-4.23
+2022-08-13,Man City,Bournemouth,4,0,H,1732.06,1476.95,255.11
+2022-08-13,Southampton,Leeds,2,2,D,1436.75,1485.91,-49.16
+2022-08-13,Wolves,Fulham,0,0,D,1474.86,1434.24,40.62
+2022-08-13,Brentford,Man United,4,0,H,1498.58,1533.42,-34.84
+2022-08-14,Nott'm Forest,West Ham,1,0,H,1488.85,1519.77,-30.92
+2022-08-14,Chelsea,Tottenham,2,2,D,1623.46,1618.66,4.8
+2022-08-15,Liverpool,Crystal Palace,1,1,D,1715.0,1500.57,214.43
+2022-08-20,Tottenham,Wolves,1,0,H,1620.65,1471.91,148.74
+2022-08-20,Crystal Palace,Aston Villa,3,1,H,1507.23,1492.04,15.19
+2022-08-20,Everton,Nott'm Forest,1,1,D,1444.72,1501.0,-56.28
+2022-08-20,Fulham,Brentford,3,2,H,1437.19,1515.06,-77.87
+2022-08-20,Leicester,Southampton,1,2,A,1520.26,1436.3,83.96
+2022-08-20,Bournemouth,Arsenal,0,3,A,1472.01,1612.36,-140.35
+2022-08-21,Leeds,Chelsea,3,0,H,1486.36,1621.48,-135.12
+2022-08-21,West Ham,Brighton,0,2,A,1507.62,1542.54,-34.92
+2022-08-21,Newcastle,Man City,3,3,D,1550.24,1736.99,-186.75
+2022-08-22,Man United,Liverpool,2,1,H,1516.94,1708.34,-191.4
+2022-08-27,Southampton,Man United,0,1,A,1455.21,1535.1,-79.89
+2022-08-27,Brentford,Everton,1,1,D,1501.1,1444.47,56.63
+2022-08-27,Brighton,Leeds,1,0,H,1559.38,1506.67,52.71
+2022-08-27,Chelsea,Leicester,2,1,H,1601.18,1501.35,99.83
+2022-08-27,Liverpool,Bournemouth,9,0,H,1690.18,1458.7,231.48
+2022-08-27,Man City,Crystal Palace,4,2,H,1733.62,1519.21,214.41
+2022-08-27,Arsenal,Fulham,2,1,H,1625.68,1451.16,174.52
+2022-08-28,Aston Villa,West Ham,0,1,A,1480.06,1490.79,-10.73
+2022-08-28,Wolves,Newcastle,1,1,D,1465.82,1553.61,-87.79
+2022-08-28,Nott'm Forest,Tottenham,0,2,A,1501.25,1626.74,-125.49
+2022-08-30,Crystal Palace,Brentford,1,1,D,1514.04,1497.73,16.31
+2022-08-30,Fulham,Brighton,2,1,H,1445.74,1568.45,-122.71
+2022-08-30,Southampton,Chelsea,2,1,H,1442.32,1608.69,-166.37
+2022-08-30,Leeds,Everton,1,1,D,1497.6,1447.83,49.77
+2022-08-31,Arsenal,Aston Villa,2,1,H,1631.1,1464.51,166.59
+2022-08-31,Bournemouth,Wolves,0,0,D,1452.09,1466.48,-14.39
+2022-08-31,Man City,Nott'm Forest,6,0,H,1738.79,1488.43,250.36
+2022-08-31,West Ham,Tottenham,1,1,D,1506.35,1639.56,-133.21
+2022-08-31,Liverpool,Newcastle,2,1,H,1696.79,1552.96,143.83
+2022-09-01,Leicester,Man United,0,1,A,1493.84,1547.99,-54.15
+2022-09-03,Everton,Liverpool,0,0,D,1451.02,1703.01,-251.99
+2022-09-03,Brentford,Leeds,5,2,H,1500.03,1494.41,5.62
+2022-09-03,Chelsea,West Ham,2,1,H,1591.41,1508.28,83.13
+2022-09-03,Newcastle,Crystal Palace,0,0,D,1546.73,1511.74,34.99
+2022-09-03,Nott'm Forest,Bournemouth,2,3,A,1482.91,1450.64,32.27
+2022-09-03,Tottenham,Fulham,2,1,H,1637.62,1461.42,176.2
+2022-09-03,Wolves,Southampton,1,0,H,1467.92,1459.6,8.32
+2022-09-03,Aston Villa,Man City,1,1,D,1458.89,1744.32,-285.43
+2022-09-04,Brighton,Leicester,5,2,H,1552.76,1479.95,72.81
+2022-09-04,Man United,Arsenal,3,1,H,1561.87,1636.72,-74.85
+2022-09-16,Aston Villa,Southampton,1,0,H,1464.5,1448.94,15.56
+2022-09-16,Nott'm Forest,Fulham,2,3,A,1465.77,1456.04,9.73
+2022-09-17,Wolves,Man City,0,3,A,1478.59,1738.7,-260.11
+2022-09-17,Newcastle,Bournemouth,1,1,D,1543.93,1467.78,76.15
+2022-09-17,Tottenham,Leicester,6,2,H,1643.0,1469.4,173.6
+2022-09-18,Brentford,Arsenal,0,3,A,1513.57,1620.79,-107.22
+2022-09-18,Everton,West Ham,1,0,H,1455.94,1500.24,-44.3
+2022-10-01,Arsenal,Tottenham,3,1,H,1635.67,1650.29,-14.62
+2022-10-01,Bournemouth,Brentford,0,0,D,1471.64,1498.68,-27.04
+2022-10-01,Crystal Palace,Chelsea,1,2,A,1514.54,1599.46,-84.92
+2022-10-01,Fulham,Newcastle,1,4,A,1472.36,1540.08,-67.72
+2022-10-01,Liverpool,Brighton,3,3,D,1698.09,1563.31,134.78
+2022-10-01,Southampton,Everton,1,2,A,1438.54,1468.6,-30.06
+2022-10-01,West Ham,Wolves,2,0,H,1487.57,1470.28,17.29
+2022-10-02,Man City,Man United,6,3,H,1747.02,1577.81,169.21
+2022-10-02,Leeds,Aston Villa,0,0,D,1480.87,1474.9,5.97
+2022-10-03,Leicester,Nott'm Forest,4,0,H,1462.11,1449.45,12.66
+2022-10-08,Bournemouth,Leicester,2,1,H,1470.55,1476.19,-5.64
+2022-10-08,Chelsea,Wolves,3,0,H,1612.15,1458.39,153.76
+2022-10-08,Man City,Southampton,4,0,H,1754.0,1423.73,330.27
+2022-10-08,Newcastle,Brentford,5,1,H,1556.88,1499.77,57.11
+2022-10-08,Brighton,Tottenham,0,1,A,1568.5,1637.03,-68.53
+2022-10-09,Crystal Palace,Leeds,2,1,H,1501.85,1478.86,22.99
+2022-10-09,West Ham,Fulham,3,1,H,1499.46,1455.56,43.9
+2022-10-09,Arsenal,Liverpool,3,2,H,1648.93,1692.9,-43.97
+2022-10-09,Everton,Man United,1,2,A,1483.42,1570.82,-87.4
+2022-10-10,Nott'm Forest,Aston Villa,1,1,D,1435.37,1476.91,-41.54
+2022-10-14,Brentford,Brighton,2,0,H,1487.82,1555.17,-67.35
+2022-10-15,Leicester,Crystal Palace,0,0,D,1465.0,1511.98,-46.98
+2022-10-15,Fulham,Bournemouth,2,2,D,1444.77,1481.73,-36.96
+2022-10-15,Wolves,Nott'm Forest,1,0,H,1450.9,1434.7,16.2
+2022-10-15,Tottenham,Everton,2,0,H,1650.36,1470.82,179.54
+2022-10-16,Aston Villa,Chelsea,0,2,A,1477.59,1619.64,-142.05
+2022-10-16,Leeds,Arsenal,0,1,A,1468.73,1661.58,-192.85
+2022-10-16,Man United,Newcastle,0,0,D,1583.42,1568.83,14.59
+2022-10-16,Southampton,West Ham,1,1,D,1420.36,1510.25,-89.89
+2022-10-16,Liverpool,Man City,1,0,H,1680.25,1757.36,-77.11
+2022-10-18,Brighton,Nott'm Forest,0,0,D,1539.57,1424.32,115.25
+2022-10-18,Crystal Palace,Wolves,2,1,H,1512.49,1461.28,51.21
+2022-10-19,Bournemouth,Southampton,0,1,A,1482.54,1421.08,61.46
+2022-10-19,Brentford,Chelsea,0,0,D,1503.42,1631.75,-128.33
+2022-10-19,Liverpool,West Ham,1,0,H,1694.19,1509.54,184.65
+2022-10-19,Newcastle,Everton,1,0,H,1571.08,1464.73,106.35
+2022-10-19,Man United,Tottenham,2,0,H,1581.17,1656.45,-75.28
+2022-10-20,Fulham,Aston Villa,3,0,H,1443.97,1465.47,-21.5
+2022-10-20,Leicester,Leeds,2,0,H,1464.48,1460.01,4.47
+2022-10-22,Nott'm Forest,Liverpool,1,0,H,1429.09,1699.36,-270.27
+2022-10-22,Everton,Crystal Palace,3,0,H,1457.41,1521.62,-64.21
+2022-10-22,Man City,Brighton,3,1,H,1743.43,1534.81,208.62
+2022-10-22,Chelsea,Man United,1,1,D,1629.95,1597.12,32.83
+2022-10-23,Aston Villa,Brentford,4,0,H,1450.65,1505.22,-54.57
+2022-10-23,Leeds,Fulham,2,3,A,1447.57,1458.79,-11.22
+2022-10-23,Southampton,Arsenal,1,1,D,1439.24,1670.31,-231.07
+2022-10-23,Wolves,Leicester,0,4,A,1452.15,1476.92,-24.77
+2022-10-23,Tottenham,Newcastle,1,2,A,1640.5,1578.4,62.1
+2022-10-24,West Ham,Bournemouth,2,0,H,1504.37,1464.38,39.99
+2022-10-29,Leicester,Man City,0,1,A,1497.05,1748.74,-251.69
+2022-10-29,Bournemouth,Tottenham,2,3,A,1453.43,1622.31,-168.88
+2022-10-29,Brentford,Wolves,1,1,D,1487.71,1432.03,55.68
+2022-10-29,Brighton,Chelsea,4,1,H,1529.49,1627.2,-97.71
+2022-10-29,Crystal Palace,Southampton,1,0,H,1504.72,1443.69,61.03
+2022-10-29,Newcastle,Aston Villa,4,0,H,1596.58,1468.16,128.42
+2022-10-29,Fulham,Everton,0,0,D,1474.32,1474.3,0.02
+2022-10-29,Liverpool,Leeds,1,2,A,1678.75,1432.04,246.71
+2022-10-30,Arsenal,Nott'm Forest,5,0,H,1665.86,1449.7,216.16
+2022-10-30,Man United,West Ham,1,0,H,1599.87,1515.31,84.56
+2022-11-05,Leeds,Bournemouth,4,3,H,1455.13,1443.87,11.26
+2022-11-05,Man City,Fulham,2,1,H,1755.59,1472.47,283.12
+2022-11-05,Nott'm Forest,Brentford,2,2,D,1443.43,1484.37,-40.94
+2022-11-05,Wolves,Brighton,2,3,A,1435.37,1548.01,-112.64
+2022-11-05,Everton,Leicester,0,2,A,1476.15,1490.19,-14.04
+2022-11-06,Chelsea,Arsenal,0,1,A,1608.68,1672.13,-63.45
+2022-11-06,Aston Villa,Man United,3,1,H,1459.23,1607.87,-148.64
+2022-11-06,Southampton,Newcastle,1,4,A,1434.9,1605.5,-170.6
+2022-11-06,West Ham,Crystal Palace,1,2,A,1507.31,1513.51,-6.2
+2022-11-06,Tottenham,Liverpool,1,2,A,1631.87,1655.66,-23.79
+2022-11-12,Man City,Brentford,1,2,A,1758.79,1485.06,273.73
+2022-11-12,Bournemouth,Everton,3,0,H,1433.32,1458.4,-25.08
+2022-11-12,Liverpool,Southampton,3,1,H,1670.71,1422.96,247.75
+2022-11-12,Nott'm Forest,Crystal Palace,1,0,H,1442.73,1529.23,-86.5
+2022-11-12,Tottenham,Leeds,4,3,H,1616.81,1465.69,151.12
+2022-11-12,West Ham,Leicester,0,2,A,1491.59,1507.94,-16.35
+2022-11-12,Newcastle,Chelsea,1,0,H,1617.44,1595.16,22.28
+2022-11-12,Wolves,Arsenal,0,2,A,1423.74,1685.66,-261.92
+2022-11-13,Brighton,Aston Villa,1,2,A,1559.64,1478.38,81.26
+2022-11-13,Fulham,Man United,1,2,A,1469.27,1588.72,-119.45
+2022-12-26,Brentford,Tottenham,2,2,D,1508.64,1622.84,-114.2
+2022-12-26,Crystal Palace,Fulham,0,3,A,1514.93,1457.9,57.03
+2022-12-26,Everton,Wolves,1,2,A,1443.41,1416.19,27.22
+2022-12-26,Leicester,Newcastle,0,3,A,1525.59,1627.59,-102.0
+2022-12-26,Southampton,Brighton,1,3,A,1418.57,1540.82,-122.25
+2022-12-26,Aston Villa,Liverpool,1,3,A,1497.21,1675.11,-177.9
+2022-12-26,Arsenal,West Ham,3,1,H,1693.2,1473.94,219.26
+2022-12-27,Chelsea,Bournemouth,2,0,H,1585.0,1448.31,136.69
+2022-12-27,Man United,Nott'm Forest,3,0,H,1600.09,1457.03,143.06
+2022-12-28,Leeds,Man City,1,3,A,1459.66,1735.22,-275.56
+2022-12-30,West Ham,Brentford,0,2,A,1468.89,1510.05,-41.16
+2022-12-30,Liverpool,Leicester,2,1,H,1685.73,1510.45,175.28
+2022-12-31,Wolves,Man United,0,1,A,1433.15,1607.94,-174.79
+2022-12-31,Bournemouth,Crystal Palace,0,2,A,1440.92,1492.29,-51.37
+2022-12-31,Fulham,Southampton,2,1,H,1480.55,1405.61,74.94
+2022-12-31,Man City,Everton,1,1,D,1742.32,1426.45,315.87
+2022-12-31,Newcastle,Leeds,0,0,D,1642.73,1452.56,190.17
+2022-12-31,Brighton,Arsenal,2,4,A,1553.78,1698.25,-144.47
+2023-01-01,Tottenham,Aston Villa,0,2,A,1621.43,1486.58,134.85
+2023-01-01,Nott'm Forest,Chelsea,1,1,D,1449.18,1592.39,-143.21
+2023-01-02,Brentford,Liverpool,3,1,H,1526.6,1691.13,-164.53
+2023-01-03,Arsenal,Newcastle,0,0,D,1710.26,1636.47,73.79
+2023-01-03,Everton,Brighton,1,4,A,1434.44,1541.77,-107.33
+2023-01-03,Leicester,Fulham,0,1,A,1505.05,1488.86,16.19
+2023-01-03,Man United,Bournemouth,3,0,H,1617.29,1424.82,192.47
+2023-01-04,Southampton,Nott'm Forest,0,1,A,1397.29,1451.39,-54.1
+2023-01-04,Leeds,West Ham,2,2,D,1458.81,1452.34,6.47
+2023-01-04,Aston Villa,Wolves,1,1,D,1510.11,1423.8,86.31
+2023-01-04,Crystal Palace,Tottenham,0,4,A,1508.39,1597.9,-89.51
+2023-01-05,Chelsea,Man City,0,1,A,1590.18,1734.33,-144.15
+2023-01-12,Fulham,Chelsea,2,1,H,1505.42,1579.73,-74.31
+2023-01-13,Aston Villa,Leeds,2,1,H,1506.02,1456.79,49.23
+2023-01-14,Man United,Man City,2,1,H,1623.56,1744.78,-121.22
+2023-01-14,Brighton,Liverpool,3,0,H,1556.65,1671.32,-114.67
+2023-01-14,Everton,Southampton,1,2,A,1419.56,1383.4,36.16
+2023-01-14,Nott'm Forest,Leicester,2,0,H,1465.28,1488.5,-23.22
+2023-01-14,Wolves,West Ham,1,0,H,1427.9,1454.36,-26.46
+2023-01-14,Brentford,Bournemouth,2,0,H,1546.42,1418.55,127.87
+2023-01-15,Chelsea,Crystal Palace,1,0,H,1565.9,1491.61,74.29
+2023-01-15,Newcastle,Fulham,1,0,H,1640.27,1519.25,121.02
+2023-01-15,Tottenham,Arsenal,0,2,A,1614.67,1706.47,-91.8
+2023-01-18,Crystal Palace,Man United,1,1,D,1483.27,1639.18,-155.91
+2023-01-19,Man City,Tottenham,4,2,H,1729.16,1600.37,128.79
+2023-01-21,Liverpool,Chelsea,0,0,D,1651.98,1574.24,77.74
+2023-01-21,Bournemouth,Nott'm Forest,1,1,D,1410.87,1478.92,-68.05
+2023-01-21,Leicester,Brighton,2,2,D,1474.86,1575.99,-101.13
+2023-01-21,Southampton,Aston Villa,0,1,A,1400.68,1515.21,-114.53
+2023-01-21,West Ham,Everton,2,0,H,1442.39,1402.28,40.11
+2023-01-21,Crystal Palace,Newcastle,0,0,D,1485.83,1647.14,-161.31
+2023-01-22,Leeds,Brentford,0,0,D,1447.59,1554.1,-106.51
+2023-01-22,Man City,Wolves,3,0,H,1736.8,1439.88,296.92
+2023-01-22,Arsenal,Man United,3,2,H,1720.77,1636.62,84.15
+2023-01-23,Fulham,Tottenham,0,1,A,1512.37,1592.72,-80.35
+2023-02-03,Chelsea,Fulham,0,0,D,1578.13,1499.5,78.63
+2023-02-04,Everton,Arsenal,1,0,H,1391.34,1728.78,-337.44
+2023-02-04,Aston Villa,Leicester,2,4,A,1526.77,1475.9,50.87
+2023-02-04,Brentford,Southampton,3,0,H,1552.91,1389.12,163.79
+2023-02-04,Brighton,Bournemouth,1,0,H,1574.95,1410.96,163.99
+2023-02-04,Man United,Crystal Palace,2,1,H,1628.61,1488.53,140.08
+2023-02-04,Wolves,Liverpool,3,0,H,1436.13,1648.09,-211.96
+2023-02-04,Newcastle,West Ham,1,1,D,1644.44,1453.33,191.11
+2023-02-05,Nott'm Forest,Leeds,1,0,H,1478.83,1448.78,30.05
+2023-02-05,Tottenham,Man City,1,0,H,1605.59,1740.55,-134.96
+2023-02-08,Man United,Leeds,2,2,D,1634.94,1438.91,196.03
+2023-02-11,West Ham,Chelsea,1,1,D,1459.6,1574.22,-114.62
+2023-02-11,Arsenal,Brentford,1,1,D,1706.5,1560.06,146.44
+2023-02-11,Crystal Palace,Brighton,1,1,D,1482.21,1580.64,-98.43
+2023-02-11,Fulham,Nott'm Forest,2,0,H,1503.42,1488.7,14.72
+2023-02-11,Leicester,Tottenham,4,1,H,1496.37,1621.74,-125.37
+2023-02-11,Southampton,Wolves,1,2,A,1381.96,1459.82,-77.86
+2023-02-11,Bournemouth,Newcastle,1,1,D,1405.28,1638.16,-232.88
+2023-02-12,Leeds,Man United,0,2,A,1445.27,1628.58,-183.31
+2023-02-12,Man City,Aston Villa,3,1,H,1724.41,1506.29,218.12
+2023-02-13,Liverpool,Everton,2,0,H,1624.4,1413.63,210.77
+2023-02-15,Arsenal,Man City,1,3,A,1701.07,1729.49,-28.42
+2023-02-18,Aston Villa,Arsenal,2,4,A,1501.21,1683.95,-182.74
+2023-02-18,Brentford,Crystal Palace,1,1,D,1565.49,1483.17,82.32
+2023-02-18,Brighton,Fulham,0,1,A,1579.68,1515.41,64.27
+2023-02-18,Chelsea,Southampton,0,1,A,1572.8,1369.0,203.8
+2023-02-18,Everton,Leeds,1,0,H,1408.37,1434.86,-26.49
+2023-02-18,Nott'm Forest,Man City,1,1,D,1476.7,1746.61,-269.91
+2023-02-18,Wolves,Bournemouth,0,1,A,1472.79,1409.76,63.03
+2023-02-18,Newcastle,Liverpool,0,2,A,1633.68,1629.66,4.02
+2023-02-19,Man United,Leicester,3,0,H,1638.99,1516.22,122.77
+2023-02-19,Tottenham,West Ham,2,0,H,1601.89,1461.02,140.87
+2023-02-24,Fulham,Wolves,1,1,D,1533.67,1454.58,79.09
+2023-02-25,Everton,Aston Villa,0,2,A,1420.35,1490.78,-70.43
+2023-02-25,Leeds,Southampton,1,0,H,1422.88,1391.2,31.68
+2023-02-25,Leicester,Arsenal,0,1,A,1507.64,1694.38,-186.74
+2023-02-25,West Ham,Nott'm Forest,4,0,H,1453.77,1482.0,-28.23
+2023-02-25,Bournemouth,Man City,1,4,A,1427.98,1741.31,-313.33
+2023-02-25,Crystal Palace,Liverpool,0,0,D,1487.17,1648.19,-161.02
+2023-02-26,Tottenham,Chelsea,2,0,H,1609.15,1550.6,58.55
+2023-03-01,Arsenal,Everton,4,0,H,1703.31,1405.1,298.21
+2023-03-01,Liverpool,Wolves,2,0,H,1645.49,1458.5,186.99
+2023-03-04,Man City,Newcastle,2,0,H,1747.85,1615.14,132.71
+2023-03-04,Arsenal,Bournemouth,3,2,H,1707.28,1421.44,285.84
+2023-03-04,Aston Villa,Crystal Palace,1,0,H,1506.03,1489.86,16.17
+2023-03-04,Brighton,West Ham,4,0,H,1561.42,1469.91,91.51
+2023-03-04,Chelsea,Leeds,1,0,H,1540.39,1432.69,107.7
+2023-03-04,Wolves,Tottenham,1,0,H,1452.62,1619.35,-166.73
+2023-03-04,Southampton,Leicester,1,0,H,1381.39,1498.71,-117.32
+2023-03-05,Nott'm Forest,Everton,2,2,D,1465.86,1401.13,64.73
+2023-03-05,Liverpool,Man United,7,0,H,1651.38,1647.57,3.81
+2023-03-06,Brentford,Fulham,3,2,H,1561.49,1529.75,31.74
+2023-03-11,Bournemouth,Liverpool,1,0,H,1418.28,1667.79,-249.51
+2023-03-11,Everton,Brentford,1,0,H,1404.7,1571.3,-166.6
+2023-03-11,Leeds,Brighton,2,2,D,1425.42,1571.85,-146.43
+2023-03-11,Leicester,Chelsea,1,3,A,1483.23,1547.67,-64.44
+2023-03-11,Tottenham,Nott'm Forest,3,1,H,1602.05,1462.29,139.76
+2023-03-11,Crystal Palace,Man City,0,1,A,1479.49,1755.37,-275.88
+2023-03-12,Fulham,Arsenal,0,3,A,1519.94,1710.44,-190.5
+2023-03-12,Man United,Southampton,0,0,D,1631.16,1396.87,234.29
+2023-03-12,West Ham,Aston Villa,1,1,D,1459.49,1516.4,-56.91
+2023-03-12,Newcastle,Wolves,2,1,H,1607.63,1469.92,137.71
+2023-03-15,Brighton,Crystal Palace,1,0,H,1569.55,1473.32,96.23
+2023-03-15,Southampton,Brentford,0,2,A,1403.84,1554.0,-150.16
+2023-03-17,Nott'm Forest,Newcastle,1,2,A,1455.0,1614.02,-159.02
+2023-03-18,Aston Villa,Bournemouth,3,0,H,1516.64,1438.29,78.35
+2023-03-18,Brentford,Leicester,1,1,D,1565.77,1467.71,98.06
+2023-03-18,Southampton,Tottenham,3,3,D,1392.07,1609.34,-217.27
+2023-03-18,Wolves,Leeds,2,4,A,1463.52,1427.72,35.8
+2023-03-18,Chelsea,Everton,2,2,D,1563.18,1421.99,141.19
+2023-03-19,Arsenal,Crystal Palace,4,1,H,1721.51,1465.69,255.82
+2023-04-01,Man City,Liverpool,4,1,H,1761.54,1647.77,113.77
+2023-04-01,Arsenal,Leeds,4,1,H,1726.12,1447.59,278.53
+2023-04-01,Bournemouth,Fulham,2,1,H,1427.98,1508.87,-80.89
+2023-04-01,Brighton,Brentford,3,3,D,1577.18,1561.4,15.78
+2023-04-01,Crystal Palace,Leicester,2,1,H,1461.08,1472.09,-11.01
+2023-04-01,Nott'm Forest,Wolves,1,1,D,1445.09,1443.66,1.43
+2023-04-01,Chelsea,Aston Villa,0,2,A,1557.86,1526.95,30.91
+2023-04-02,West Ham,Southampton,1,0,H,1459.25,1396.19,63.06
+2023-04-02,Newcastle,Man United,2,0,H,1623.93,1624.19,-0.26
+2023-04-03,Everton,Tottenham,1,1,D,1427.31,1605.22,-177.91
+2023-04-04,Bournemouth,Brighton,0,2,A,1442.06,1574.89,-132.83
+2023-04-04,Leeds,Nott'm Forest,2,1,H,1443.47,1443.2,0.27
+2023-04-04,Leicester,Aston Villa,1,2,A,1460.7,1546.62,-85.92
+2023-04-04,Chelsea,Liverpool,0,0,D,1538.2,1638.86,-100.66
+2023-04-05,Man United,Brentford,1,0,H,1611.55,1563.68,47.87
+2023-04-05,West Ham,Newcastle,1,5,A,1467.97,1636.57,-168.6
+2023-04-08,Man United,Everton,2,0,H,1620.79,1430.45,190.34
+2023-04-08,Aston Villa,Nott'm Forest,2,0,H,1559.27,1432.23,127.04
+2023-04-08,Brentford,Newcastle,1,2,A,1554.44,1649.39,-94.95
+2023-04-08,Fulham,West Ham,0,1,A,1494.79,1455.15,39.64
+2023-04-08,Leicester,Bournemouth,0,1,A,1448.04,1429.55,18.49
+2023-04-08,Tottenham,Brighton,2,1,H,1602.08,1587.4,14.68
+2023-04-08,Wolves,Chelsea,1,0,H,1445.55,1539.22,-93.67
+2023-04-08,Southampton,Man City,1,4,A,1387.48,1770.45,-382.97
+2023-04-09,Leeds,Crystal Palace,1,5,A,1454.43,1472.47,-18.04
+2023-04-09,Liverpool,Arsenal,2,2,D,1637.84,1730.24,-92.4
+2023-04-15,Aston Villa,Newcastle,3,0,H,1566.98,1661.69,-94.71
+2023-04-15,Chelsea,Brighton,1,2,A,1524.64,1576.97,-52.33
+2023-04-15,Everton,Fulham,1,3,A,1424.66,1477.38,-52.72
+2023-04-15,Southampton,Crystal Palace,0,2,A,1382.8,1492.94,-110.14
+2023-04-15,Tottenham,Bournemouth,2,3,A,1612.51,1446.19,166.32
+2023-04-15,Wolves,Brentford,2,0,H,1460.12,1542.13,-82.01
+2023-04-15,Man City,Leicester,3,1,H,1775.13,1431.4,343.73
+2023-04-16,West Ham,Arsenal,2,2,D,1472.55,1729.45,-256.9
+2023-04-16,Nott'm Forest,Man United,0,2,A,1424.53,1626.58,-202.05
+2023-04-17,Leeds,Liverpool,1,6,A,1433.96,1638.62,-204.66
+2023-04-21,Arsenal,Southampton,3,3,D,1724.43,1369.31,355.12
+2023-04-22,Fulham,Leeds,2,1,H,1493.42,1422.24,71.18
+2023-04-22,Brentford,Aston Villa,1,1,D,1525.88,1585.36,-59.48
+2023-04-22,Crystal Palace,Everton,0,0,D,1506.43,1408.62,97.81
+2023-04-22,Leicester,Wolves,2,1,H,1428.71,1476.37,-47.66
+2023-04-22,Liverpool,Nott'm Forest,3,2,H,1650.35,1414.85,235.5
+2023-04-23,Bournemouth,West Ham,0,4,A,1467.5,1477.57,-10.07
+2023-04-23,Newcastle,Tottenham,6,1,H,1643.32,1591.2,52.12
+2023-04-25,Wolves,Crystal Palace,2,0,H,1463.58,1502.06,-38.48
+2023-04-25,Aston Villa,Fulham,1,0,H,1585.52,1501.87,83.65
+2023-04-25,Leeds,Leicester,1,1,D,1413.8,1441.5,-27.7
+2023-04-26,Nott'm Forest,Brighton,3,1,H,1410.79,1590.93,-180.14
+2023-04-26,Chelsea,Brentford,0,2,A,1510.69,1525.72,-15.03
+2023-04-26,West Ham,Liverpool,1,2,A,1498.45,1654.4,-155.95
+2023-04-26,Man City,Arsenal,4,1,H,1777.82,1716.06,61.76
+2023-04-27,Everton,Newcastle,1,4,A,1412.99,1656.12,-243.13
+2023-04-27,Southampton,Bournemouth,0,1,A,1377.67,1446.62,-68.95
+2023-04-27,Tottenham,Man United,2,2,D,1578.41,1636.26,-57.85
+2023-04-29,Crystal Palace,West Ham,4,3,H,1487.75,1488.43,-0.68
+2023-04-29,Brentford,Nott'm Forest,2,1,H,1543.43,1431.24,112.19
+2023-04-29,Brighton,Wolves,6,0,H,1570.48,1477.89,92.59
+2023-04-30,Bournemouth,Leeds,4,1,H,1459.93,1412.73,47.2
+2023-04-30,Fulham,Man City,1,2,A,1493.83,1788.84,-295.01
+2023-04-30,Man United,Aston Villa,1,0,H,1636.47,1593.55,42.92
+2023-04-30,Newcastle,Southampton,3,1,H,1665.06,1364.36,300.7
+2023-04-30,Liverpool,Tottenham,4,3,H,1664.42,1578.2,86.22
+2023-05-01,Leicester,Everton,2,2,D,1442.57,1404.05,38.52
+2023-05-02,Arsenal,Chelsea,3,1,H,1705.05,1492.98,212.07
+2023-05-03,Liverpool,Fulham,1,0,H,1672.37,1488.17,184.2
+2023-05-03,Man City,West Ham,3,0,H,1794.5,1477.43,317.07
+2023-05-04,Brighton,Man United,1,0,H,1581.83,1645.88,-64.05
+2023-05-06,Bournemouth,Chelsea,1,3,A,1471.58,1487.75,-16.17
+2023-05-06,Man City,Leeds,2,1,H,1797.88,1401.08,396.8
+2023-05-06,Tottenham,Crystal Palace,1,0,H,1570.25,1498.75,71.5
+2023-05-06,Wolves,Aston Villa,1,0,H,1466.54,1584.14,-117.6
+2023-05-06,Liverpool,Brentford,1,0,H,1677.55,1550.57,126.98
+2023-05-07,Newcastle,Arsenal,0,2,A,1668.42,1710.28,-41.86
+2023-05-07,West Ham,Man United,1,0,H,1474.05,1632.45,-158.4
+2023-05-08,Fulham,Leicester,5,3,H,1482.99,1439.68,43.31
+2023-05-08,Brighton,Everton,1,5,A,1595.26,1406.95,188.31
+2023-05-08,Nott'm Forest,Southampton,4,3,H,1424.1,1360.99,63.11
+2023-05-13,Leeds,Newcastle,2,2,D,1399.32,1651.9,-252.58
+2023-05-13,Aston Villa,Tottenham,2,1,H,1568.65,1578.68,-10.03
+2023-05-13,Chelsea,Nott'm Forest,2,2,D,1505.41,1432.82,72.59
+2023-05-13,Crystal Palace,Bournemouth,2,0,H,1490.32,1453.92,36.4
+2023-05-13,Man United,Wolves,2,0,H,1615.45,1482.03,133.42
+2023-05-13,Southampton,Fulham,0,2,A,1352.28,1493.81,-141.53
+2023-05-14,Brentford,West Ham,2,0,H,1543.87,1491.05,52.82
+2023-05-14,Everton,Man City,0,3,A,1436.23,1799.64,-363.41
+2023-05-14,Arsenal,Brighton,0,3,A,1726.8,1565.97,160.83
+2023-05-15,Leicester,Liverpool,0,3,A,1428.87,1684.25,-255.38
+2023-05-18,Newcastle,Brighton,4,1,H,1646.97,1592.58,54.39
+2023-05-20,Tottenham,Brentford,1,3,A,1567.33,1554.3,13.03
+2023-05-20,Bournemouth,Man United,0,1,A,1442.83,1622.95,-180.12
+2023-05-20,Fulham,Crystal Palace,2,2,D,1505.94,1501.41,4.53
+2023-05-20,Liverpool,Aston Villa,1,1,D,1692.74,1580.0,112.74
+2023-05-20,Wolves,Everton,1,1,D,1474.54,1431.08,43.46
+2023-05-20,Nott'm Forest,Arsenal,1,0,H,1436.58,1700.19,-263.61
+2023-05-21,West Ham,Leeds,3,1,H,1480.62,1404.25,76.37
+2023-05-21,Brighton,Southampton,3,1,H,1581.25,1340.14,241.11
+2023-05-21,Man City,Chelsea,1,0,H,1804.79,1501.65,303.14
+2023-05-22,Newcastle,Leicester,0,0,D,1658.3,1420.38,237.92
+2023-05-24,Brighton,Man City,1,1,D,1585.79,1807.68,-221.89
+2023-05-25,Man United,Chelsea,4,1,H,1632.11,1498.76,133.35
+2023-05-28,Arsenal,Wolves,5,0,H,1679.77,1471.51,208.26
+2023-05-28,Aston Villa,Brighton,2,1,H,1584.71,1590.02,-5.31
+2023-05-28,Brentford,Man City,1,0,H,1573.22,1803.45,-230.23
+2023-05-28,Chelsea,Newcastle,1,1,D,1490.56,1651.28,-160.72
+2023-05-28,Crystal Palace,Nott'm Forest,1,1,D,1503.39,1457.0,46.39
+2023-05-28,Everton,Bournemouth,1,0,H,1434.1,1433.67,0.43
+2023-05-28,Leeds,Tottenham,1,4,A,1394.73,1548.41,-153.68
+2023-05-28,Leicester,West Ham,2,1,H,1427.41,1490.14,-62.73
+2023-05-28,Man United,Fulham,2,1,H,1640.3,1503.97,136.33
+2023-05-28,Southampton,Liverpool,4,4,D,1335.6,1688.02,-352.42

@@ -1,0 +1,381 @@
+Date,HomeTeam,AwayTeam,FTHG,FTAG,FTR,HomeElo,AwayElo,Elo_diff
+2015-08-08,Bournemouth,Aston Villa,0,1,A,1500.0,1439.48,60.52
+2015-08-08,Chelsea,Swansea,2,2,D,1683.33,1525.53,157.8
+2015-08-08,Everton,Watford,2,2,D,1521.56,1493.16,28.4
+2015-08-08,Leicester,Sunderland,4,2,H,1495.37,1466.2,29.17
+2015-08-08,Man United,Tottenham,1,0,H,1610.09,1571.69,38.4
+2015-08-08,Norwich,Crystal Palace,1,3,A,1442.2,1517.83,-75.63
+2015-08-09,Arsenal,West Ham,0,2,A,1650.58,1465.64,184.94
+2015-08-09,Newcastle,Southampton,2,2,D,1436.62,1532.59,-95.97
+2015-08-09,Stoke,Liverpool,0,1,A,1538.6,1580.18,-41.58
+2015-08-10,West Brom,Man City,0,3,A,1491.8,1665.15,-173.35
+2015-08-14,Aston Villa,Man United,0,1,A,1457.61,1619.66,-162.05
+2015-08-15,Southampton,Everton,0,3,A,1531.7,1518.93,12.77
+2015-08-15,Sunderland,Norwich,1,3,A,1454.8,1427.18,27.62
+2015-08-15,Swansea,Newcastle,2,0,H,1531.19,1437.5,93.69
+2015-08-15,Tottenham,Stoke,2,2,D,1562.12,1524.23,37.89
+2015-08-15,Watford,West Brom,0,0,D,1495.78,1479.99,15.79
+2015-08-15,West Ham,Leicester,1,2,A,1490.69,1506.77,-16.08
+2015-08-16,Crystal Palace,Arsenal,1,2,A,1532.85,1625.54,-92.69
+2015-08-16,Man City,Chelsea,3,0,H,1676.96,1677.67,-0.71
+2015-08-17,Liverpool,Bournemouth,1,0,H,1594.55,1481.87,112.68
+2015-08-22,Crystal Palace,Aston Villa,2,1,H,1520.45,1447.81,72.64
+2015-08-22,Leicester,Tottenham,1,1,D,1522.12,1559.24,-37.12
+2015-08-22,Man United,Newcastle,0,0,D,1629.46,1428.63,200.83
+2015-08-22,Norwich,Stoke,1,1,D,1446.71,1527.11,-80.4
+2015-08-22,Sunderland,Swansea,1,1,D,1435.28,1540.06,-104.78
+2015-08-22,West Ham,Bournemouth,3,4,A,1475.34,1474.75,0.59
+2015-08-23,Everton,Man City,0,2,A,1539.59,1690.8,-151.21
+2015-08-23,Watford,Southampton,0,0,D,1493.5,1511.04,-17.54
+2015-08-23,West Brom,Chelsea,2,3,A,1482.27,1663.84,-181.57
+2015-08-24,Arsenal,Liverpool,0,0,D,1637.93,1601.67,36.26
+2015-08-29,Aston Villa,Sunderland,2,2,D,1439.42,1436.42,3.0
+2015-08-29,Bournemouth,Leicester,1,1,D,1490.73,1521.31,-30.58
+2015-08-29,Chelsea,Crystal Palace,1,2,A,1672.95,1528.85,144.1
+2015-08-29,Liverpool,West Ham,0,3,A,1604.51,1459.36,145.15
+2015-08-29,Man City,Watford,2,0,H,1702.52,1492.14,210.38
+2015-08-29,Newcastle,Arsenal,0,1,A,1435.07,1635.1,-200.03
+2015-08-29,Stoke,West Brom,0,1,A,1526.67,1473.16,53.51
+2015-08-29,Tottenham,Everton,0,0,D,1560.04,1527.86,32.18
+2015-08-30,Southampton,Norwich,3,0,H,1512.4,1447.16,65.24
+2015-08-30,Swansea,Man United,2,1,H,1538.92,1623.02,-84.1
+2015-09-12,Arsenal,Stoke,2,0,H,1643.58,1508.78,134.8
+2015-09-12,Crystal Palace,Man City,0,1,A,1549.56,1707.79,-158.23
+2015-09-12,Everton,Chelsea,3,1,H,1530.59,1652.23,-121.64
+2015-09-12,Man United,Liverpool,3,1,H,1608.81,1578.42,30.39
+2015-09-12,Norwich,Bournemouth,3,1,H,1436.29,1489.74,-53.45
+2015-09-12,Watford,Swansea,1,0,H,1486.87,1553.13,-66.26
+2015-09-12,West Brom,Southampton,0,0,D,1491.05,1523.26,-32.21
+2015-09-13,Leicester,Aston Villa,3,2,H,1522.3,1437.48,84.82
+2015-09-13,Sunderland,Tottenham,0,1,A,1438.35,1557.31,-118.96
+2015-09-14,West Ham,Newcastle,2,0,H,1485.44,1426.59,58.85
+2015-09-19,Aston Villa,West Brom,0,1,A,1429.49,1490.11,-60.62
+2015-09-19,Bournemouth,Sunderland,2,0,H,1474.76,1426.96,47.8
+2015-09-19,Chelsea,Arsenal,2,0,H,1634.24,1651.03,-16.79
+2015-09-19,Man City,West Ham,1,2,A,1717.73,1495.64,222.09
+2015-09-19,Newcastle,Watford,1,2,A,1416.4,1500.39,-83.99
+2015-09-19,Stoke,Leicester,2,2,D,1501.33,1530.3,-28.97
+2015-09-19,Swansea,Everton,0,0,D,1539.61,1548.59,-8.98
+2015-09-20,Liverpool,Norwich,1,1,D,1567.08,1451.27,115.81
+2015-09-20,Southampton,Man United,2,3,A,1524.21,1620.16,-95.95
+2015-09-20,Tottenham,Crystal Palace,1,0,H,1568.7,1539.63,29.07
+2015-09-26,Leicester,Arsenal,2,5,A,1531.33,1637.67,-106.34
+2015-09-26,Liverpool,Aston Villa,3,2,H,1562.3,1415.85,146.45
+2015-09-26,Man United,Sunderland,3,0,H,1632.43,1416.33,216.1
+2015-09-26,Newcastle,Chelsea,2,2,D,1403.67,1647.59,-243.92
+2015-09-26,Southampton,Swansea,3,1,H,1511.94,1538.01,-26.07
+2015-09-26,Stoke,Bournemouth,2,1,H,1500.29,1485.39,14.9
+2015-09-26,Tottenham,Man City,4,1,H,1578.61,1695.13,-116.52
+2015-09-26,West Ham,Norwich,2,2,D,1518.24,1456.05,62.19
+2015-09-27,Watford,Crystal Palace,0,1,A,1513.12,1529.72,-16.6
+2015-09-28,West Brom,Everton,2,3,A,1503.74,1550.19,-46.45
+2015-10-03,Aston Villa,Stoke,0,1,A,1409.7,1510.72,-101.02
+2015-10-03,Bournemouth,Watford,1,1,D,1474.97,1497.79,-22.82
+2015-10-03,Chelsea,Southampton,1,3,A,1642.86,1525.7,117.16
+2015-10-03,Crystal Palace,West Brom,2,0,H,1545.05,1489.56,55.49
+2015-10-03,Man City,Newcastle,6,1,H,1675.7,1408.41,267.29
+2015-10-03,Norwich,Leicester,1,2,A,1459.55,1516.4,-56.85
+2015-10-03,Sunderland,West Ham,2,2,D,1410.72,1514.73,-104.01
+2015-10-04,Arsenal,Man United,3,0,H,1652.6,1638.03,14.57
+2015-10-04,Everton,Liverpool,1,1,D,1564.37,1568.45,-4.08
+2015-10-04,Swansea,Tottenham,2,2,D,1524.25,1598.03,-73.78
+2015-10-17,Chelsea,Aston Villa,2,0,H,1619.91,1397.63,222.28
+2015-10-17,Crystal Palace,West Ham,1,3,A,1555.37,1513.62,41.75
+2015-10-17,Everton,Man United,0,3,A,1562.64,1624.91,-62.27
+2015-10-17,Man City,Bournemouth,5,1,H,1680.58,1473.76,206.82
+2015-10-17,Southampton,Leicester,2,2,D,1548.65,1530.19,18.46
+2015-10-17,Tottenham,Liverpool,0,0,D,1597.78,1570.19,27.59
+2015-10-17,Watford,Arsenal,0,3,A,1498.99,1665.72,-166.73
+2015-10-17,West Brom,Sunderland,1,0,H,1479.23,1411.84,67.39
+2015-10-18,Newcastle,Norwich,6,2,H,1403.53,1445.77,-42.24
+2015-10-19,Swansea,Stoke,0,1,A,1524.5,1522.79,1.71
+2015-10-24,Arsenal,Everton,2,1,H,1677.83,1545.57,132.26
+2015-10-24,Aston Villa,Swansea,1,2,A,1392.65,1508.48,-115.83
+2015-10-24,Leicester,Crystal Palace,1,0,H,1532.54,1535.27,-2.73
+2015-10-24,Norwich,West Brom,0,1,A,1428.91,1487.8,-58.89
+2015-10-24,Stoke,Watford,0,2,A,1538.81,1486.88,51.93
+2015-10-24,West Ham,Chelsea,2,1,H,1533.73,1624.89,-91.16
+2015-10-25,Bournemouth,Tottenham,1,5,A,1467.52,1595.18,-127.66
+2015-10-25,Liverpool,Southampton,1,1,D,1572.79,1546.29,26.5
+2015-10-25,Man United,Man City,0,0,D,1641.97,1686.82,-44.85
+2015-10-25,Sunderland,Newcastle,3,0,H,1403.27,1420.4,-17.13
+2015-10-31,Chelsea,Liverpool,1,3,A,1610.41,1570.22,40.19
+2015-10-31,Crystal Palace,Man United,0,0,D,1524.19,1641.39,-117.2
+2015-10-31,Man City,Norwich,2,1,H,1687.4,1415.2,272.2
+2015-10-31,Newcastle,Stoke,0,0,D,1405.78,1518.29,-112.51
+2015-10-31,Swansea,Arsenal,0,3,A,1519.99,1684.38,-164.39
+2015-10-31,Watford,West Ham,2,0,H,1507.4,1548.2,-40.8
+2015-10-31,West Brom,Leicester,2,3,A,1501.5,1543.62,-42.12
+2015-11-01,Everton,Sunderland,6,2,H,1539.02,1417.88,121.14
+2015-11-01,Southampton,Bournemouth,2,0,H,1548.86,1452.69,96.17
+2015-11-02,Tottenham,Aston Villa,3,1,H,1610.0,1381.14,228.86
+2015-11-07,Bournemouth,Newcastle,0,1,A,1443.91,1407.14,36.77
+2015-11-07,Leicester,Watford,2,1,H,1557.97,1521.82,36.15
+2015-11-07,Man United,West Brom,2,0,H,1639.9,1487.15,152.75
+2015-11-07,Norwich,Swansea,1,0,H,1411.82,1507.77,-95.95
+2015-11-07,Stoke,Chelsea,1,0,H,1516.93,1590.36,-73.43
+2015-11-07,Sunderland,Southampton,0,1,A,1408.68,1557.64,-148.96
+2015-11-07,West Ham,Everton,1,1,D,1533.79,1548.23,-14.44
+2015-11-08,Arsenal,Tottenham,1,1,D,1696.59,1614.82,81.77
+2015-11-08,Aston Villa,Man City,0,0,D,1376.32,1690.78,-314.46
+2015-11-08,Liverpool,Crystal Palace,1,2,A,1590.26,1525.68,64.58
+2015-11-21,Chelsea,Norwich,1,0,H,1576.57,1426.48,150.09
+2015-11-21,Everton,Aston Villa,4,0,H,1549.68,1382.48,167.2
+2015-11-21,Man City,Liverpool,1,4,A,1684.63,1572.0,112.63
+2015-11-21,Newcastle,Leicester,0,3,A,1424.44,1567.62,-143.18
+2015-11-21,Southampton,Stoke,0,1,A,1567.92,1530.73,37.19
+2015-11-21,Swansea,Bournemouth,2,2,D,1493.11,1426.61,66.5
+2015-11-21,Watford,Man United,1,2,A,1512.17,1646.78,-134.61
+2015-11-21,West Brom,Arsenal,2,1,H,1480.27,1692.6,-212.33
+2015-11-22,Tottenham,West Ham,4,1,H,1618.81,1532.34,86.47
+2015-11-23,Crystal Palace,Sunderland,0,1,A,1543.95,1398.4,145.55
+2015-11-28,Aston Villa,Watford,2,3,A,1374.97,1501.36,-126.39
+2015-11-28,Bournemouth,Everton,3,3,D,1430.22,1557.19,-126.97
+2015-11-28,Crystal Palace,Newcastle,5,1,H,1523.19,1411.26,111.93
+2015-11-28,Leicester,Man United,1,1,D,1580.81,1657.59,-76.78
+2015-11-28,Man City,Southampton,3,1,H,1659.72,1550.6,109.12
+2015-11-28,Sunderland,Stoke,2,0,H,1419.16,1548.04,-128.88
+2015-11-29,Liverpool,Swansea,1,0,H,1596.9,1489.5,107.4
+2015-11-29,Norwich,Arsenal,1,1,D,1420.43,1673.75,-253.32
+2015-11-29,Tottenham,Chelsea,0,0,D,1628.8,1582.62,46.18
+2015-11-29,West Ham,West Brom,1,1,D,1522.36,1499.13,23.23
+2015-12-05,Arsenal,Sunderland,3,1,H,1668.8,1437.47,231.33
+2015-12-05,Chelsea,Bournemouth,0,1,A,1585.72,1431.99,153.73
+2015-12-05,Man United,West Ham,0,0,D,1657.25,1519.87,137.38
+2015-12-05,Southampton,Aston Villa,1,1,D,1542.28,1363.86,178.42
+2015-12-05,Stoke,Man City,2,0,H,1529.73,1668.04,-138.31
+2015-12-05,Swansea,Leicester,0,3,A,1482.22,1581.15,-98.93
+2015-12-05,Watford,Norwich,2,0,H,1512.47,1425.38,87.09
+2015-12-05,West Brom,Tottenham,1,1,D,1501.61,1625.7,-124.09
+2015-12-06,Newcastle,Liverpool,2,0,H,1401.68,1604.18,-202.5
+2015-12-07,Everton,Crystal Palace,1,1,D,1555.42,1532.77,22.65
+2015-12-12,Bournemouth,Man United,2,1,H,1452.96,1652.0,-199.04
+2015-12-12,Crystal Palace,Southampton,1,0,H,1535.24,1536.23,-0.99
+2015-12-12,Man City,Swansea,2,1,H,1649.33,1466.93,182.4
+2015-12-12,Norwich,Everton,1,1,D,1416.26,1552.95,-136.69
+2015-12-12,Sunderland,Watford,0,1,A,1432.71,1521.59,-88.88
+2015-12-12,West Ham,Stoke,0,0,D,1525.12,1548.45,-23.33
+2015-12-13,Aston Villa,Arsenal,0,2,A,1369.9,1673.57,-303.67
+2015-12-13,Liverpool,West Brom,2,2,D,1582.86,1503.3,79.56
+2015-12-13,Tottenham,Newcastle,1,2,A,1624.02,1423.01,201.01
+2015-12-14,Leicester,Chelsea,2,1,H,1596.43,1564.74,31.69
+2015-12-19,Chelsea,Sunderland,3,1,H,1554.93,1420.16,134.77
+2015-12-19,Everton,Leicester,2,3,A,1550.92,1606.24,-55.32
+2015-12-19,Man United,Norwich,1,2,A,1633.59,1418.3,215.29
+2015-12-19,Newcastle,Aston Villa,1,1,D,1445.15,1363.65,81.5
+2015-12-19,Southampton,Tottenham,0,2,A,1525.22,1601.88,-76.66
+2015-12-19,Stoke,Crystal Palace,1,2,A,1549.64,1546.25,3.39
+2015-12-19,West Brom,Bournemouth,1,2,A,1507.24,1471.38,35.86
+2015-12-20,Swansea,West Ham,0,0,D,1461.71,1523.92,-62.21
+2015-12-20,Watford,Liverpool,3,0,H,1534.13,1578.92,-44.79
+2015-12-21,Arsenal,Man City,2,1,H,1679.82,1654.55,25.27
+2015-12-26,Aston Villa,West Ham,1,1,D,1367.63,1524.0,-156.37
+2015-12-26,Bournemouth,Crystal Palace,0,0,D,1488.65,1562.33,-73.68
+2015-12-26,Chelsea,Watford,2,2,D,1562.38,1550.08,12.3
+2015-12-26,Liverpool,Leicester,1,0,H,1562.98,1620.08,-57.1
+2015-12-26,Man City,Sunderland,4,1,H,1644.51,1412.71,231.8
+2015-12-26,Newcastle,Everton,0,1,A,1441.16,1537.08,-95.92
+2015-12-26,Southampton,Arsenal,4,0,H,1510.25,1689.87,-179.62
+2015-12-26,Stoke,Man United,2,0,H,1533.56,1611.13,-77.57
+2015-12-26,Swansea,West Brom,1,0,H,1461.63,1489.97,-28.34
+2015-12-26,Tottenham,Norwich,3,0,H,1616.85,1440.76,176.09
+2015-12-28,Arsenal,Bournemouth,2,0,H,1666.07,1488.9,177.17
+2015-12-28,Crystal Palace,Swansea,0,0,D,1562.08,1473.68,88.4
+2015-12-28,Everton,Stoke,3,4,A,1549.35,1549.61,-0.26
+2015-12-28,Man United,Chelsea,0,0,D,1595.07,1560.19,34.88
+2015-12-28,Norwich,Aston Villa,2,0,H,1433.99,1370.2,63.79
+2015-12-28,Watford,Tottenham,1,2,A,1552.27,1623.61,-71.34
+2015-12-28,West Brom,Newcastle,1,0,H,1477.92,1428.89,49.03
+2015-12-28,West Ham,Southampton,2,1,H,1521.43,1534.04,-12.61
+2015-12-29,Leicester,Man City,0,0,D,1606.92,1649.7,-42.78
+2015-12-30,Sunderland,Liverpool,0,1,A,1407.52,1576.14,-168.62
+2016-01-02,Arsenal,Newcastle,1,0,H,1672.23,1419.7,252.53
+2016-01-02,Leicester,Bournemouth,0,0,D,1606.28,1482.74,123.54
+2016-01-02,Man United,Swansea,2,1,H,1592.28,1477.83,114.45
+2016-01-02,Norwich,Southampton,1,0,H,1443.99,1522.59,-78.6
+2016-01-02,Sunderland,Aston Villa,3,1,H,1397.95,1360.2,37.75
+2016-01-02,Watford,Man City,1,2,A,1539.05,1650.34,-111.29
+2016-01-02,West Brom,Stoke,2,1,H,1487.12,1565.56,-78.44
+2016-01-02,West Ham,Liverpool,2,0,H,1532.88,1585.7,-52.82
+2016-01-03,Crystal Palace,Chelsea,0,3,A,1557.94,1562.99,-5.05
+2016-01-03,Everton,Tottenham,1,1,D,1533.4,1636.83,-103.43
+2016-01-12,Aston Villa,Crystal Palace,1,0,H,1349.16,1538.11,-188.95
+2016-01-12,Bournemouth,West Ham,1,3,A,1487.69,1547.83,-60.14
+2016-01-12,Newcastle,Man United,3,3,D,1415.97,1599.35,-183.38
+2016-01-13,Chelsea,West Brom,2,2,D,1582.82,1501.1,81.72
+2016-01-13,Liverpool,Arsenal,3,3,D,1570.75,1675.96,-105.21
+2016-01-13,Man City,Everton,0,0,D,1662.02,1534.5,127.52
+2016-01-13,Southampton,Watford,2,0,H,1508.6,1527.36,-18.76
+2016-01-13,Stoke,Norwich,3,1,H,1551.57,1457.98,93.59
+2016-01-13,Swansea,Sunderland,2,4,A,1470.76,1408.99,61.77
+2016-01-13,Tottenham,Leicester,0,1,A,1635.73,1601.33,34.4
+2016-01-16,Aston Villa,Leicester,1,1,D,1367.24,1618.55,-251.31
+2016-01-16,Bournemouth,Norwich,3,0,H,1471.98,1449.11,22.87
+2016-01-16,Chelsea,Everton,3,3,D,1578.83,1539.54,39.29
+2016-01-16,Man City,Crystal Palace,4,0,H,1656.99,1520.04,136.95
+2016-01-16,Newcastle,West Ham,2,1,H,1419.25,1563.54,-144.29
+2016-01-16,Southampton,West Brom,3,0,H,1522.04,1505.09,16.95
+2016-01-16,Tottenham,Sunderland,4,1,H,1618.52,1429.9,188.62
+2016-01-17,Liverpool,Man United,0,1,A,1571.9,1596.06,-24.16
+2016-01-17,Stoke,Arsenal,0,0,D,1560.44,1674.81,-114.37
+2016-01-18,Swansea,Watford,1,0,H,1449.85,1513.92,-64.07
+2016-01-23,Crystal Palace,Tottenham,1,3,A,1511.44,1624.9,-113.46
+2016-01-23,Leicester,Stoke,3,0,H,1613.65,1561.86,51.79
+2016-01-23,Man United,Southampton,0,1,A,1611.11,1535.05,76.06
+2016-01-23,Norwich,Liverpool,4,5,A,1436.37,1556.86,-120.49
+2016-01-23,Sunderland,Bournemouth,1,1,D,1423.52,1484.72,-61.2
+2016-01-23,Watford,Newcastle,2,1,H,1500.49,1435.73,64.76
+2016-01-23,West Brom,Aston Villa,0,0,D,1492.08,1372.14,119.94
+2016-01-23,West Ham,Man City,2,2,D,1547.06,1665.58,-118.52
+2016-01-24,Arsenal,Chelsea,0,1,A,1673.4,1575.91,97.49
+2016-01-24,Everton,Swansea,1,2,A,1542.45,1463.28,79.17
+2016-02-02,Arsenal,Southampton,0,0,D,1654.06,1553.7,100.36
+2016-02-02,Crystal Palace,Bournemouth,1,2,A,1498.09,1484.83,13.26
+2016-02-02,Leicester,Liverpool,2,0,H,1625.09,1568.2,56.89
+2016-02-02,Man United,Stoke,3,0,H,1592.46,1550.41,42.05
+2016-02-02,Norwich,Tottenham,0,3,A,1425.04,1638.24,-213.2
+2016-02-02,Sunderland,Man City,0,1,A,1423.41,1664.06,-240.65
+2016-02-02,West Brom,Swansea,1,1,D,1487.21,1482.03,5.18
+2016-02-02,West Ham,Aston Villa,2,0,H,1548.58,1377.01,171.57
+2016-02-03,Everton,Newcastle,3,0,H,1523.7,1427.08,96.62
+2016-02-03,Watford,Chelsea,0,0,D,1509.15,1595.25,-86.1
+2016-02-06,Aston Villa,Norwich,2,0,H,1370.69,1414.92,-44.23
+2016-02-06,Liverpool,Sunderland,2,2,D,1557.93,1416.23,141.7
+2016-02-06,Man City,Leicester,1,3,A,1671.24,1635.36,35.88
+2016-02-06,Newcastle,West Brom,1,0,H,1417.5,1485.22,-67.72
+2016-02-06,Southampton,West Ham,1,0,H,1558.13,1554.9,3.23
+2016-02-06,Stoke,Everton,0,3,A,1538.54,1533.28,5.26
+2016-02-06,Swansea,Crystal Palace,1,1,D,1484.03,1481.64,2.39
+2016-02-06,Tottenham,Watford,1,0,H,1648.36,1509.76,138.6
+2016-02-07,Bournemouth,Arsenal,0,2,A,1501.28,1649.63,-148.35
+2016-02-07,Chelsea,Man United,1,1,D,1594.65,1604.33,-9.68
+2016-02-13,Bournemouth,Stoke,1,3,A,1489.43,1518.23,-28.8
+2016-02-13,Chelsea,Newcastle,5,1,H,1593.07,1431.07,162.0
+2016-02-13,Crystal Palace,Watford,1,2,A,1483.56,1503.39,-19.83
+2016-02-13,Everton,West Brom,0,1,A,1553.59,1471.64,81.95
+2016-02-13,Norwich,West Ham,2,2,D,1400.35,1544.05,-143.7
+2016-02-13,Sunderland,Man United,2,1,H,1421.56,1605.91,-184.35
+2016-02-13,Swansea,Southampton,0,1,A,1482.11,1568.99,-86.88
+2016-02-14,Arsenal,Leicester,2,1,H,1661.47,1655.23,6.24
+2016-02-14,Aston Villa,Liverpool,0,6,A,1385.26,1552.59,-167.33
+2016-02-14,Man City,Tottenham,1,2,A,1651.37,1654.73,-3.36
+2016-02-27,Leicester,Norwich,1,0,H,1644.49,1402.58,241.91
+2016-02-27,Southampton,Chelsea,1,2,A,1581.61,1600.76,-19.15
+2016-02-27,Stoke,Aston Villa,2,1,H,1535.33,1371.18,164.15
+2016-02-27,Watford,Bournemouth,0,0,D,1518.59,1472.33,46.26
+2016-02-27,West Brom,Crystal Palace,3,2,H,1490.49,1468.35,22.14
+2016-02-27,West Ham,Sunderland,1,0,H,1541.82,1439.48,102.34
+2016-02-28,Tottenham,Swansea,2,1,H,1670.56,1469.49,201.07
+2016-02-28,Man United,Arsenal,3,2,H,1587.99,1672.22,-84.23
+2016-03-01,Aston Villa,Everton,1,3,A,1365.5,1534.74,-169.24
+2016-03-01,Bournemouth,Southampton,2,0,H,1475.43,1566.37,-90.94
+2016-03-01,Leicester,West Brom,2,2,D,1648.42,1500.65,147.77
+2016-03-01,Norwich,Chelsea,1,2,A,1398.65,1615.99,-217.34
+2016-03-01,Sunderland,Crystal Palace,2,2,D,1432.04,1458.19,-26.15
+2016-03-02,Arsenal,Swansea,1,2,A,1658.01,1464.7,193.31
+2016-03-02,Liverpool,Man City,3,0,H,1566.67,1635.54,-68.87
+2016-03-02,Man United,Watford,1,0,H,1602.2,1515.5,86.7
+2016-03-02,Stoke,Newcastle,1,0,H,1541.01,1423.38,117.63
+2016-03-02,West Ham,Tottenham,1,0,H,1549.26,1675.35,-126.09
+2016-03-05,Chelsea,Stoke,1,1,D,1623.9,1547.99,75.91
+2016-03-05,Everton,West Ham,2,3,A,1545.72,1565.07,-19.35
+2016-03-05,Man City,Aston Villa,4,0,H,1618.42,1354.52,263.9
+2016-03-05,Newcastle,Bournemouth,1,3,A,1416.4,1492.08,-75.68
+2016-03-05,Southampton,Sunderland,1,1,D,1549.73,1430.92,118.81
+2016-03-05,Swansea,Norwich,1,0,H,1486.67,1390.74,95.93
+2016-03-05,Tottenham,Arsenal,2,2,D,1659.54,1636.04,23.5
+2016-03-05,Watford,Leicester,0,1,A,1507.56,1642.96,-135.4
+2016-03-06,Crystal Palace,Liverpool,1,2,A,1459.31,1583.79,-124.48
+2016-03-06,West Brom,Man United,1,0,H,1506.1,1610.13,-104.03
+2016-03-12,Bournemouth,Swansea,3,2,H,1507.09,1494.31,12.78
+2016-03-12,Norwich,Man City,0,0,D,1383.1,1623.14,-240.04
+2016-03-12,Stoke,Southampton,1,2,A,1551.83,1544.88,6.95
+2016-03-13,Aston Villa,Tottenham,0,2,A,1349.79,1657.04,-307.25
+2016-03-14,Leicester,Newcastle,1,0,H,1653.74,1401.39,252.35
+2016-03-19,Chelsea,West Ham,2,2,D,1620.06,1580.29,39.77
+2016-03-19,Crystal Palace,Leicester,0,1,A,1448.12,1657.47,-209.35
+2016-03-19,Everton,Arsenal,0,2,A,1530.5,1638.53,-108.03
+2016-03-19,Swansea,Aston Villa,1,0,H,1483.81,1343.64,140.17
+2016-03-19,Watford,Stoke,1,2,A,1496.79,1535.62,-38.83
+2016-03-19,West Brom,Norwich,0,1,A,1521.08,1387.75,133.33
+2016-03-20,Man City,Man United,0,1,A,1618.49,1595.16,23.33
+2016-03-20,Newcastle,Sunderland,1,1,D,1397.65,1435.77,-38.12
+2016-03-20,Southampton,Liverpool,3,2,H,1561.1,1594.97,-33.87
+2016-03-20,Tottenham,Bournemouth,3,0,H,1663.2,1517.59,145.61
+2016-04-02,Arsenal,Watford,4,0,H,1652.12,1482.31,169.81
+2016-04-02,Aston Villa,Chelsea,0,4,A,1337.31,1617.13,-279.82
+2016-04-02,Bournemouth,Man City,0,4,A,1509.83,1601.68,-91.85
+2016-04-02,Liverpool,Tottenham,1,1,D,1582.71,1670.97,-88.26
+2016-04-02,Norwich,Newcastle,3,2,H,1408.16,1396.88,11.28
+2016-04-02,Stoke,Swansea,2,2,D,1550.1,1490.13,59.97
+2016-04-02,Sunderland,West Brom,0,0,D,1436.54,1500.66,-64.12
+2016-04-02,West Ham,Crystal Palace,2,2,D,1583.22,1439.95,143.27
+2016-04-03,Leicester,Southampton,1,0,H,1665.64,1573.36,92.28
+2016-04-03,Man United,Everton,1,0,H,1611.98,1516.91,95.07
+2016-04-09,Aston Villa,Bournemouth,1,2,A,1329.19,1493.17,-163.98
+2016-04-09,Crystal Palace,Norwich,1,0,H,1445.32,1418.72,26.6
+2016-04-09,Man City,West Brom,2,1,H,1618.33,1500.69,117.64
+2016-04-09,Southampton,Newcastle,3,1,H,1565.6,1386.33,179.27
+2016-04-09,Swansea,Chelsea,1,0,H,1493.58,1625.25,-131.67
+2016-04-09,Watford,Everton,1,1,D,1474.89,1509.25,-34.36
+2016-04-09,West Ham,Arsenal,3,3,D,1577.86,1659.54,-81.68
+2016-04-10,Liverpool,Stoke,4,1,H,1583.38,1546.65,36.73
+2016-04-10,Sunderland,Leicester,0,2,A,1436.52,1673.4,-236.88
+2016-04-10,Tottenham,Man United,3,0,H,1670.3,1619.65,50.65
+2016-04-13,Crystal Palace,Everton,0,0,D,1455.31,1510.13,-54.82
+2016-04-16,Chelsea,Man City,0,3,A,1609.23,1625.31,-16.08
+2016-04-16,Everton,Southampton,1,1,D,1510.42,1571.7,-61.28
+2016-04-16,Man United,Aston Villa,1,0,H,1608.15,1319.46,288.69
+2016-04-16,Newcastle,Swansea,3,0,H,1380.23,1509.6,-129.37
+2016-04-16,Norwich,Sunderland,0,3,A,1408.72,1428.12,-19.4
+2016-04-16,West Brom,Watford,0,1,A,1493.71,1474.01,19.7
+2016-04-17,Arsenal,Crystal Palace,1,1,D,1659.06,1455.02,204.04
+2016-04-17,Bournemouth,Liverpool,1,2,A,1502.9,1595.49,-92.59
+2016-04-17,Leicester,West Ham,2,2,D,1681.8,1578.33,103.47
+2016-04-18,Stoke,Tottenham,0,4,A,1534.54,1681.79,-147.25
+2016-04-19,Newcastle,Man City,1,1,D,1400.26,1644.61,-244.35
+2016-04-20,Liverpool,Everton,4,0,H,1607.89,1510.31,97.58
+2016-04-20,Man United,Crystal Palace,2,0,H,1611.26,1461.52,149.74
+2016-04-20,West Ham,Watford,3,1,H,1582.84,1490.69,92.15
+2016-04-21,Arsenal,West Brom,2,0,H,1652.56,1477.03,175.53
+2016-04-23,Aston Villa,Southampton,2,4,A,1316.35,1571.81,-255.46
+2016-04-23,Bournemouth,Chelsea,1,4,A,1490.5,1589.93,-99.43
+2016-04-23,Liverpool,Newcastle,2,2,D,1618.06,1405.01,213.05
+2016-04-23,Man City,Stoke,4,0,H,1639.86,1520.68,119.18
+2016-04-24,Leicester,Swansea,4,0,H,1677.29,1489.57,187.72
+2016-04-24,Sunderland,Arsenal,0,0,D,1447.26,1658.77,-211.51
+2016-04-25,Tottenham,West Brom,1,1,D,1695.64,1470.82,224.82
+2016-04-30,Arsenal,Norwich,1,0,H,1654.79,1389.58,265.21
+2016-04-30,Everton,Bournemouth,2,1,H,1500.14,1475.25,24.89
+2016-04-30,Newcastle,Crystal Palace,1,0,H,1411.65,1454.54,-42.89
+2016-04-30,Stoke,Sunderland,1,1,D,1511.4,1451.24,60.16
+2016-04-30,Watford,Aston Villa,3,2,H,1481.77,1308.59,173.18
+2016-04-30,West Brom,West Ham,0,3,A,1477.65,1591.76,-114.11
+2016-05-01,Man United,Leicester,1,1,D,1618.24,1684.13,-65.89
+2016-05-01,Southampton,Man City,4,2,H,1579.57,1649.14,-69.57
+2016-05-01,Swansea,Liverpool,3,1,H,1482.74,1611.42,-128.68
+2016-05-02,Chelsea,Tottenham,2,2,D,1605.19,1688.82,-83.63
+2016-05-07,Aston Villa,Newcastle,0,0,D,1303.14,1424.26,-121.12
+2016-05-07,Bournemouth,West Brom,1,1,D,1465.19,1463.1,2.09
+2016-05-07,Crystal Palace,Stoke,2,1,H,1441.93,1507.94,-66.01
+2016-05-07,Leicester,Everton,3,1,H,1684.1,1510.2,173.9
+2016-05-07,Norwich,Man United,0,1,A,1386.08,1618.26,-232.18
+2016-05-07,Sunderland,Chelsea,3,2,H,1454.7,1605.73,-151.03
+2016-05-07,West Ham,Swansea,1,4,A,1606.32,1501.04,105.28
+2016-05-08,Liverpool,Watford,2,0,H,1593.12,1487.22,105.9
+2016-05-08,Man City,Arsenal,2,2,D,1633.45,1658.29,-24.84
+2016-05-08,Tottenham,Southampton,1,2,A,1688.28,1595.27,93.01
+2016-05-10,West Ham,Man United,3,2,H,1581.69,1625.71,-44.02
+2016-05-11,Liverpool,Chelsea,1,1,D,1601.55,1588.99,12.56
+2016-05-11,Norwich,Watford,4,2,H,1378.64,1478.79,-100.15
+2016-05-11,Sunderland,Everton,3,0,H,1471.43,1503.95,-32.52
+2016-05-15,Arsenal,Aston Villa,4,0,H,1659.44,1304.74,354.7
+2016-05-15,Chelsea,Leicester,1,1,D,1591.19,1690.35,-99.16
+2016-05-15,Everton,Norwich,3,0,H,1488.6,1395.69,92.91
+2016-05-15,Newcastle,Tottenham,5,1,H,1422.66,1669.08,-246.42
+2016-05-15,Southampton,Crystal Palace,4,1,H,1614.47,1455.44,159.03
+2016-05-15,Stoke,West Ham,2,1,H,1494.44,1594.35,-99.91
+2016-05-15,Swansea,Man City,1,1,D,1525.66,1632.3,-106.64
+2016-05-15,Watford,Sunderland,2,2,D,1461.73,1486.79,-25.06
+2016-05-15,West Brom,Liverpool,1,1,D,1465.0,1599.35,-134.35
+2016-05-17,Man United,Bournemouth,3,1,H,1613.05,1463.28,149.77

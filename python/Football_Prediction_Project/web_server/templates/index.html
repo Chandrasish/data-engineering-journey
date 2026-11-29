@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Smart Football Predictor — 2026/27 EPL</title>
+	<link rel="stylesheet" type="text/css" href="/static/style.css">
+	<link rel="shortcut icon" href="{{ url_for('static', filename='favicon_1.ico') }}">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+	<div class="container">
+		<header class="site-header">
+			<div class="header-top">
+				<span class="season-badge">Premier League 2026/27</span>
+				<div class="media_links">
+					<a class="social-btn" href="https://www.linkedin.com/in/chandrasish-chakraborty/" target="_blank" rel="noopener noreferrer" title="LinkedIn">
+						<img class="linkedin" src="/static/images/Linkedin_logo_b.png" alt="LinkedIn">
+					</a>
+					<a class="social-btn" href="https://github.com/Chandrasish" target="_blank" rel="noopener noreferrer" title="GitHub">
+						<img class="github" src="/static/images/Github_logo.png" alt="GitHub">
+					</a>
+				</div>
+			</div>
+
+			<div class="web_logo_container">
+				<img class="web_logo" src="/static/images/Smart_Football_Predictor-logo.png" alt="Smart Football Predictor">
+			</div>
+
+			<p class="web_description">
+				Machine learning match outcome probabilities powered by a Random Forest model trained on multi-season Premier League form and match statistics.
+			</p>
+		</header>
+
+		<div class="controls-bar">
+			<input type="text" id="teamSearch" class="search-input" placeholder="Search team (e.g. Arsenal, Liverpool)..." aria-label="Search team">
+			<div class="legend">
+				<span class="legend-item"><span class="dot dot-home"></span>Home Win</span>
+				<span class="legend-item"><span class="dot dot-draw"></span>Draw</span>
+				<span class="legend-item"><span class="dot dot-away"></span>Away Win</span>
+			</div>
+		</div>
+
+		<main class="matches-grid" id="matchesGrid">
+			{% if gameweeks|length == 0 %}
+			<div class="empty-state">
+				<h3>No upcoming fixtures found</h3>
+				<p>Run <code>live_2026_pipeline.py</code> to fetch the latest Premier League schedule and predictions.</p>
+			</div>
+			{% endif %}
+
+			{% for gw in gameweeks %}
+			<section class="gameweek-section">
+				<div class="gameweek-header">
+					<h2 class="gameweek-title">{{ gw.label }}</h2>
+					<div class="gameweek-meta">
+						{% if gw.date_range %}<span class="gw-dates">{{ gw.date_range }}</span>{% endif %}
+						<span class="gw-count">{{ gw.indices|length }} matches</span>
+					</div>
+				</div>
+
+				<div class="gameweek-matches">
+					{% for n in gw.indices %}
+			<article class="game" data-teams="{{ (pl_pred['Home Team'][n] ~ ' ' ~ pl_pred['Away Team'][n])|lower }}">
+				<div class="match-meta">
+					<span class="meta-pill">
+						{{ pl_pred['Game Date'][n] }}{% if 'Kickoff IST' in pl_pred.columns and pl_pred['Kickoff IST'][n] %} at {{ pl_pred['Kickoff IST'][n] }}{% endif %}
+					</span>
+					<span class="meta-venue">{{ pl_pred['Venue'][n] }}</span>
+				</div>
+
+				<div class="matchup-row">
+					<div class="team-side team-home">
+						{% if pl_pred['Home Team Logo'][n] %}
+						<img class="logo_png" src="{{ pl_pred['Home Team Logo'][n] }}" alt="{{ pl_pred['Home Team'][n] }} crest" loading="lazy">
+						{% endif %}
+						<span class="team-name">{{ pl_pred['Home Team'][n] }}</span>
+					</div>
+
+					<span class="vs-badge">VS</span>
+
+					<div class="team-side team-away">
+						<span class="team-name">{{ pl_pred['Away Team'][n] }}</span>
+						{% if pl_pred['Away Team Logo'][n] %}
+						<img class="logo_png" src="{{ pl_pred['Away Team Logo'][n] }}" alt="{{ pl_pred['Away Team'][n] }} crest" loading="lazy">
+						{% endif %}
+					</div>
+				</div>
+
+				<div class="probability-section">
+					<div class="prob-bar" role="img" aria-label="Win probabilities: Home {{ pl_pred['Home Win'][n] }}%, Draw {{ pl_pred['Draw'][n] }}%, Away {{ pl_pred['Away Win'][n] }}%">
+						<div class="win" style="width: {{ pl_pred['Home Win'][n] }}%">
+							{% if pl_pred['Home Win'][n] >= 12 %}{{ pl_pred['Home Win'][n] }}%{% endif %}
+						</div>
+						<div class="draw" style="width: {{ pl_pred['Draw'][n] }}%">
+							{% if pl_pred['Draw'][n] >= 12 %}{{ pl_pred['Draw'][n] }}%{% endif %}
+						</div>
+						<div class="loss" style="width: {{ pl_pred['Away Win'][n] }}%">
+							{% if pl_pred['Away Win'][n] >= 12 %}{{ pl_pred['Away Win'][n] }}%{% endif %}
+						</div>
+					</div>
+					<div class="prob-labels">
+						<span>Home {{ pl_pred['Home Win'][n] }}%</span>
+						<span>Draw {{ pl_pred['Draw'][n] }}%</span>
+						<span>Away {{ pl_pred['Away Win'][n] }}%</span>
+					</div>
+				</div>
+
+				<div class="collapsible_heading">
+					<button type="button" class="collapsible">
+						<span>Recent Form (Last {{ iterator2|length }} Matches)</span>
+						<img class="dropdown_img" src="/static/images/dropdown_arrow.png" alt="Toggle">
+					</button>
+
+					<div class="content">
+						<div class="form-columns">
+							{% set home_form = additional_stats_dict.get(pl_pred['Home Team ID'][n]) %}
+							{% set away_form = additional_stats_dict.get(pl_pred['Away Team ID'][n]) %}
+							<div class="form-col">
+								<div class="form-col-title">{{ pl_pred['Home Team'][n] }}</div>
+								{% if home_form is not none %}
+								{% for i in iterator2 if i < home_form|length %}
+								{% set res = home_form['Result'].iloc[i] %}
+								<div class="form-row">
+									<span class="result-badge result-{{ res }}">{{ res }}</span>
+									<span class="form-fixture">
+										{{ home_form['Home_Team'].iloc[i] }}
+										<strong>{{ home_form['Home_Team_Score'].iloc[i]|int }} - {{ home_form['Away_Team_Score'].iloc[i]|int }}</strong>
+										{{ home_form['Away_Team'].iloc[i] }}
+									</span>
+								</div>
+								{% endfor %}
+								{% endif %}
+							</div>
+
+							<div class="form-col">
+								<div class="form-col-title">{{ pl_pred['Away Team'][n] }}</div>
+								{% if away_form is not none %}
+								{% for i in iterator2 if i < away_form|length %}
+								{% set res = away_form['Result'].iloc[i] %}
+								<div class="form-row">
+									<span class="result-badge result-{{ res }}">{{ res }}</span>
+									<span class="form-fixture">
+										{{ away_form['Home_Team'].iloc[i] }}
+										<strong>{{ away_form['Home_Team_Score'].iloc[i]|int }} - {{ away_form['Away_Team_Score'].iloc[i]|int }}</strong>
+										{{ away_form['Away_Team'].iloc[i] }}
+									</span>
+								</div>
+								{% endfor %}
+								{% endif %}
+							</div>
+						</div>
+					</div>
+				</div>
+			</article>
+					{% endfor %}
+				</div>
+			</section>
+			{% endfor %}
+		</main>
+	</div>
+
+	<script type="text/javascript" src="/static/script.js"></script>
+</body>
+
+</html>

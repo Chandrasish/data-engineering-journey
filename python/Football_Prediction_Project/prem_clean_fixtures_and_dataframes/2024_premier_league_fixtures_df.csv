@@ -1,0 +1,381 @@
+Fixture ID,Game Date,Home Team ID,Away Team ID,Home Team Goals,Away Team Goals,Venue,Home Team,Away Team,Home Team Logo,Away Team Logo
+1208021,2024-08-16,33,36,1,0,Old Trafford,Manchester United,Fulham,https://media.api-sports.io/football/teams/33.png,https://media.api-sports.io/football/teams/36.png
+1208022,2024-08-17,57,40,0,2,Portman Road,Ipswich,Liverpool,https://media.api-sports.io/football/teams/57.png,https://media.api-sports.io/football/teams/40.png
+1208025,2024-08-17,34,41,1,0,St. James' Park,Newcastle,Southampton,https://media.api-sports.io/football/teams/34.png,https://media.api-sports.io/football/teams/41.png
+1208023,2024-08-17,42,39,2,0,Emirates Stadium,Arsenal,Wolves,https://media.api-sports.io/football/teams/42.png,https://media.api-sports.io/football/teams/39.png
+1208024,2024-08-17,45,51,0,3,Goodison Park,Everton,Brighton,https://media.api-sports.io/football/teams/45.png,https://media.api-sports.io/football/teams/51.png
+1208026,2024-08-17,65,35,1,1,The City Ground,Nottingham Forest,Bournemouth,https://media.api-sports.io/football/teams/65.png,https://media.api-sports.io/football/teams/35.png
+1208027,2024-08-17,48,66,1,2,London Stadium,West Ham,Aston Villa,https://media.api-sports.io/football/teams/48.png,https://media.api-sports.io/football/teams/66.png
+1208028,2024-08-18,55,52,2,1,Gtech Community Stadium,Brentford,Crystal Palace,https://media.api-sports.io/football/teams/55.png,https://media.api-sports.io/football/teams/52.png
+1208029,2024-08-18,49,50,0,2,Stamford Bridge,Chelsea,Manchester City,https://media.api-sports.io/football/teams/49.png,https://media.api-sports.io/football/teams/50.png
+1208030,2024-08-19,46,47,1,1,King Power Stadium,Leicester,Tottenham,https://media.api-sports.io/football/teams/46.png,https://media.api-sports.io/football/teams/47.png
+1208033,2024-08-24,51,33,2,1,American Express Stadium,Brighton,Manchester United,https://media.api-sports.io/football/teams/51.png,https://media.api-sports.io/football/teams/33.png
+1208035,2024-08-24,36,46,2,1,Craven Cottage,Fulham,Leicester,https://media.api-sports.io/football/teams/36.png,https://media.api-sports.io/football/teams/46.png
+1208038,2024-08-24,41,65,0,1,St. Mary's Stadium,Southampton,Nottingham Forest,https://media.api-sports.io/football/teams/41.png,https://media.api-sports.io/football/teams/65.png
+1208039,2024-08-24,47,45,4,0,Tottenham Hotspur Stadium,Tottenham,Everton,https://media.api-sports.io/football/teams/47.png,https://media.api-sports.io/football/teams/45.png
+1208037,2024-08-24,50,57,4,1,Etihad Stadium,Manchester City,Ipswich,https://media.api-sports.io/football/teams/50.png,https://media.api-sports.io/football/teams/57.png
+1208034,2024-08-24,52,48,0,2,Selhurst Park,Crystal Palace,West Ham,https://media.api-sports.io/football/teams/52.png,https://media.api-sports.io/football/teams/48.png
+1208032,2024-08-24,66,42,0,2,Villa Park,Aston Villa,Arsenal,https://media.api-sports.io/football/teams/66.png,https://media.api-sports.io/football/teams/42.png
+1208031,2024-08-25,35,34,1,1,Vitality Stadium,Bournemouth,Newcastle,https://media.api-sports.io/football/teams/35.png,https://media.api-sports.io/football/teams/34.png
+1208040,2024-08-25,39,49,2,6,Molineux Stadium,Wolves,Chelsea,https://media.api-sports.io/football/teams/39.png,https://media.api-sports.io/football/teams/49.png
+1208036,2024-08-25,40,55,2,0,Anfield,Liverpool,Brentford,https://media.api-sports.io/football/teams/40.png,https://media.api-sports.io/football/teams/55.png
+1208041,2024-08-31,42,51,1,1,Emirates Stadium,Arsenal,Brighton,https://media.api-sports.io/football/teams/42.png,https://media.api-sports.io/football/teams/51.png
+1208044,2024-08-31,45,35,2,3,Goodison Park,Everton,Bournemouth,https://media.api-sports.io/football/teams/45.png,https://media.api-sports.io/football/teams/35.png
+1208046,2024-08-31,46,66,1,2,King Power Stadium,Leicester,Aston Villa,https://media.api-sports.io/football/teams/46.png,https://media.api-sports.io/football/teams/66.png
+1208042,2024-08-31,55,41,3,1,Gtech Community Stadium,Brentford,Southampton,https://media.api-sports.io/football/teams/55.png,https://media.api-sports.io/football/teams/41.png
+1208045,2024-08-31,57,36,1,1,Portman Road,Ipswich,Fulham,https://media.api-sports.io/football/teams/57.png,https://media.api-sports.io/football/teams/36.png
+1208049,2024-08-31,65,39,1,1,The City Ground,Nottingham Forest,Wolves,https://media.api-sports.io/football/teams/65.png,https://media.api-sports.io/football/teams/39.png
+1208050,2024-08-31,48,50,1,3,London Stadium,West Ham,Manchester City,https://media.api-sports.io/football/teams/48.png,https://media.api-sports.io/football/teams/50.png
+1208048,2024-09-01,34,47,2,1,St. James' Park,Newcastle,Tottenham,https://media.api-sports.io/football/teams/34.png,https://media.api-sports.io/football/teams/47.png
+1208043,2024-09-01,49,52,1,1,Stamford Bridge,Chelsea,Crystal Palace,https://media.api-sports.io/football/teams/49.png,https://media.api-sports.io/football/teams/52.png
+1208047,2024-09-01,33,40,0,3,Old Trafford,Manchester United,Liverpool,https://media.api-sports.io/football/teams/33.png,https://media.api-sports.io/football/teams/40.png
+1208058,2024-09-14,41,33,0,3,St. Mary's Stadium,Southampton,Manchester United,https://media.api-sports.io/football/teams/41.png,https://media.api-sports.io/football/teams/33.png
+1208055,2024-09-14,36,48,1,1,Craven Cottage,Fulham,West Ham,https://media.api-sports.io/football/teams/36.png,https://media.api-sports.io/football/teams/48.png
+1208056,2024-09-14,40,65,0,1,Anfield,Liverpool,Nottingham Forest,https://media.api-sports.io/football/teams/40.png,https://media.api-sports.io/football/teams/65.png
+1208057,2024-09-14,50,55,2,1,Etihad Stadium,Manchester City,Brentford,https://media.api-sports.io/football/teams/50.png,https://media.api-sports.io/football/teams/55.png
+1208053,2024-09-14,51,57,0,0,American Express Stadium,Brighton,Ipswich,https://media.api-sports.io/football/teams/51.png,https://media.api-sports.io/football/teams/57.png
+1208054,2024-09-14,52,46,2,2,Selhurst Park,Crystal Palace,Leicester,https://media.api-sports.io/football/teams/52.png,https://media.api-sports.io/football/teams/46.png
+1208052,2024-09-14,66,45,3,2,Villa Park,Aston Villa,Everton,https://media.api-sports.io/football/teams/66.png,https://media.api-sports.io/football/teams/45.png
+1208051,2024-09-14,35,49,0,1,Vitality Stadium,Bournemouth,Chelsea,https://media.api-sports.io/football/teams/35.png,https://media.api-sports.io/football/teams/49.png
+1208059,2024-09-15,47,42,0,1,Tottenham Hotspur Stadium,Tottenham,Arsenal,https://media.api-sports.io/football/teams/47.png,https://media.api-sports.io/football/teams/42.png
+1208060,2024-09-15,39,34,1,2,Molineux Stadium,Wolves,Newcastle,https://media.api-sports.io/football/teams/39.png,https://media.api-sports.io/football/teams/34.png
+1208070,2024-09-21,48,49,0,3,London Stadium,West Ham,Chelsea,https://media.api-sports.io/football/teams/48.png,https://media.api-sports.io/football/teams/49.png
+1208064,2024-09-21,36,34,3,1,Craven Cottage,Fulham,Newcastle,https://media.api-sports.io/football/teams/36.png,https://media.api-sports.io/football/teams/34.png
+1208066,2024-09-21,40,35,3,0,Anfield,Liverpool,Bournemouth,https://media.api-sports.io/football/teams/40.png,https://media.api-sports.io/football/teams/35.png
+1208068,2024-09-21,41,57,1,1,St. Mary's Stadium,Southampton,Ipswich,https://media.api-sports.io/football/teams/41.png,https://media.api-sports.io/football/teams/57.png
+1208065,2024-09-21,46,45,1,1,King Power Stadium,Leicester,Everton,https://media.api-sports.io/football/teams/46.png,https://media.api-sports.io/football/teams/45.png
+1208069,2024-09-21,47,55,3,1,Tottenham Hotspur Stadium,Tottenham,Brentford,https://media.api-sports.io/football/teams/47.png,https://media.api-sports.io/football/teams/55.png
+1208061,2024-09-21,66,39,3,1,Villa Park,Aston Villa,Wolves,https://media.api-sports.io/football/teams/66.png,https://media.api-sports.io/football/teams/39.png
+1208063,2024-09-21,52,33,0,0,Selhurst Park,Crystal Palace,Manchester United,https://media.api-sports.io/football/teams/52.png,https://media.api-sports.io/football/teams/33.png
+1208062,2024-09-22,51,65,2,2,American Express Stadium,Brighton,Nottingham Forest,https://media.api-sports.io/football/teams/51.png,https://media.api-sports.io/football/teams/65.png
+1208067,2024-09-22,50,42,2,2,Etihad Stadium,Manchester City,Arsenal,https://media.api-sports.io/football/teams/50.png,https://media.api-sports.io/football/teams/42.png
+1208078,2024-09-28,34,50,1,1,St. James' Park,Newcastle,Manchester City,https://media.api-sports.io/football/teams/34.png,https://media.api-sports.io/football/teams/50.png
+1208072,2024-09-28,42,46,4,2,Emirates Stadium,Arsenal,Leicester,https://media.api-sports.io/football/teams/42.png,https://media.api-sports.io/football/teams/46.png
+1208075,2024-09-28,45,52,2,1,Goodison Park,Everton,Crystal Palace,https://media.api-sports.io/football/teams/45.png,https://media.api-sports.io/football/teams/52.png
+1208074,2024-09-28,49,51,4,2,Stamford Bridge,Chelsea,Brighton,https://media.api-sports.io/football/teams/49.png,https://media.api-sports.io/football/teams/51.png
+1208073,2024-09-28,55,48,1,1,Gtech Community Stadium,Brentford,West Ham,https://media.api-sports.io/football/teams/55.png,https://media.api-sports.io/football/teams/48.png
+1208079,2024-09-28,65,36,0,1,The City Ground,Nottingham Forest,Fulham,https://media.api-sports.io/football/teams/65.png,https://media.api-sports.io/football/teams/36.png
+1208080,2024-09-28,39,40,1,2,Molineux Stadium,Wolves,Liverpool,https://media.api-sports.io/football/teams/39.png,https://media.api-sports.io/football/teams/40.png
+1208076,2024-09-29,57,66,2,2,Portman Road,Ipswich,Aston Villa,https://media.api-sports.io/football/teams/57.png,https://media.api-sports.io/football/teams/66.png
+1208077,2024-09-29,33,47,0,3,Old Trafford,Manchester United,Tottenham,https://media.api-sports.io/football/teams/33.png,https://media.api-sports.io/football/teams/47.png
+1208071,2024-09-30,35,41,3,1,Vitality Stadium,Bournemouth,Southampton,https://media.api-sports.io/football/teams/35.png,https://media.api-sports.io/football/teams/41.png
+1208086,2024-10-05,52,40,0,1,Selhurst Park,Crystal Palace,Liverpool,https://media.api-sports.io/football/teams/52.png,https://media.api-sports.io/football/teams/40.png
+1208081,2024-10-05,42,41,3,1,Emirates Stadium,Arsenal,Southampton,https://media.api-sports.io/football/teams/42.png,https://media.api-sports.io/football/teams/41.png
+1208088,2024-10-05,46,35,1,0,King Power Stadium,Leicester,Bournemouth,https://media.api-sports.io/football/teams/46.png,https://media.api-sports.io/football/teams/35.png
+1208090,2024-10-05,48,57,4,1,London Stadium,West Ham,Ipswich,https://media.api-sports.io/football/teams/48.png,https://media.api-sports.io/football/teams/57.png
+1208089,2024-10-05,50,36,3,2,Etihad Stadium,Manchester City,Fulham,https://media.api-sports.io/football/teams/50.png,https://media.api-sports.io/football/teams/36.png
+1208083,2024-10-05,55,39,5,3,Gtech Community Stadium,Brentford,Wolves,https://media.api-sports.io/football/teams/55.png,https://media.api-sports.io/football/teams/39.png
+1208087,2024-10-05,45,34,0,0,Goodison Park,Everton,Newcastle,https://media.api-sports.io/football/teams/45.png,https://media.api-sports.io/football/teams/34.png
+1208085,2024-10-06,49,65,1,1,Stamford Bridge,Chelsea,Nottingham Forest,https://media.api-sports.io/football/teams/49.png,https://media.api-sports.io/football/teams/65.png
+1208082,2024-10-06,66,33,0,0,Villa Park,Aston Villa,Manchester United,https://media.api-sports.io/football/teams/66.png,https://media.api-sports.io/football/teams/33.png
+1208084,2024-10-06,51,47,3,2,American Express Stadium,Brighton,Tottenham,https://media.api-sports.io/football/teams/51.png,https://media.api-sports.io/football/teams/47.png
+1208099,2024-10-19,47,48,4,1,Tottenham Hotspur Stadium,Tottenham,West Ham,https://media.api-sports.io/football/teams/47.png,https://media.api-sports.io/football/teams/48.png
+1208095,2024-10-19,33,55,2,1,Old Trafford,Manchester United,Brentford,https://media.api-sports.io/football/teams/33.png,https://media.api-sports.io/football/teams/55.png
+1208096,2024-10-19,34,51,0,1,St. James' Park,Newcastle,Brighton,https://media.api-sports.io/football/teams/34.png,https://media.api-sports.io/football/teams/51.png
+1208092,2024-10-19,36,66,1,3,Craven Cottage,Fulham,Aston Villa,https://media.api-sports.io/football/teams/36.png,https://media.api-sports.io/football/teams/66.png
+1208098,2024-10-19,41,46,2,3,St. Mary's Stadium,Southampton,Leicester,https://media.api-sports.io/football/teams/41.png,https://media.api-sports.io/football/teams/46.png
+1208093,2024-10-19,57,45,0,2,Portman Road,Ipswich,Everton,https://media.api-sports.io/football/teams/57.png,https://media.api-sports.io/football/teams/45.png
+1208091,2024-10-19,35,42,2,0,Vitality Stadium,Bournemouth,Arsenal,https://media.api-sports.io/football/teams/35.png,https://media.api-sports.io/football/teams/42.png
+1208100,2024-10-20,39,50,1,2,Molineux Stadium,Wolves,Manchester City,https://media.api-sports.io/football/teams/39.png,https://media.api-sports.io/football/teams/50.png
+1208094,2024-10-20,40,49,2,1,Anfield,Liverpool,Chelsea,https://media.api-sports.io/football/teams/40.png,https://media.api-sports.io/football/teams/49.png
+1208097,2024-10-21,65,52,1,0,The City Ground,Nottingham Forest,Crystal Palace,https://media.api-sports.io/football/teams/65.png,https://media.api-sports.io/football/teams/52.png
+1208110,2024-10-25,46,65,1,3,King Power Stadium,Leicester,Nottingham Forest,https://media.api-sports.io/football/teams/46.png,https://media.api-sports.io/football/teams/65.png
+1208111,2024-10-26,50,41,1,0,Etihad Stadium,Manchester City,Southampton,https://media.api-sports.io/football/teams/50.png,https://media.api-sports.io/football/teams/41.png
+1208106,2024-10-26,51,39,2,2,American Express Stadium,Brighton,Wolves,https://media.api-sports.io/football/teams/51.png,https://media.api-sports.io/football/teams/39.png
+1208105,2024-10-26,55,57,4,3,Gtech Community Stadium,Brentford,Ipswich,https://media.api-sports.io/football/teams/55.png,https://media.api-sports.io/football/teams/57.png
+1208104,2024-10-26,66,35,1,1,Villa Park,Aston Villa,Bournemouth,https://media.api-sports.io/football/teams/66.png,https://media.api-sports.io/football/teams/35.png
+1208109,2024-10-26,45,36,1,1,Goodison Park,Everton,Fulham,https://media.api-sports.io/football/teams/45.png,https://media.api-sports.io/football/teams/36.png
+1208112,2024-10-27,48,33,2,1,London Stadium,West Ham,Manchester United,https://media.api-sports.io/football/teams/48.png,https://media.api-sports.io/football/teams/33.png
+1208107,2024-10-27,49,34,2,1,Stamford Bridge,Chelsea,Newcastle,https://media.api-sports.io/football/teams/49.png,https://media.api-sports.io/football/teams/34.png
+1208108,2024-10-27,52,47,1,0,Selhurst Park,Crystal Palace,Tottenham,https://media.api-sports.io/football/teams/52.png,https://media.api-sports.io/football/teams/47.png
+1208103,2024-10-27,42,40,2,2,Emirates Stadium,Arsenal,Liverpool,https://media.api-sports.io/football/teams/42.png,https://media.api-sports.io/football/teams/40.png
+1208118,2024-11-02,34,42,1,0,St. James' Park,Newcastle,Arsenal,https://media.api-sports.io/football/teams/34.png,https://media.api-sports.io/football/teams/42.png
+1208113,2024-11-02,35,50,2,1,Vitality Stadium,Bournemouth,Manchester City,https://media.api-sports.io/football/teams/35.png,https://media.api-sports.io/football/teams/50.png
+1208116,2024-11-02,40,51,2,1,Anfield,Liverpool,Brighton,https://media.api-sports.io/football/teams/40.png,https://media.api-sports.io/football/teams/51.png
+1208120,2024-11-02,41,45,1,0,St. Mary's Stadium,Southampton,Everton,https://media.api-sports.io/football/teams/41.png,https://media.api-sports.io/football/teams/45.png
+1208115,2024-11-02,57,46,1,1,Portman Road,Ipswich,Leicester,https://media.api-sports.io/football/teams/57.png,https://media.api-sports.io/football/teams/46.png
+1208119,2024-11-02,65,48,3,0,The City Ground,Nottingham Forest,West Ham,https://media.api-sports.io/football/teams/65.png,https://media.api-sports.io/football/teams/48.png
+1208122,2024-11-02,39,52,2,2,Molineux Stadium,Wolves,Crystal Palace,https://media.api-sports.io/football/teams/39.png,https://media.api-sports.io/football/teams/52.png
+1208121,2024-11-03,47,66,4,1,Tottenham Hotspur Stadium,Tottenham,Aston Villa,https://media.api-sports.io/football/teams/47.png,https://media.api-sports.io/football/teams/66.png
+1208117,2024-11-03,33,49,1,1,Old Trafford,Manchester United,Chelsea,https://media.api-sports.io/football/teams/33.png,https://media.api-sports.io/football/teams/49.png
+1208114,2024-11-04,36,55,2,1,Craven Cottage,Fulham,Brentford,https://media.api-sports.io/football/teams/36.png,https://media.api-sports.io/football/teams/55.png
+1208132,2024-11-09,39,41,2,0,Molineux Stadium,Wolves,Southampton,https://media.api-sports.io/football/teams/39.png,https://media.api-sports.io/football/teams/41.png
+1208131,2024-11-09,48,45,0,0,London Stadium,West Ham,Everton,https://media.api-sports.io/football/teams/48.png,https://media.api-sports.io/football/teams/45.png
+1208126,2024-11-09,52,36,0,2,Selhurst Park,Crystal Palace,Fulham,https://media.api-sports.io/football/teams/52.png,https://media.api-sports.io/football/teams/36.png
+1208123,2024-11-09,55,35,3,2,Gtech Community Stadium,Brentford,Bournemouth,https://media.api-sports.io/football/teams/55.png,https://media.api-sports.io/football/teams/35.png
+1208124,2024-11-09,51,50,2,1,American Express Stadium,Brighton,Manchester City,https://media.api-sports.io/football/teams/51.png,https://media.api-sports.io/football/teams/50.png
+1208127,2024-11-09,40,66,2,0,Anfield,Liverpool,Aston Villa,https://media.api-sports.io/football/teams/40.png,https://media.api-sports.io/football/teams/66.png
+1208128,2024-11-10,33,46,3,0,Old Trafford,Manchester United,Leicester,https://media.api-sports.io/football/teams/33.png,https://media.api-sports.io/football/teams/46.png
+1208130,2024-11-10,47,57,1,2,Tottenham Hotspur Stadium,Tottenham,Ipswich,https://media.api-sports.io/football/teams/47.png,https://media.api-sports.io/football/teams/57.png
+1208129,2024-11-10,65,34,1,3,The City Ground,Nottingham Forest,Newcastle,https://media.api-sports.io/football/teams/65.png,https://media.api-sports.io/football/teams/34.png
+1208125,2024-11-10,49,42,1,1,Stamford Bridge,Chelsea,Arsenal,https://media.api-sports.io/football/teams/49.png,https://media.api-sports.io/football/teams/42.png
+1208139,2024-11-23,46,49,1,2,King Power Stadium,Leicester,Chelsea,https://media.api-sports.io/football/teams/46.png,https://media.api-sports.io/football/teams/49.png
+1208133,2024-11-23,35,51,1,2,Vitality Stadium,Bournemouth,Brighton,https://media.api-sports.io/football/teams/35.png,https://media.api-sports.io/football/teams/51.png
+1208137,2024-11-23,36,39,1,4,Craven Cottage,Fulham,Wolves,https://media.api-sports.io/football/teams/36.png,https://media.api-sports.io/football/teams/39.png
+1208134,2024-11-23,42,65,3,0,Emirates Stadium,Arsenal,Nottingham Forest,https://media.api-sports.io/football/teams/42.png,https://media.api-sports.io/football/teams/65.png
+1208136,2024-11-23,45,55,0,0,Goodison Park,Everton,Brentford,https://media.api-sports.io/football/teams/45.png,https://media.api-sports.io/football/teams/55.png
+1208135,2024-11-23,66,52,2,2,Villa Park,Aston Villa,Crystal Palace,https://media.api-sports.io/football/teams/66.png,https://media.api-sports.io/football/teams/52.png
+1208140,2024-11-23,50,47,0,4,Etihad Stadium,Manchester City,Tottenham,https://media.api-sports.io/football/teams/50.png,https://media.api-sports.io/football/teams/47.png
+1208142,2024-11-24,41,40,2,3,St. Mary's Stadium,Southampton,Liverpool,https://media.api-sports.io/football/teams/41.png,https://media.api-sports.io/football/teams/40.png
+1208138,2024-11-24,57,33,1,1,Portman Road,Ipswich,Manchester United,https://media.api-sports.io/football/teams/57.png,https://media.api-sports.io/football/teams/33.png
+1208141,2024-11-25,34,48,0,2,St. James' Park,Newcastle,West Ham,https://media.api-sports.io/football/teams/34.png,https://media.api-sports.io/football/teams/48.png
+1208144,2024-11-29,51,41,1,1,American Express Stadium,Brighton,Southampton,https://media.api-sports.io/football/teams/51.png,https://media.api-sports.io/football/teams/41.png
+1208152,2024-11-30,39,35,2,4,Molineux Stadium,Wolves,Bournemouth,https://media.api-sports.io/football/teams/39.png,https://media.api-sports.io/football/teams/35.png
+1208146,2024-11-30,52,34,1,1,Selhurst Park,Crystal Palace,Newcastle,https://media.api-sports.io/football/teams/52.png,https://media.api-sports.io/football/teams/34.png
+1208143,2024-11-30,55,46,4,1,Gtech Community Stadium,Brentford,Leicester,https://media.api-sports.io/football/teams/55.png,https://media.api-sports.io/football/teams/46.png
+1208149,2024-11-30,65,57,1,0,The City Ground,Nottingham Forest,Ipswich,https://media.api-sports.io/football/teams/65.png,https://media.api-sports.io/football/teams/57.png
+1208151,2024-11-30,48,42,2,5,London Stadium,West Ham,Arsenal,https://media.api-sports.io/football/teams/48.png,https://media.api-sports.io/football/teams/42.png
+1208148,2024-12-01,33,45,4,0,Old Trafford,Manchester United,Everton,https://media.api-sports.io/football/teams/33.png,https://media.api-sports.io/football/teams/45.png
+1208150,2024-12-01,47,36,1,1,Tottenham Hotspur Stadium,Tottenham,Fulham,https://media.api-sports.io/football/teams/47.png,https://media.api-sports.io/football/teams/36.png
+1208145,2024-12-01,49,66,3,0,Stamford Bridge,Chelsea,Aston Villa,https://media.api-sports.io/football/teams/49.png,https://media.api-sports.io/football/teams/66.png
+1208147,2024-12-01,40,50,2,0,Anfield,Liverpool,Manchester City,https://media.api-sports.io/football/teams/40.png,https://media.api-sports.io/football/teams/50.png
+1208158,2024-12-03,57,52,0,1,Portman Road,Ipswich,Crystal Palace,https://media.api-sports.io/football/teams/57.png,https://media.api-sports.io/football/teams/52.png
+1208159,2024-12-03,46,48,3,1,King Power Stadium,Leicester,West Ham,https://media.api-sports.io/football/teams/46.png,https://media.api-sports.io/football/teams/48.png
+1208161,2024-12-04,34,40,3,3,St. James' Park,Newcastle,Liverpool,https://media.api-sports.io/football/teams/34.png,https://media.api-sports.io/football/teams/40.png
+1208162,2024-12-04,41,49,1,5,St. Mary's Stadium,Southampton,Chelsea,https://media.api-sports.io/football/teams/41.png,https://media.api-sports.io/football/teams/49.png
+1208156,2024-12-04,45,39,4,0,Goodison Park,Everton,Wolves,https://media.api-sports.io/football/teams/45.png,https://media.api-sports.io/football/teams/39.png
+1208160,2024-12-04,50,65,3,0,Etihad Stadium,Manchester City,Nottingham Forest,https://media.api-sports.io/football/teams/50.png,https://media.api-sports.io/football/teams/65.png
+1208154,2024-12-04,42,33,2,0,Emirates Stadium,Arsenal,Manchester United,https://media.api-sports.io/football/teams/42.png,https://media.api-sports.io/football/teams/33.png
+1208155,2024-12-04,66,55,3,1,Villa Park,Aston Villa,Brentford,https://media.api-sports.io/football/teams/66.png,https://media.api-sports.io/football/teams/55.png
+1208157,2024-12-05,36,51,3,1,Craven Cottage,Fulham,Brighton,https://media.api-sports.io/football/teams/36.png,https://media.api-sports.io/football/teams/51.png
+1208153,2024-12-05,35,47,1,0,Vitality Stadium,Bournemouth,Tottenham,https://media.api-sports.io/football/teams/35.png,https://media.api-sports.io/football/teams/47.png
+1208165,2024-12-07,52,50,2,2,Selhurst Park,Crystal Palace,Manchester City,https://media.api-sports.io/football/teams/52.png,https://media.api-sports.io/football/teams/50.png
+1208164,2024-12-07,55,34,4,2,Gtech Community Stadium,Brentford,Newcastle,https://media.api-sports.io/football/teams/55.png,https://media.api-sports.io/football/teams/34.png
+1208163,2024-12-07,66,41,1,0,Villa Park,Aston Villa,Southampton,https://media.api-sports.io/football/teams/66.png,https://media.api-sports.io/football/teams/41.png
+1208170,2024-12-07,33,65,2,3,Old Trafford,Manchester United,Nottingham Forest,https://media.api-sports.io/football/teams/33.png,https://media.api-sports.io/football/teams/65.png
+1208167,2024-12-08,36,42,1,1,Craven Cottage,Fulham,Arsenal,https://media.api-sports.io/football/teams/36.png,https://media.api-sports.io/football/teams/42.png
+1208169,2024-12-08,46,51,2,2,King Power Stadium,Leicester,Brighton,https://media.api-sports.io/football/teams/46.png,https://media.api-sports.io/football/teams/51.png
+1208168,2024-12-08,57,35,1,2,Portman Road,Ipswich,Bournemouth,https://media.api-sports.io/football/teams/57.png,https://media.api-sports.io/football/teams/35.png
+1208171,2024-12-08,47,49,3,4,Tottenham Hotspur Stadium,Tottenham,Chelsea,https://media.api-sports.io/football/teams/47.png,https://media.api-sports.io/football/teams/49.png
+1208172,2024-12-09,48,39,2,1,London Stadium,West Ham,Wolves,https://media.api-sports.io/football/teams/48.png,https://media.api-sports.io/football/teams/39.png
+1208179,2024-12-14,34,46,4,0,St. James' Park,Newcastle,Leicester,https://media.api-sports.io/football/teams/34.png,https://media.api-sports.io/football/teams/46.png
+1208182,2024-12-14,39,57,1,2,Molineux Stadium,Wolves,Ipswich,https://media.api-sports.io/football/teams/39.png,https://media.api-sports.io/football/teams/57.png
+1208177,2024-12-14,40,36,2,2,Anfield,Liverpool,Fulham,https://media.api-sports.io/football/teams/40.png,https://media.api-sports.io/football/teams/36.png
+1208174,2024-12-14,42,45,0,0,Emirates Stadium,Arsenal,Everton,https://media.api-sports.io/football/teams/42.png,https://media.api-sports.io/football/teams/45.png
+1208180,2024-12-14,65,66,2,1,The City Ground,Nottingham Forest,Aston Villa,https://media.api-sports.io/football/teams/65.png,https://media.api-sports.io/football/teams/66.png
+1208175,2024-12-15,51,52,1,3,American Express Stadium,Brighton,Crystal Palace,https://media.api-sports.io/football/teams/51.png,https://media.api-sports.io/football/teams/52.png
+1208178,2024-12-15,50,33,1,2,Etihad Stadium,Manchester City,Manchester United,https://media.api-sports.io/football/teams/50.png,https://media.api-sports.io/football/teams/33.png
+1208181,2024-12-15,41,47,0,5,St. Mary's Stadium,Southampton,Tottenham,https://media.api-sports.io/football/teams/41.png,https://media.api-sports.io/football/teams/47.png
+1208176,2024-12-15,49,55,2,1,Stamford Bridge,Chelsea,Brentford,https://media.api-sports.io/football/teams/49.png,https://media.api-sports.io/football/teams/55.png
+1208173,2024-12-16,35,48,1,1,Vitality Stadium,Bournemouth,West Ham,https://media.api-sports.io/football/teams/35.png,https://media.api-sports.io/football/teams/48.png
+1208183,2024-12-21,66,50,2,1,Villa Park,Aston Villa,Manchester City,https://media.api-sports.io/football/teams/66.png,https://media.api-sports.io/football/teams/50.png
+1208192,2024-12-21,48,51,1,1,London Stadium,West Ham,Brighton,https://media.api-sports.io/football/teams/48.png,https://media.api-sports.io/football/teams/51.png
+1208184,2024-12-21,55,65,0,2,Gtech Community Stadium,Brentford,Nottingham Forest,https://media.api-sports.io/football/teams/55.png,https://media.api-sports.io/football/teams/65.png
+1208188,2024-12-21,57,34,0,4,Portman Road,Ipswich,Newcastle,https://media.api-sports.io/football/teams/57.png,https://media.api-sports.io/football/teams/34.png
+1208185,2024-12-21,52,42,1,5,Selhurst Park,Crystal Palace,Arsenal,https://media.api-sports.io/football/teams/52.png,https://media.api-sports.io/football/teams/42.png
+1208190,2024-12-22,33,35,0,3,Old Trafford,Manchester United,Bournemouth,https://media.api-sports.io/football/teams/33.png,https://media.api-sports.io/football/teams/35.png
+1208187,2024-12-22,36,41,0,0,Craven Cottage,Fulham,Southampton,https://media.api-sports.io/football/teams/36.png,https://media.api-sports.io/football/teams/41.png
+1208186,2024-12-22,45,49,0,0,Goodison Park,Everton,Chelsea,https://media.api-sports.io/football/teams/45.png,https://media.api-sports.io/football/teams/49.png
+1208189,2024-12-22,46,39,0,3,King Power Stadium,Leicester,Wolves,https://media.api-sports.io/football/teams/46.png,https://media.api-sports.io/football/teams/39.png
+1208191,2024-12-22,47,40,3,6,Tottenham Hotspur Stadium,Tottenham,Liverpool,https://media.api-sports.io/football/teams/47.png,https://media.api-sports.io/football/teams/40.png
+1208198,2024-12-26,50,45,1,1,Etihad Stadium,Manchester City,Everton,https://media.api-sports.io/football/teams/50.png,https://media.api-sports.io/football/teams/45.png
+1208199,2024-12-26,34,66,3,0,St. James' Park,Newcastle,Aston Villa,https://media.api-sports.io/football/teams/34.png,https://media.api-sports.io/football/teams/66.png
+1208193,2024-12-26,35,52,0,0,Vitality Stadium,Bournemouth,Crystal Palace,https://media.api-sports.io/football/teams/35.png,https://media.api-sports.io/football/teams/52.png
+1208201,2024-12-26,41,48,0,1,St. Mary's Stadium,Southampton,West Ham,https://media.api-sports.io/football/teams/41.png,https://media.api-sports.io/football/teams/48.png
+1208196,2024-12-26,49,36,1,2,Stamford Bridge,Chelsea,Fulham,https://media.api-sports.io/football/teams/49.png,https://media.api-sports.io/football/teams/36.png
+1208200,2024-12-26,65,47,1,0,The City Ground,Nottingham Forest,Tottenham,https://media.api-sports.io/football/teams/65.png,https://media.api-sports.io/football/teams/47.png
+1208202,2024-12-26,39,33,2,0,Molineux Stadium,Wolves,Manchester United,https://media.api-sports.io/football/teams/39.png,https://media.api-sports.io/football/teams/33.png
+1208197,2024-12-26,40,46,3,1,Anfield,Liverpool,Leicester,https://media.api-sports.io/football/teams/40.png,https://media.api-sports.io/football/teams/46.png
+1208195,2024-12-27,51,55,0,0,American Express Stadium,Brighton,Brentford,https://media.api-sports.io/football/teams/51.png,https://media.api-sports.io/football/teams/55.png
+1208194,2024-12-27,42,57,1,0,Emirates Stadium,Arsenal,Ipswich,https://media.api-sports.io/football/teams/42.png,https://media.api-sports.io/football/teams/57.png
+1208209,2024-12-29,46,50,0,2,King Power Stadium,Leicester,Manchester City,https://media.api-sports.io/football/teams/46.png,https://media.api-sports.io/football/teams/50.png
+1208207,2024-12-29,36,35,2,2,Craven Cottage,Fulham,Bournemouth,https://media.api-sports.io/football/teams/36.png,https://media.api-sports.io/football/teams/35.png
+1208206,2024-12-29,45,65,0,2,Goodison Park,Everton,Nottingham Forest,https://media.api-sports.io/football/teams/45.png,https://media.api-sports.io/football/teams/65.png
+1208211,2024-12-29,47,39,2,2,Tottenham Hotspur Stadium,Tottenham,Wolves,https://media.api-sports.io/football/teams/47.png,https://media.api-sports.io/football/teams/39.png
+1208205,2024-12-29,52,41,2,1,Selhurst Park,Crystal Palace,Southampton,https://media.api-sports.io/football/teams/52.png,https://media.api-sports.io/football/teams/41.png
+1208212,2024-12-29,48,40,0,5,London Stadium,West Ham,Liverpool,https://media.api-sports.io/football/teams/48.png,https://media.api-sports.io/football/teams/40.png
+1208208,2024-12-30,57,49,2,0,Portman Road,Ipswich,Chelsea,https://media.api-sports.io/football/teams/57.png,https://media.api-sports.io/football/teams/49.png
+1208203,2024-12-30,66,51,2,2,Villa Park,Aston Villa,Brighton,https://media.api-sports.io/football/teams/66.png,https://media.api-sports.io/football/teams/51.png
+1208210,2024-12-30,33,34,0,2,Old Trafford,Manchester United,Newcastle,https://media.api-sports.io/football/teams/33.png,https://media.api-sports.io/football/teams/34.png
+1208204,2025-01-01,55,42,1,3,Gtech Community Stadium,Brentford,Arsenal,https://media.api-sports.io/football/teams/55.png,https://media.api-sports.io/football/teams/42.png
+1208221,2025-01-04,47,34,1,2,Tottenham Hotspur Stadium,Tottenham,Newcastle,https://media.api-sports.io/football/teams/47.png,https://media.api-sports.io/football/teams/34.png
+1208213,2025-01-04,35,45,1,0,Vitality Stadium,Bournemouth,Everton,https://media.api-sports.io/football/teams/35.png,https://media.api-sports.io/football/teams/45.png
+1208220,2025-01-04,41,55,0,5,St. Mary's Stadium,Southampton,Brentford,https://media.api-sports.io/football/teams/41.png,https://media.api-sports.io/football/teams/55.png
+1208219,2025-01-04,50,48,4,1,Etihad Stadium,Manchester City,West Ham,https://media.api-sports.io/football/teams/50.png,https://media.api-sports.io/football/teams/48.png
+1208216,2025-01-04,52,49,1,1,Selhurst Park,Crystal Palace,Chelsea,https://media.api-sports.io/football/teams/52.png,https://media.api-sports.io/football/teams/49.png
+1208214,2025-01-04,66,46,2,1,Villa Park,Aston Villa,Leicester,https://media.api-sports.io/football/teams/66.png,https://media.api-sports.io/football/teams/46.png
+1208215,2025-01-04,51,42,1,1,American Express Stadium,Brighton,Arsenal,https://media.api-sports.io/football/teams/51.png,https://media.api-sports.io/football/teams/42.png
+1208217,2025-01-05,36,57,2,2,Craven Cottage,Fulham,Ipswich,https://media.api-sports.io/football/teams/36.png,https://media.api-sports.io/football/teams/57.png
+1208218,2025-01-05,40,33,2,2,Anfield,Liverpool,Manchester United,https://media.api-sports.io/football/teams/40.png,https://media.api-sports.io/football/teams/33.png
+1208222,2025-01-06,39,65,0,3,Molineux Stadium,Wolves,Nottingham Forest,https://media.api-sports.io/football/teams/39.png,https://media.api-sports.io/football/teams/65.png
+1208229,2025-01-14,48,36,3,2,London Stadium,West Ham,Fulham,https://media.api-sports.io/football/teams/48.png,https://media.api-sports.io/football/teams/36.png
+1208230,2025-01-14,49,35,2,2,Stamford Bridge,Chelsea,Bournemouth,https://media.api-sports.io/football/teams/49.png,https://media.api-sports.io/football/teams/35.png
+1208224,2025-01-14,55,50,2,2,Gtech Community Stadium,Brentford,Manchester City,https://media.api-sports.io/football/teams/55.png,https://media.api-sports.io/football/teams/50.png
+1208228,2025-01-14,65,40,1,1,The City Ground,Nottingham Forest,Liverpool,https://media.api-sports.io/football/teams/65.png,https://media.api-sports.io/football/teams/40.png
+1208231,2025-01-15,34,39,3,0,St. James' Park,Newcastle,Wolves,https://media.api-sports.io/football/teams/34.png,https://media.api-sports.io/football/teams/39.png
+1208225,2025-01-15,45,66,0,1,Goodison Park,Everton,Aston Villa,https://media.api-sports.io/football/teams/45.png,https://media.api-sports.io/football/teams/66.png
+1208227,2025-01-15,46,52,0,2,King Power Stadium,Leicester,Crystal Palace,https://media.api-sports.io/football/teams/46.png,https://media.api-sports.io/football/teams/52.png
+1208223,2025-01-15,42,47,2,1,Emirates Stadium,Arsenal,Tottenham,https://media.api-sports.io/football/teams/42.png,https://media.api-sports.io/football/teams/47.png
+1208226,2025-01-16,57,51,0,2,Portman Road,Ipswich,Brighton,https://media.api-sports.io/football/teams/57.png,https://media.api-sports.io/football/teams/51.png
+1208232,2025-01-16,33,41,3,1,Old Trafford,Manchester United,Southampton,https://media.api-sports.io/football/teams/33.png,https://media.api-sports.io/football/teams/41.png
+1208240,2025-01-18,34,35,1,4,St. James' Park,Newcastle,Bournemouth,https://media.api-sports.io/football/teams/34.png,https://media.api-sports.io/football/teams/35.png
+1208238,2025-01-18,46,36,0,2,King Power Stadium,Leicester,Fulham,https://media.api-sports.io/football/teams/46.png,https://media.api-sports.io/football/teams/36.png
+1208242,2025-01-18,48,52,0,2,London Stadium,West Ham,Crystal Palace,https://media.api-sports.io/football/teams/48.png,https://media.api-sports.io/football/teams/52.png
+1208234,2025-01-18,55,40,0,2,Gtech Community Stadium,Brentford,Liverpool,https://media.api-sports.io/football/teams/55.png,https://media.api-sports.io/football/teams/40.png
+1208233,2025-01-18,42,66,2,2,Emirates Stadium,Arsenal,Aston Villa,https://media.api-sports.io/football/teams/42.png,https://media.api-sports.io/football/teams/66.png
+1208239,2025-01-19,33,51,1,3,Old Trafford,Manchester United,Brighton,https://media.api-sports.io/football/teams/33.png,https://media.api-sports.io/football/teams/51.png
+1208236,2025-01-19,45,47,3,2,Goodison Park,Everton,Tottenham,https://media.api-sports.io/football/teams/45.png,https://media.api-sports.io/football/teams/47.png
+1208241,2025-01-19,65,41,3,2,The City Ground,Nottingham Forest,Southampton,https://media.api-sports.io/football/teams/65.png,https://media.api-sports.io/football/teams/41.png
+1208237,2025-01-19,57,50,0,6,Portman Road,Ipswich,Manchester City,https://media.api-sports.io/football/teams/57.png,https://media.api-sports.io/football/teams/50.png
+1208235,2025-01-20,49,39,3,1,Stamford Bridge,Chelsea,Wolves,https://media.api-sports.io/football/teams/49.png,https://media.api-sports.io/football/teams/39.png
+1208243,2025-01-25,35,65,5,0,Vitality Stadium,Bournemouth,Nottingham Forest,https://media.api-sports.io/football/teams/35.png,https://media.api-sports.io/football/teams/65.png
+1208252,2025-01-25,39,42,0,1,Molineux Stadium,Wolves,Arsenal,https://media.api-sports.io/football/teams/39.png,https://media.api-sports.io/football/teams/42.png
+1208248,2025-01-25,40,57,4,1,Anfield,Liverpool,Ipswich,https://media.api-sports.io/football/teams/40.png,https://media.api-sports.io/football/teams/57.png
+1208250,2025-01-25,41,34,1,3,St. Mary's Stadium,Southampton,Newcastle,https://media.api-sports.io/football/teams/41.png,https://media.api-sports.io/football/teams/34.png
+1208245,2025-01-25,51,45,0,1,American Express Stadium,Brighton,Everton,https://media.api-sports.io/football/teams/51.png,https://media.api-sports.io/football/teams/45.png
+1208249,2025-01-25,50,49,3,1,Etihad Stadium,Manchester City,Chelsea,https://media.api-sports.io/football/teams/50.png,https://media.api-sports.io/football/teams/49.png
+1208251,2025-01-26,47,46,1,2,Tottenham Hotspur Stadium,Tottenham,Leicester,https://media.api-sports.io/football/teams/47.png,https://media.api-sports.io/football/teams/46.png
+1208246,2025-01-26,52,55,1,2,Selhurst Park,Crystal Palace,Brentford,https://media.api-sports.io/football/teams/52.png,https://media.api-sports.io/football/teams/55.png
+1208244,2025-01-26,66,48,1,1,Villa Park,Aston Villa,West Ham,https://media.api-sports.io/football/teams/66.png,https://media.api-sports.io/football/teams/48.png
+1208247,2025-01-26,36,33,0,1,Craven Cottage,Fulham,Manchester United,https://media.api-sports.io/football/teams/36.png,https://media.api-sports.io/football/teams/33.png
+1208261,2025-02-01,65,51,7,0,The City Ground,Nottingham Forest,Brighton,https://media.api-sports.io/football/teams/65.png,https://media.api-sports.io/football/teams/51.png
+1208260,2025-02-01,34,36,1,2,St. James' Park,Newcastle,Fulham,https://media.api-sports.io/football/teams/34.png,https://media.api-sports.io/football/teams/36.png
+1208253,2025-02-01,35,40,0,2,Vitality Stadium,Bournemouth,Liverpool,https://media.api-sports.io/football/teams/35.png,https://media.api-sports.io/football/teams/40.png
+1208257,2025-02-01,45,46,4,0,Goodison Park,Everton,Leicester,https://media.api-sports.io/football/teams/45.png,https://media.api-sports.io/football/teams/46.png
+1208258,2025-02-01,57,41,1,2,Portman Road,Ipswich,Southampton,https://media.api-sports.io/football/teams/57.png,https://media.api-sports.io/football/teams/41.png
+1208262,2025-02-01,39,66,2,0,Molineux Stadium,Wolves,Aston Villa,https://media.api-sports.io/football/teams/39.png,https://media.api-sports.io/football/teams/66.png
+1208259,2025-02-02,33,52,0,2,Old Trafford,Manchester United,Crystal Palace,https://media.api-sports.io/football/teams/33.png,https://media.api-sports.io/football/teams/52.png
+1208255,2025-02-02,55,47,0,2,Gtech Community Stadium,Brentford,Tottenham,https://media.api-sports.io/football/teams/55.png,https://media.api-sports.io/football/teams/47.png
+1208254,2025-02-02,42,50,5,1,Emirates Stadium,Arsenal,Manchester City,https://media.api-sports.io/football/teams/42.png,https://media.api-sports.io/football/teams/50.png
+1208256,2025-02-03,49,48,2,1,Stamford Bridge,Chelsea,West Ham,https://media.api-sports.io/football/teams/49.png,https://media.api-sports.io/football/teams/48.png
+1208166,2025-02-12,45,40,2,2,Goodison Park,Everton,Liverpool,https://media.api-sports.io/football/teams/45.png,https://media.api-sports.io/football/teams/40.png
+1208264,2025-02-14,51,49,3,0,American Express Stadium,Brighton,Chelsea,https://media.api-sports.io/football/teams/51.png,https://media.api-sports.io/football/teams/49.png
+1208267,2025-02-15,46,42,0,2,King Power Stadium,Leicester,Arsenal,https://media.api-sports.io/football/teams/46.png,https://media.api-sports.io/football/teams/42.png
+1208266,2025-02-15,36,65,2,1,Craven Cottage,Fulham,Nottingham Forest,https://media.api-sports.io/football/teams/36.png,https://media.api-sports.io/football/teams/65.png
+1208270,2025-02-15,41,35,1,3,St. Mary's Stadium,Southampton,Bournemouth,https://media.api-sports.io/football/teams/41.png,https://media.api-sports.io/football/teams/35.png
+1208272,2025-02-15,48,55,0,1,London Stadium,West Ham,Brentford,https://media.api-sports.io/football/teams/48.png,https://media.api-sports.io/football/teams/55.png
+1208269,2025-02-15,50,34,4,0,Etihad Stadium,Manchester City,Newcastle,https://media.api-sports.io/football/teams/50.png,https://media.api-sports.io/football/teams/34.png
+1208263,2025-02-15,66,57,1,1,Villa Park,Aston Villa,Ipswich,https://media.api-sports.io/football/teams/66.png,https://media.api-sports.io/football/teams/57.png
+1208265,2025-02-15,52,45,1,2,Selhurst Park,Crystal Palace,Everton,https://media.api-sports.io/football/teams/52.png,https://media.api-sports.io/football/teams/45.png
+1208268,2025-02-16,40,39,2,1,Anfield,Liverpool,Wolves,https://media.api-sports.io/football/teams/40.png,https://media.api-sports.io/football/teams/39.png
+1208271,2025-02-16,47,33,1,0,Tottenham Hotspur Stadium,Tottenham,Manchester United,https://media.api-sports.io/football/teams/47.png,https://media.api-sports.io/football/teams/33.png
+1208305,2025-02-19,66,40,2,2,Villa Park,Aston Villa,Liverpool,https://media.api-sports.io/football/teams/66.png,https://media.api-sports.io/football/teams/40.png
+1208279,2025-02-21,46,55,0,4,King Power Stadium,Leicester,Brentford,https://media.api-sports.io/football/teams/46.png,https://media.api-sports.io/football/teams/55.png
+1208276,2025-02-22,45,33,2,2,Goodison Park,Everton,Manchester United,https://media.api-sports.io/football/teams/45.png,https://media.api-sports.io/football/teams/33.png
+1208273,2025-02-22,35,39,0,1,Vitality Stadium,Bournemouth,Wolves,https://media.api-sports.io/football/teams/35.png,https://media.api-sports.io/football/teams/39.png
+1208277,2025-02-22,36,52,0,2,Craven Cottage,Fulham,Crystal Palace,https://media.api-sports.io/football/teams/36.png,https://media.api-sports.io/football/teams/52.png
+1208282,2025-02-22,41,51,0,4,St. Mary's Stadium,Southampton,Brighton,https://media.api-sports.io/football/teams/41.png,https://media.api-sports.io/football/teams/51.png
+1208274,2025-02-22,42,48,0,1,Emirates Stadium,Arsenal,West Ham,https://media.api-sports.io/football/teams/42.png,https://media.api-sports.io/football/teams/48.png
+1208278,2025-02-22,57,47,1,4,Portman Road,Ipswich,Tottenham,https://media.api-sports.io/football/teams/57.png,https://media.api-sports.io/football/teams/47.png
+1208275,2025-02-22,66,49,2,1,Villa Park,Aston Villa,Chelsea,https://media.api-sports.io/football/teams/66.png,https://media.api-sports.io/football/teams/49.png
+1208281,2025-02-23,34,65,4,3,St. James' Park,Newcastle,Nottingham Forest,https://media.api-sports.io/football/teams/34.png,https://media.api-sports.io/football/teams/65.png
+1208280,2025-02-23,50,40,0,2,Etihad Stadium,Manchester City,Liverpool,https://media.api-sports.io/football/teams/50.png,https://media.api-sports.io/football/teams/40.png
+1208288,2025-02-25,39,36,1,2,Molineux Stadium,Wolves,Fulham,https://media.api-sports.io/football/teams/39.png,https://media.api-sports.io/football/teams/36.png
+1208284,2025-02-25,51,35,2,1,American Express Stadium,Brighton,Bournemouth,https://media.api-sports.io/football/teams/51.png,https://media.api-sports.io/football/teams/35.png
+1208289,2025-02-25,52,66,4,1,Selhurst Park,Crystal Palace,Aston Villa,https://media.api-sports.io/football/teams/52.png,https://media.api-sports.io/football/teams/66.png
+1208290,2025-02-25,49,41,4,0,Stamford Bridge,Chelsea,Southampton,https://media.api-sports.io/football/teams/49.png,https://media.api-sports.io/football/teams/41.png
+1208292,2025-02-26,33,57,3,2,Old Trafford,Manchester United,Ipswich,https://media.api-sports.io/football/teams/33.png,https://media.api-sports.io/football/teams/57.png
+1208286,2025-02-26,47,50,0,1,Tottenham Hotspur Stadium,Tottenham,Manchester City,https://media.api-sports.io/football/teams/47.png,https://media.api-sports.io/football/teams/50.png
+1208283,2025-02-26,55,45,1,1,Gtech Community Stadium,Brentford,Everton,https://media.api-sports.io/football/teams/55.png,https://media.api-sports.io/football/teams/45.png
+1208285,2025-02-26,65,42,0,0,The City Ground,Nottingham Forest,Arsenal,https://media.api-sports.io/football/teams/65.png,https://media.api-sports.io/football/teams/42.png
+1208291,2025-02-26,40,34,2,0,Anfield,Liverpool,Newcastle,https://media.api-sports.io/football/teams/40.png,https://media.api-sports.io/football/teams/34.png
+1208287,2025-02-27,48,46,2,0,London Stadium,West Ham,Leicester,https://media.api-sports.io/football/teams/48.png,https://media.api-sports.io/football/teams/46.png
+1208299,2025-03-08,65,50,1,0,The City Ground,Nottingham Forest,Manchester City,https://media.api-sports.io/football/teams/65.png,https://media.api-sports.io/football/teams/50.png
+1208297,2025-03-08,40,41,3,1,Anfield,Liverpool,Southampton,https://media.api-sports.io/football/teams/40.png,https://media.api-sports.io/football/teams/41.png
+1208294,2025-03-08,51,36,2,1,American Express Stadium,Brighton,Fulham,https://media.api-sports.io/football/teams/51.png,https://media.api-sports.io/football/teams/36.png
+1208296,2025-03-08,52,57,1,0,Selhurst Park,Crystal Palace,Ipswich,https://media.api-sports.io/football/teams/52.png,https://media.api-sports.io/football/teams/57.png
+1208293,2025-03-08,55,66,0,1,Gtech Community Stadium,Brentford,Aston Villa,https://media.api-sports.io/football/teams/55.png,https://media.api-sports.io/football/teams/66.png
+1208302,2025-03-08,39,45,1,1,Molineux Stadium,Wolves,Everton,https://media.api-sports.io/football/teams/39.png,https://media.api-sports.io/football/teams/45.png
+1208300,2025-03-09,47,35,2,2,Tottenham Hotspur Stadium,Tottenham,Bournemouth,https://media.api-sports.io/football/teams/47.png,https://media.api-sports.io/football/teams/35.png
+1208295,2025-03-09,49,46,1,0,Stamford Bridge,Chelsea,Leicester,https://media.api-sports.io/football/teams/49.png,https://media.api-sports.io/football/teams/46.png
+1208298,2025-03-09,33,42,1,1,Old Trafford,Manchester United,Arsenal,https://media.api-sports.io/football/teams/33.png,https://media.api-sports.io/football/teams/42.png
+1208301,2025-03-10,48,34,0,1,London Stadium,West Ham,Newcastle,https://media.api-sports.io/football/teams/48.png,https://media.api-sports.io/football/teams/34.png
+1208312,2025-03-15,41,39,1,2,St. Mary's Stadium,Southampton,Wolves,https://media.api-sports.io/football/teams/41.png,https://media.api-sports.io/football/teams/39.png
+1208306,2025-03-15,45,48,1,1,Goodison Park,Everton,West Ham,https://media.api-sports.io/football/teams/45.png,https://media.api-sports.io/football/teams/48.png
+1208310,2025-03-15,50,51,2,2,Etihad Stadium,Manchester City,Brighton,https://media.api-sports.io/football/teams/50.png,https://media.api-sports.io/football/teams/51.png
+1208308,2025-03-15,57,65,2,4,Portman Road,Ipswich,Nottingham Forest,https://media.api-sports.io/football/teams/57.png,https://media.api-sports.io/football/teams/65.png
+1208303,2025-03-15,35,55,1,2,Vitality Stadium,Bournemouth,Brentford,https://media.api-sports.io/football/teams/35.png,https://media.api-sports.io/football/teams/55.png
+1208307,2025-03-16,36,47,2,0,Craven Cottage,Fulham,Tottenham,https://media.api-sports.io/football/teams/36.png,https://media.api-sports.io/football/teams/47.png
+1208304,2025-03-16,42,49,1,0,Emirates Stadium,Arsenal,Chelsea,https://media.api-sports.io/football/teams/42.png,https://media.api-sports.io/football/teams/49.png
+1208309,2025-03-16,46,33,0,3,King Power Stadium,Leicester,Manchester United,https://media.api-sports.io/football/teams/46.png,https://media.api-sports.io/football/teams/33.png
+1208317,2025-04-01,39,48,1,0,Molineux Stadium,Wolves,West Ham,https://media.api-sports.io/football/teams/39.png,https://media.api-sports.io/football/teams/48.png
+1208314,2025-04-01,42,36,2,1,Emirates Stadium,Arsenal,Fulham,https://media.api-sports.io/football/teams/42.png,https://media.api-sports.io/football/teams/36.png
+1208316,2025-04-01,65,33,1,0,The City Ground,Nottingham Forest,Manchester United,https://media.api-sports.io/football/teams/65.png,https://media.api-sports.io/football/teams/33.png
+1208320,2025-04-02,34,55,2,1,St. James' Park,Newcastle,Brentford,https://media.api-sports.io/football/teams/34.png,https://media.api-sports.io/football/teams/55.png
+1208313,2025-04-02,35,57,1,2,Vitality Stadium,Bournemouth,Ipswich,https://media.api-sports.io/football/teams/35.png,https://media.api-sports.io/football/teams/57.png
+1208321,2025-04-02,41,52,1,1,St. Mary's Stadium,Southampton,Crystal Palace,https://media.api-sports.io/football/teams/41.png,https://media.api-sports.io/football/teams/52.png
+1208319,2025-04-02,50,46,2,0,Etihad Stadium,Manchester City,Leicester,https://media.api-sports.io/football/teams/50.png,https://media.api-sports.io/football/teams/46.png
+1208315,2025-04-02,51,66,0,3,American Express Stadium,Brighton,Aston Villa,https://media.api-sports.io/football/teams/51.png,https://media.api-sports.io/football/teams/66.png
+1208322,2025-04-02,40,45,1,0,Anfield,Liverpool,Everton,https://media.api-sports.io/football/teams/40.png,https://media.api-sports.io/football/teams/45.png
+1208318,2025-04-03,49,47,1,0,Stamford Bridge,Chelsea,Tottenham,https://media.api-sports.io/football/teams/49.png,https://media.api-sports.io/football/teams/47.png
+1208326,2025-04-05,45,42,1,1,Goodison Park,Everton,Arsenal,https://media.api-sports.io/football/teams/45.png,https://media.api-sports.io/football/teams/42.png
+1208332,2025-04-05,48,35,2,2,London Stadium,West Ham,Bournemouth,https://media.api-sports.io/football/teams/48.png,https://media.api-sports.io/football/teams/35.png
+1208325,2025-04-05,52,51,2,1,Selhurst Park,Crystal Palace,Brighton,https://media.api-sports.io/football/teams/52.png,https://media.api-sports.io/football/teams/51.png
+1208328,2025-04-05,57,39,1,2,Portman Road,Ipswich,Wolves,https://media.api-sports.io/football/teams/57.png,https://media.api-sports.io/football/teams/39.png
+1208323,2025-04-05,66,65,2,1,Villa Park,Aston Villa,Nottingham Forest,https://media.api-sports.io/football/teams/66.png,https://media.api-sports.io/football/teams/65.png
+1208327,2025-04-06,36,40,3,2,Craven Cottage,Fulham,Liverpool,https://media.api-sports.io/football/teams/36.png,https://media.api-sports.io/football/teams/40.png
+1208331,2025-04-06,47,41,3,1,Tottenham Hotspur Stadium,Tottenham,Southampton,https://media.api-sports.io/football/teams/47.png,https://media.api-sports.io/football/teams/41.png
+1208324,2025-04-06,55,49,0,0,Gtech Community Stadium,Brentford,Chelsea,https://media.api-sports.io/football/teams/55.png,https://media.api-sports.io/football/teams/49.png
+1208330,2025-04-06,33,50,0,0,Old Trafford,Manchester United,Manchester City,https://media.api-sports.io/football/teams/33.png,https://media.api-sports.io/football/teams/50.png
+1208329,2025-04-07,46,34,0,3,King Power Stadium,Leicester,Newcastle,https://media.api-sports.io/football/teams/46.png,https://media.api-sports.io/football/teams/34.png
+1208338,2025-04-12,50,52,5,2,Etihad Stadium,Manchester City,Crystal Palace,https://media.api-sports.io/football/teams/50.png,https://media.api-sports.io/football/teams/52.png
+1208341,2025-04-12,41,66,0,3,St. Mary's Stadium,Southampton,Aston Villa,https://media.api-sports.io/football/teams/41.png,https://media.api-sports.io/football/teams/66.png
+1208335,2025-04-12,51,46,2,2,American Express Stadium,Brighton,Leicester,https://media.api-sports.io/football/teams/51.png,https://media.api-sports.io/football/teams/46.png
+1208340,2025-04-12,65,45,0,1,The City Ground,Nottingham Forest,Everton,https://media.api-sports.io/football/teams/65.png,https://media.api-sports.io/football/teams/45.png
+1208334,2025-04-12,42,55,1,1,Emirates Stadium,Arsenal,Brentford,https://media.api-sports.io/football/teams/42.png,https://media.api-sports.io/football/teams/55.png
+1208342,2025-04-13,39,47,4,2,Molineux Stadium,Wolves,Tottenham,https://media.api-sports.io/football/teams/39.png,https://media.api-sports.io/football/teams/47.png
+1208337,2025-04-13,40,48,2,1,Anfield,Liverpool,West Ham,https://media.api-sports.io/football/teams/40.png,https://media.api-sports.io/football/teams/48.png
+1208336,2025-04-13,49,57,2,2,Stamford Bridge,Chelsea,Ipswich,https://media.api-sports.io/football/teams/49.png,https://media.api-sports.io/football/teams/57.png
+1208339,2025-04-13,34,33,4,1,St. James' Park,Newcastle,Manchester United,https://media.api-sports.io/football/teams/34.png,https://media.api-sports.io/football/teams/33.png
+1208333,2025-04-14,35,36,1,0,Vitality Stadium,Bournemouth,Fulham,https://media.api-sports.io/football/teams/35.png,https://media.api-sports.io/football/teams/36.png
+1208311,2025-04-16,34,52,5,0,St. James' Park,Newcastle,Crystal Palace,https://media.api-sports.io/football/teams/34.png,https://media.api-sports.io/football/teams/52.png
+1208346,2025-04-19,45,50,0,2,Goodison Park,Everton,Manchester City,https://media.api-sports.io/football/teams/45.png,https://media.api-sports.io/football/teams/50.png
+1208352,2025-04-19,48,41,1,1,London Stadium,West Ham,Southampton,https://media.api-sports.io/football/teams/48.png,https://media.api-sports.io/football/teams/41.png
+1208345,2025-04-19,52,35,0,0,Selhurst Park,Crystal Palace,Bournemouth,https://media.api-sports.io/football/teams/52.png,https://media.api-sports.io/football/teams/35.png
+1208344,2025-04-19,55,51,4,2,Gtech Community Stadium,Brentford,Brighton,https://media.api-sports.io/football/teams/55.png,https://media.api-sports.io/football/teams/51.png
+1208343,2025-04-19,66,34,4,1,Villa Park,Aston Villa,Newcastle,https://media.api-sports.io/football/teams/66.png,https://media.api-sports.io/football/teams/34.png
+1208350,2025-04-20,33,39,0,1,Old Trafford,Manchester United,Wolves,https://media.api-sports.io/football/teams/33.png,https://media.api-sports.io/football/teams/39.png
+1208347,2025-04-20,36,49,1,2,Craven Cottage,Fulham,Chelsea,https://media.api-sports.io/football/teams/36.png,https://media.api-sports.io/football/teams/49.png
+1208348,2025-04-20,57,42,0,4,Portman Road,Ipswich,Arsenal,https://media.api-sports.io/football/teams/57.png,https://media.api-sports.io/football/teams/42.png
+1208349,2025-04-20,46,40,0,1,King Power Stadium,Leicester,Liverpool,https://media.api-sports.io/football/teams/46.png,https://media.api-sports.io/football/teams/40.png
+1208351,2025-04-21,47,65,1,2,Tottenham Hotspur Stadium,Tottenham,Nottingham Forest,https://media.api-sports.io/football/teams/47.png,https://media.api-sports.io/football/teams/65.png
+1208358,2025-04-22,50,66,2,1,Etihad Stadium,Manchester City,Aston Villa,https://media.api-sports.io/football/teams/50.png,https://media.api-sports.io/football/teams/66.png
+1208354,2025-04-23,42,52,2,2,Emirates Stadium,Arsenal,Crystal Palace,https://media.api-sports.io/football/teams/42.png,https://media.api-sports.io/football/teams/52.png
+1208356,2025-04-26,49,45,1,0,Stamford Bridge,Chelsea,Everton,https://media.api-sports.io/football/teams/49.png,https://media.api-sports.io/football/teams/45.png
+1208359,2025-04-26,34,57,3,0,St. James' Park,Newcastle,Ipswich,https://media.api-sports.io/football/teams/34.png,https://media.api-sports.io/football/teams/57.png
+1208362,2025-04-26,39,46,3,0,Molineux Stadium,Wolves,Leicester,https://media.api-sports.io/football/teams/39.png,https://media.api-sports.io/football/teams/46.png
+1208361,2025-04-26,41,36,1,2,St. Mary's Stadium,Southampton,Fulham,https://media.api-sports.io/football/teams/41.png,https://media.api-sports.io/football/teams/36.png
+1208355,2025-04-26,51,48,3,2,American Express Stadium,Brighton,West Ham,https://media.api-sports.io/football/teams/51.png,https://media.api-sports.io/football/teams/48.png
+1208353,2025-04-27,35,33,1,1,Vitality Stadium,Bournemouth,Manchester United,https://media.api-sports.io/football/teams/35.png,https://media.api-sports.io/football/teams/33.png
+1208357,2025-04-27,40,47,5,1,Anfield,Liverpool,Tottenham,https://media.api-sports.io/football/teams/40.png,https://media.api-sports.io/football/teams/47.png
+1208360,2025-05-01,65,55,0,2,The City Ground,Nottingham Forest,Brentford,https://media.api-sports.io/football/teams/65.png,https://media.api-sports.io/football/teams/55.png
+1208371,2025-05-02,50,39,1,0,Etihad Stadium,Manchester City,Wolves,https://media.api-sports.io/football/teams/50.png,https://media.api-sports.io/football/teams/39.png
+1208364,2025-05-03,66,36,1,0,Villa Park,Aston Villa,Fulham,https://media.api-sports.io/football/teams/66.png,https://media.api-sports.io/football/teams/36.png
+1208369,2025-05-03,45,57,2,2,Goodison Park,Everton,Ipswich,https://media.api-sports.io/football/teams/45.png,https://media.api-sports.io/football/teams/57.png
+1208370,2025-05-03,46,41,2,0,King Power Stadium,Leicester,Southampton,https://media.api-sports.io/football/teams/46.png,https://media.api-sports.io/football/teams/41.png
+1208363,2025-05-03,42,35,1,2,Emirates Stadium,Arsenal,Bournemouth,https://media.api-sports.io/football/teams/42.png,https://media.api-sports.io/football/teams/35.png
+1208372,2025-05-04,48,47,1,1,London Stadium,West Ham,Tottenham,https://media.api-sports.io/football/teams/48.png,https://media.api-sports.io/football/teams/47.png
+1208366,2025-05-04,51,34,1,1,American Express Stadium,Brighton,Newcastle,https://media.api-sports.io/football/teams/51.png,https://media.api-sports.io/football/teams/34.png
+1208365,2025-05-04,55,33,4,3,Gtech Community Stadium,Brentford,Manchester United,https://media.api-sports.io/football/teams/55.png,https://media.api-sports.io/football/teams/33.png
+1208367,2025-05-04,49,40,3,1,Stamford Bridge,Chelsea,Liverpool,https://media.api-sports.io/football/teams/49.png,https://media.api-sports.io/football/teams/40.png
+1208368,2025-05-05,52,65,1,1,Selhurst Park,Crystal Palace,Nottingham Forest,https://media.api-sports.io/football/teams/52.png,https://media.api-sports.io/football/teams/65.png
+1208374,2025-05-10,36,45,1,3,Craven Cottage,Fulham,Everton,https://media.api-sports.io/football/teams/36.png,https://media.api-sports.io/football/teams/45.png
+1208382,2025-05-10,39,51,0,2,Molineux Stadium,Wolves,Brighton,https://media.api-sports.io/football/teams/39.png,https://media.api-sports.io/football/teams/51.png
+1208380,2025-05-10,41,50,0,0,St. Mary's Stadium,Southampton,Manchester City,https://media.api-sports.io/football/teams/41.png,https://media.api-sports.io/football/teams/50.png
+1208375,2025-05-10,57,55,0,1,Portman Road,Ipswich,Brentford,https://media.api-sports.io/football/teams/57.png,https://media.api-sports.io/football/teams/55.png
+1208373,2025-05-10,35,66,0,1,Vitality Stadium,Bournemouth,Aston Villa,https://media.api-sports.io/football/teams/35.png,https://media.api-sports.io/football/teams/66.png
+1208378,2025-05-11,34,49,2,0,St. James' Park,Newcastle,Chelsea,https://media.api-sports.io/football/teams/34.png,https://media.api-sports.io/football/teams/49.png
+1208377,2025-05-11,33,48,0,2,Old Trafford,Manchester United,West Ham,https://media.api-sports.io/football/teams/33.png,https://media.api-sports.io/football/teams/48.png
+1208381,2025-05-11,47,52,0,2,Tottenham Hotspur Stadium,Tottenham,Crystal Palace,https://media.api-sports.io/football/teams/47.png,https://media.api-sports.io/football/teams/52.png
+1208379,2025-05-11,65,46,2,2,The City Ground,Nottingham Forest,Leicester,https://media.api-sports.io/football/teams/65.png,https://media.api-sports.io/football/teams/46.png
+1208376,2025-05-11,40,42,2,2,Anfield,Liverpool,Arsenal,https://media.api-sports.io/football/teams/40.png,https://media.api-sports.io/football/teams/42.png
+1208384,2025-05-16,66,47,2,0,Villa Park,Aston Villa,Tottenham,https://media.api-sports.io/football/teams/66.png,https://media.api-sports.io/football/teams/47.png
+1208387,2025-05-16,49,33,1,0,Stamford Bridge,Chelsea,Manchester United,https://media.api-sports.io/football/teams/49.png,https://media.api-sports.io/football/teams/33.png
+1208389,2025-05-18,45,41,2,0,Goodison Park,Everton,Southampton,https://media.api-sports.io/football/teams/45.png,https://media.api-sports.io/football/teams/41.png
+1208392,2025-05-18,48,65,1,2,London Stadium,West Ham,Nottingham Forest,https://media.api-sports.io/football/teams/48.png,https://media.api-sports.io/football/teams/65.png
+1208390,2025-05-18,46,57,2,0,King Power Stadium,Leicester,Ipswich,https://media.api-sports.io/football/teams/46.png,https://media.api-sports.io/football/teams/57.png
+1208385,2025-05-18,55,36,2,3,Gtech Community Stadium,Brentford,Fulham,https://media.api-sports.io/football/teams/55.png,https://media.api-sports.io/football/teams/36.png
+1208383,2025-05-18,42,34,1,0,Emirates Stadium,Arsenal,Newcastle,https://media.api-sports.io/football/teams/42.png,https://media.api-sports.io/football/teams/34.png
+1208386,2025-05-19,51,40,3,2,American Express Stadium,Brighton,Liverpool,https://media.api-sports.io/football/teams/51.png,https://media.api-sports.io/football/teams/40.png
+1208391,2025-05-20,50,35,3,1,Etihad Stadium,Manchester City,Bournemouth,https://media.api-sports.io/football/teams/50.png,https://media.api-sports.io/football/teams/35.png
+1208388,2025-05-20,52,39,4,2,Selhurst Park,Crystal Palace,Wolves,https://media.api-sports.io/football/teams/52.png,https://media.api-sports.io/football/teams/39.png
+1208397,2025-05-25,33,66,2,0,Old Trafford,Manchester United,Aston Villa,https://media.api-sports.io/football/teams/33.png,https://media.api-sports.io/football/teams/66.png
+1208398,2025-05-25,34,45,0,1,St. James' Park,Newcastle,Everton,https://media.api-sports.io/football/teams/34.png,https://media.api-sports.io/football/teams/45.png
+1208393,2025-05-25,35,46,2,0,Vitality Stadium,Bournemouth,Leicester,https://media.api-sports.io/football/teams/35.png,https://media.api-sports.io/football/teams/46.png
+1208394,2025-05-25,36,50,0,2,Craven Cottage,Fulham,Manchester City,https://media.api-sports.io/football/teams/36.png,https://media.api-sports.io/football/teams/50.png
+1208402,2025-05-25,39,55,1,1,Molineux Stadium,Wolves,Brentford,https://media.api-sports.io/football/teams/39.png,https://media.api-sports.io/football/teams/55.png
+1208396,2025-05-25,40,52,1,1,Anfield,Liverpool,Crystal Palace,https://media.api-sports.io/football/teams/40.png,https://media.api-sports.io/football/teams/52.png
+1208400,2025-05-25,41,42,1,2,St. Mary's Stadium,Southampton,Arsenal,https://media.api-sports.io/football/teams/41.png,https://media.api-sports.io/football/teams/42.png
+1208401,2025-05-25,47,51,1,4,Tottenham Hotspur Stadium,Tottenham,Brighton,https://media.api-sports.io/football/teams/47.png,https://media.api-sports.io/football/teams/51.png
+1208395,2025-05-25,57,48,1,3,Portman Road,Ipswich,West Ham,https://media.api-sports.io/football/teams/57.png,https://media.api-sports.io/football/teams/48.png
+1208399,2025-05-25,65,49,0,1,The City Ground,Nottingham Forest,Chelsea,https://media.api-sports.io/football/teams/65.png,https://media.api-sports.io/football/teams/49.png

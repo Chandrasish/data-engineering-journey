@@ -1,0 +1,463 @@
+Date,HomeTeam,AwayTeam,FTHG,FTAG,FTR,HomeElo,AwayElo,Elo_diff
+1994-08-20,Arsenal,Man City,3,0,H,1562.1,1479.53,82.57
+1994-08-20,Chelsea,Norwich,2,0,H,1490.19,1468.57,21.62
+1994-08-20,Coventry,Wimbledon,1,1,D,1508.91,1544.9,-35.99
+1994-08-20,Crystal Palace,Liverpool,1,6,A,1500.0,1488.86,11.14
+1994-08-20,Everton,Aston Villa,2,2,D,1437.5,1472.77,-35.27
+1994-08-20,Ipswich,Nott'm Forest,0,1,A,1428.01,1500.0,-71.99
+1994-08-20,Man United,QPR,2,0,H,1624.66,1504.06,120.6
+1994-08-20,Sheffield Weds,Tottenham,3,4,A,1554.04,1447.93,106.11
+1994-08-20,Southampton,Blackburn,1,1,D,1454.91,1584.98,-130.07
+1994-08-20,West Ham,Leeds,0,0,D,1481.28,1566.06,-84.78
+1994-08-21,Leicester,Newcastle,1,3,A,1500.0,1585.3,-85.3
+1994-08-22,Nott'm Forest,Man United,1,1,D,1513.19,1632.58,-119.39
+1994-08-23,Blackburn,Leicester,3,0,H,1583.13,1485.41,97.72
+1994-08-23,Leeds,Arsenal,1,0,H,1565.49,1572.24,-6.75
+1994-08-23,Wimbledon,Ipswich,1,1,D,1545.74,1414.82,130.92
+1994-08-24,Aston Villa,Southampton,1,1,D,1473.62,1456.76,16.86
+1994-08-24,Man City,West Ham,3,0,H,1469.39,1481.84,-12.45
+1994-08-24,Newcastle,Coventry,4,0,H,1599.89,1508.08,91.81
+1994-08-24,Norwich,Crystal Palace,0,0,D,1456.87,1476.95,-20.08
+1994-08-24,QPR,Sheffield Weds,3,2,H,1496.14,1534.43,-38.29
+1994-08-24,Tottenham,Everton,2,1,H,1467.53,1436.64,30.89
+1994-08-27,Aston Villa,Crystal Palace,1,1,D,1471.31,1478.24,-6.93
+1994-08-27,Blackburn,Coventry,4,0,H,1592.66,1497.66,95.0
+1994-08-27,Leeds,Chelsea,2,3,A,1576.72,1501.9,74.82
+1994-08-27,Man City,Everton,4,0,H,1483.78,1426.8,56.98
+1994-08-27,Newcastle,Southampton,5,1,H,1610.3,1459.08,151.22
+1994-08-27,Norwich,West Ham,1,0,H,1455.58,1467.45,-11.87
+1994-08-27,Nott'm Forest,Leicester,1,0,H,1514.75,1475.88,38.87
+1994-08-27,QPR,Ipswich,1,2,A,1508.57,1419.92,88.65
+1994-08-27,Tottenham,Man United,0,1,A,1477.37,1631.03,-153.66
+1994-08-27,Wimbledon,Sheffield Weds,0,1,A,1540.63,1522.0,18.63
+1994-08-28,Liverpool,Arsenal,3,0,H,1511.91,1561.01,-49.1
+1994-08-29,Coventry,Aston Villa,0,1,A,1487.39,1469.65,17.74
+1994-08-30,Crystal Palace,Leeds,1,2,A,1479.89,1558.11,-78.22
+1994-08-30,Everton,Nott'm Forest,1,2,A,1414.84,1524.3,-109.46
+1994-08-30,Ipswich,Tottenham,1,3,A,1438.99,1467.27,-28.28
+1994-08-31,Arsenal,Blackburn,0,0,D,1544.85,1602.94,-58.09
+1994-08-31,Chelsea,Man City,3,0,H,1520.51,1495.74,24.77
+1994-08-31,Leicester,QPR,1,1,D,1466.32,1489.51,-23.19
+1994-08-31,Man United,Wimbledon,3,0,H,1641.13,1523.98,117.15
+1994-08-31,Sheffield Weds,Norwich,0,0,D,1538.64,1467.0,71.64
+1994-08-31,Southampton,Liverpool,0,2,A,1451.01,1528.07,-77.06
+1994-08-31,West Ham,Newcastle,1,3,A,1456.03,1618.37,-162.34
+1994-09-10,Aston Villa,Ipswich,2,0,H,1486.27,1421.86,64.41
+1994-09-10,Blackburn,Everton,3,0,H,1603.14,1403.09,200.05
+1994-09-10,Liverpool,West Ham,0,0,D,1543.03,1444.77,98.26
+1994-09-10,Man City,Crystal Palace,1,1,D,1483.09,1466.94,16.15
+1994-09-10,Newcastle,Chelsea,4,2,H,1629.64,1533.16,96.48
+1994-09-10,Norwich,Arsenal,0,0,D,1470.74,1544.65,-73.91
+1994-09-10,Nott'm Forest,Sheffield Weds,4,1,H,1536.06,1534.9,1.16
+1994-09-10,QPR,Coventry,2,2,D,1490.71,1470.77,19.94
+1994-09-10,Wimbledon,Leicester,2,1,H,1515.19,1465.12,50.07
+1994-09-11,Leeds,Man United,2,1,H,1571.07,1649.92,-78.85
+1994-09-12,Tottenham,Southampton,1,2,A,1484.4,1436.05,48.35
+1994-09-17,Coventry,Leeds,2,1,H,1473.17,1585.07,-111.9
+1994-09-17,Crystal Palace,Wimbledon,0,0,D,1469.23,1524.36,-55.13
+1994-09-17,Everton,QPR,2,2,D,1397.04,1488.31,-91.27
+1994-09-17,Leicester,Tottenham,3,1,H,1455.96,1466.69,-10.73
+1994-09-17,Man United,Liverpool,2,0,H,1635.92,1538.64,97.28
+1994-09-17,Sheffield Weds,Man City,1,1,D,1521.15,1480.79,40.36
+1994-09-17,Southampton,Nott'm Forest,1,1,D,1453.76,1549.8,-96.04
+1994-09-17,West Ham,Aston Villa,1,0,H,1449.15,1496.24,-47.09
+1994-09-18,Arsenal,Newcastle,2,3,A,1544.4,1638.4,-94.0
+1994-09-18,Chelsea,Blackburn,1,2,A,1524.39,1609.19,-84.8
+1994-09-19,Ipswich,Norwich,1,2,A,1411.89,1471.0,-59.11
+1994-09-24,Blackburn,Aston Villa,3,1,H,1621.89,1483.47,138.42
+1994-09-24,Coventry,Southampton,1,3,A,1488.44,1454.65,33.79
+1994-09-24,Crystal Palace,Chelsea,0,1,A,1468.95,1511.69,-42.74
+1994-09-24,Everton,Leicester,1,1,D,1397.8,1469.05,-71.25
+1994-09-24,Ipswich,Man United,3,2,H,1398.19,1644.66,-246.47
+1994-09-24,Man City,Norwich,2,0,H,1483.74,1484.69,-0.95
+1994-09-24,Newcastle,Liverpool,1,1,D,1650.75,1529.9,120.85
+1994-09-24,QPR,Wimbledon,0,1,A,1487.56,1524.64,-37.08
+1994-09-24,Tottenham,Nott'm Forest,1,4,A,1453.6,1548.91,-95.31
+1994-09-25,West Ham,Arsenal,0,2,A,1461.92,1532.05,-70.13
+1994-09-26,Sheffield Weds,Leeds,1,1,D,1518.21,1569.8,-51.59
+1994-10-01,Arsenal,Crystal Palace,1,2,A,1547.32,1454.62,92.7
+1994-10-01,Aston Villa,Newcastle,0,2,A,1476.14,1645.86,-169.72
+1994-10-01,Leeds,Man City,2,0,H,1570.18,1496.41,73.77
+1994-10-01,Liverpool,Sheffield Weds,4,1,H,1534.79,1517.83,16.96
+1994-10-01,Man United,Everton,2,0,H,1624.74,1397.98,226.76
+1994-10-01,Norwich,Blackburn,2,1,H,1472.03,1629.22,-157.19
+1994-10-01,Southampton,Ipswich,3,1,H,1474.43,1418.11,56.32
+1994-10-01,Wimbledon,Tottenham,1,2,A,1539.18,1438.14,101.04
+1994-10-02,Chelsea,West Ham,1,2,A,1526.02,1446.66,79.36
+1994-10-02,Nott'm Forest,QPR,3,2,H,1564.37,1473.01,91.36
+1994-10-03,Leicester,Coventry,2,2,D,1468.87,1468.66,0.21
+1994-10-08,Chelsea,Leicester,4,0,H,1507.26,1467.02,40.24
+1994-10-08,Liverpool,Aston Villa,3,2,H,1547.8,1465.18,82.62
+1994-10-08,Man City,Nott'm Forest,3,3,D,1486.79,1572.15,-85.36
+1994-10-08,Norwich,Leeds,2,1,H,1488.98,1579.8,-90.82
+1994-10-08,Sheffield Weds,Man United,1,0,H,1504.82,1629.61,-124.79
+1994-10-08,Southampton,Everton,2,0,H,1484.73,1393.11,91.62
+1994-10-08,Tottenham,QPR,1,1,D,1457.59,1465.23,-7.64
+1994-10-08,West Ham,Crystal Palace,1,0,H,1465.42,1473.81,-8.39
+1994-10-08,Wimbledon,Arsenal,1,3,A,1519.73,1528.13,-8.4
+1994-10-09,Newcastle,Blackburn,1,1,D,1656.82,1612.26,44.56
+1994-10-10,Coventry,Ipswich,2,0,H,1470.51,1407.82,62.69
+1994-10-15,Arsenal,Chelsea,3,1,H,1546.12,1520.0,26.12
+1994-10-15,Aston Villa,Norwich,1,1,D,1457.11,1503.45,-46.34
+1994-10-15,Blackburn,Liverpool,3,2,H,1615.32,1555.87,59.45
+1994-10-15,Crystal Palace,Newcastle,0,1,A,1462.52,1653.76,-191.24
+1994-10-15,Everton,Coventry,0,2,A,1384.16,1480.56,-96.4
+1994-10-15,Leeds,Tottenham,1,1,D,1565.33,1455.95,109.38
+1994-10-15,Leicester,Southampton,4,3,H,1454.28,1493.67,-39.39
+1994-10-15,Man United,West Ham,1,0,H,1613.85,1476.71,137.14
+1994-10-15,QPR,Man City,1,2,A,1466.86,1487.38,-20.52
+1994-10-16,Ipswich,Sheffield Weds,1,2,A,1397.78,1520.58,-122.8
+1994-10-17,Nott'm Forest,Wimbledon,3,1,H,1571.57,1501.74,69.83
+1994-10-22,Aston Villa,Nott'm Forest,0,2,A,1456.57,1581.33,-124.76
+1994-10-22,Crystal Palace,Everton,1,0,H,1453.74,1370.06,83.68
+1994-10-22,Liverpool,Wimbledon,3,0,H,1547.03,1491.97,55.06
+1994-10-22,Man City,Tottenham,5,2,H,1502.56,1460.59,41.97
+1994-10-22,Newcastle,Sheffield Weds,2,1,H,1662.54,1531.82,130.72
+1994-10-22,Norwich,QPR,4,2,H,1503.98,1451.68,52.3
+1994-10-22,West Ham,Southampton,2,0,H,1470.3,1481.2,-10.9
+1994-10-23,Arsenal,Coventry,2,1,H,1557.64,1494.65,62.99
+1994-10-23,Blackburn,Man United,2,4,A,1624.16,1620.26,3.9
+1994-10-23,Chelsea,Ipswich,2,0,H,1508.48,1386.53,121.95
+1994-10-24,Leeds,Leicester,2,1,H,1560.7,1466.75,93.95
+1994-10-29,Coventry,Man City,1,0,H,1485.93,1514.43,-28.5
+1994-10-29,Everton,Arsenal,1,1,D,1362.03,1566.36,-204.33
+1994-10-29,Ipswich,Liverpool,1,3,A,1378.66,1558.33,-179.67
+1994-10-29,Leicester,Crystal Palace,0,1,A,1459.05,1461.77,-2.72
+1994-10-29,Man United,Newcastle,2,0,H,1638.78,1669.13,-30.35
+1994-10-29,Nott'm Forest,Blackburn,0,2,A,1594.19,1605.63,-11.44
+1994-10-29,QPR,Aston Villa,2,0,H,1441.23,1443.72,-2.49
+1994-10-29,Sheffield Weds,Chelsea,1,1,D,1525.23,1516.36,8.87
+1994-10-29,Southampton,Leeds,1,3,A,1468.1,1568.4,-100.3
+1994-10-29,Tottenham,West Ham,3,1,H,1448.71,1483.4,-34.69
+1994-10-30,Wimbledon,Norwich,1,0,H,1480.67,1514.44,-33.77
+1994-10-31,QPR,Liverpool,2,1,H,1453.96,1568.89,-114.93
+1994-11-01,Everton,West Ham,1,0,H,1365.84,1469.25,-103.41
+1994-11-01,Ipswich,Leeds,2,0,H,1368.1,1582.32,-214.22
+1994-11-02,Coventry,Crystal Palace,1,4,A,1497.99,1477.63,20.36
+1994-11-02,Sheffield Weds,Blackburn,0,1,A,1523.14,1623.49,-100.35
+1994-11-02,Southampton,Norwich,1,1,D,1454.17,1502.18,-48.01
+1994-11-05,Blackburn,Tottenham,2,0,H,1635.59,1462.86,172.73
+1994-11-05,Crystal Palace,Ipswich,3,0,H,1498.64,1389.86,108.78
+1994-11-05,Leeds,Wimbledon,3,1,H,1560.56,1492.93,67.63
+1994-11-05,Liverpool,Nott'm Forest,1,0,H,1553.5,1576.32,-22.82
+1994-11-05,Man City,Southampton,3,3,D,1502.38,1453.68,48.7
+1994-11-05,Newcastle,QPR,2,1,H,1655.18,1469.35,185.83
+1994-11-05,Norwich,Everton,0,0,D,1502.67,1380.79,121.88
+1994-11-05,West Ham,Leicester,1,0,H,1454.31,1443.2,11.11
+1994-11-06,Arsenal,Sheffield Weds,0,0,D,1562.55,1511.04,51.51
+1994-11-06,Aston Villa,Man United,1,2,A,1430.98,1652.74,-221.76
+1994-11-06,Chelsea,Coventry,2,2,D,1518.45,1476.98,41.47
+1994-11-07,Nott'm Forest,Newcastle,0,0,D,1564.49,1660.32,-95.83
+1994-11-09,Liverpool,Chelsea,3,1,H,1565.34,1515.48,49.86
+1994-11-09,Wimbledon,Aston Villa,4,3,H,1483.08,1423.21,59.87
+1994-11-10,Man United,Man City,5,0,H,1660.51,1499.22,161.29
+1994-11-19,Coventry,Norwich,1,0,H,1479.95,1497.75,-17.8
+1994-11-19,Ipswich,Blackburn,1,3,A,1380.76,1641.88,-261.12
+1994-11-19,Man United,Crystal Palace,3,0,H,1668.61,1507.74,160.87
+1994-11-19,Nott'm Forest,Chelsea,0,1,A,1565.37,1504.93,60.44
+1994-11-19,QPR,Leeds,3,2,H,1464.21,1570.41,-106.2
+1994-11-19,Sheffield Weds,West Ham,1,0,H,1514.27,1464.87,49.4
+1994-11-19,Southampton,Arsenal,1,0,H,1456.85,1559.32,-102.47
+1994-11-19,Tottenham,Aston Villa,3,4,A,1456.57,1414.39,42.18
+1994-11-19,Wimbledon,Newcastle,3,2,H,1491.9,1659.44,-167.54
+1994-11-20,Leicester,Man City,0,1,A,1432.63,1491.11,-58.48
+1994-11-21,Everton,Liverpool,2,0,H,1385.7,1575.89,-190.19
+1994-11-23,Leicester,Arsenal,2,1,H,1418.91,1544.41,-125.5
+1994-11-23,Tottenham,Chelsea,0,0,D,1439.08,1523.06,-83.98
+1994-11-26,Arsenal,Man United,0,0,D,1528.62,1675.86,-147.24
+1994-11-26,Blackburn,QPR,4,0,H,1649.45,1479.26,170.19
+1994-11-26,Chelsea,Everton,0,1,A,1522.51,1406.55,115.96
+1994-11-26,Crystal Palace,Southampton,0,0,D,1500.49,1471.76,28.73
+1994-11-26,Leeds,Nott'm Forest,1,0,H,1555.35,1547.24,8.11
+1994-11-26,Liverpool,Tottenham,1,1,D,1555.05,1439.62,115.43
+1994-11-26,Man City,Wimbledon,2,0,H,1504.83,1509.23,-4.4
+1994-11-26,Newcastle,Ipswich,1,1,D,1642.11,1373.19,268.92
+1994-11-26,Norwich,Leicester,2,1,H,1486.11,1434.7,51.41
+1994-11-26,West Ham,Coventry,0,1,A,1455.68,1491.6,-35.92
+1994-11-27,Aston Villa,Sheffield Weds,1,1,D,1431.88,1523.45,-91.57
+1994-12-03,Coventry,Liverpool,1,1,D,1506.19,1550.27,-44.08
+1994-12-03,Ipswich,Man City,1,2,A,1380.64,1517.65,-137.01
+1994-12-03,Leicester,Aston Villa,1,1,D,1425.59,1432.64,-7.05
+1994-12-03,Man United,Norwich,1,0,H,1673.54,1495.22,178.32
+1994-12-03,Nott'm Forest,Arsenal,2,2,D,1536.57,1530.94,5.63
+1994-12-03,Sheffield Weds,Crystal Palace,1,0,H,1522.69,1497.86,24.83
+1994-12-03,Southampton,Chelsea,0,1,A,1474.39,1502.61,-28.22
+1994-12-03,Tottenham,Newcastle,4,2,H,1444.4,1634.66,-190.26
+1994-12-03,Wimbledon,Blackburn,0,3,A,1496.41,1656.86,-160.45
+1994-12-04,Everton,Leeds,3,0,H,1426.46,1566.02,-139.56
+1994-12-04,QPR,West Ham,2,1,H,1471.86,1441.09,30.77
+1994-12-10,Aston Villa,Everton,0,0,D,1434.3,1446.97,-12.67
+1994-12-10,Blackburn,Southampton,3,2,H,1669.25,1459.51,209.74
+1994-12-10,Leeds,West Ham,2,2,D,1545.51,1431.25,114.26
+1994-12-10,Newcastle,Leicester,3,1,H,1613.81,1423.93,189.88
+1994-12-10,Norwich,Chelsea,3,0,H,1489.9,1517.49,-27.59
+1994-12-10,Nott'm Forest,Ipswich,4,1,H,1534.57,1369.92,164.65
+1994-12-10,QPR,Man United,2,3,A,1481.7,1678.86,-197.16
+1994-12-10,Tottenham,Sheffield Weds,3,1,H,1465.24,1532.75,-67.51
+1994-12-10,Wimbledon,Coventry,2,0,H,1484.02,1505.59,-21.57
+1994-12-11,Liverpool,Crystal Palace,0,0,D,1550.88,1487.8,63.08
+1994-12-12,Man City,Arsenal,1,2,A,1528.36,1532.95,-4.59
+1994-12-16,Ipswich,Wimbledon,2,2,D,1362.79,1497.59,-134.8
+1994-12-17,Arsenal,Leeds,1,3,A,1548.73,1540.77,7.96
+1994-12-17,Coventry,Newcastle,0,0,D,1492.02,1619.62,-127.6
+1994-12-17,Crystal Palace,Norwich,0,1,A,1491.33,1505.01,-13.68
+1994-12-17,Everton,Tottenham,0,0,D,1448.46,1480.85,-32.39
+1994-12-17,Leicester,Blackburn,0,0,D,1418.13,1673.85,-255.72
+1994-12-17,Man United,Nott'm Forest,1,2,A,1687.44,1541.69,145.75
+1994-12-17,Sheffield Weds,QPR,0,2,A,1517.15,1473.12,44.03
+1994-12-17,West Ham,Man City,3,0,H,1435.99,1512.58,-76.59
+1994-12-18,Chelsea,Liverpool,0,0,D,1502.38,1547.35,-44.97
+1994-12-19,Southampton,Aston Villa,2,1,H,1454.91,1432.8,22.11
+1994-12-26,Arsenal,Aston Villa,0,0,D,1530.03,1422.64,107.39
+1994-12-26,Chelsea,Man United,2,3,A,1501.8,1666.68,-164.88
+1994-12-26,Coventry,Nott'm Forest,0,0,D,1493.81,1562.45,-68.64
+1994-12-26,Crystal Palace,QPR,0,0,D,1475.89,1493.33,-17.44
+1994-12-26,Everton,Sheffield Weds,1,4,A,1447.53,1496.94,-49.41
+1994-12-26,Leeds,Newcastle,0,0,D,1559.47,1617.84,-58.37
+1994-12-26,Leicester,Liverpool,1,2,A,1423.12,1547.92,-124.8
+1994-12-26,Man City,Blackburn,1,3,A,1495.08,1668.85,-173.77
+1994-12-26,Norwich,Tottenham,0,2,A,1520.45,1481.79,38.66
+1994-12-26,Southampton,Wimbledon,2,3,A,1465.07,1495.6,-30.53
+1994-12-26,West Ham,Ipswich,1,1,D,1453.49,1364.78,88.71
+1994-12-27,Nott'm Forest,Norwich,1,0,H,1562.35,1500.47,61.88
+1994-12-27,Tottenham,Crystal Palace,0,0,D,1501.77,1474.53,27.24
+1994-12-28,Aston Villa,Chelsea,3,0,H,1427.23,1492.1,-64.87
+1994-12-28,Ipswich,Arsenal,0,2,A,1368.93,1525.44,-156.51
+1994-12-28,Liverpool,Man City,2,0,H,1559.09,1484.29,74.8
+1994-12-28,Man United,Leicester,1,1,D,1676.38,1411.95,264.43
+1994-12-28,QPR,Southampton,2,2,D,1494.69,1450.27,44.42
+1994-12-28,Sheffield Weds,Coventry,5,1,H,1514.64,1493.91,20.73
+1994-12-28,Wimbledon,West Ham,1,0,H,1510.4,1449.33,61.07
+1994-12-31,Arsenal,QPR,1,3,A,1536.95,1491.64,45.31
+1994-12-31,Chelsea,Wimbledon,1,1,D,1475.18,1519.18,-44.0
+1994-12-31,Coventry,Tottenham,0,4,A,1480.23,1499.17,-18.94
+1994-12-31,Crystal Palace,Blackburn,0,1,A,1477.12,1679.64,-202.52
+1994-12-31,Everton,Ipswich,4,1,H,1429.84,1357.43,72.41
+1994-12-31,Leeds,Liverpool,0,2,A,1559.28,1568.67,-9.39
+1994-12-31,Leicester,Sheffield Weds,0,1,A,1419.34,1528.32,-108.98
+1994-12-31,Man City,Aston Villa,2,2,D,1474.71,1444.16,30.55
+1994-12-31,Norwich,Newcastle,2,1,H,1491.71,1618.03,-126.32
+1994-12-31,Southampton,Man United,2,2,D,1453.32,1668.99,-215.67
+1994-12-31,West Ham,Nott'm Forest,3,1,H,1440.55,1571.1,-130.55
+1995-01-02,Aston Villa,Leeds,0,0,D,1446.84,1541.33,-94.49
+1995-01-02,Blackburn,West Ham,4,2,H,1688.04,1458.93,229.11
+1995-01-02,Ipswich,Leicester,4,1,H,1346.86,1407.57,-60.71
+1995-01-02,Liverpool,Norwich,4,0,H,1586.62,1507.53,79.09
+1995-01-02,Newcastle,Man City,0,0,D,1602.21,1472.03,130.18
+1995-01-02,Nott'm Forest,Crystal Palace,1,0,H,1552.72,1468.72,84.0
+1995-01-02,Sheffield Weds,Southampton,1,1,D,1540.09,1457.41,82.68
+1995-01-02,Tottenham,Arsenal,1,0,H,1519.6,1516.69,2.91
+1995-01-02,Wimbledon,Everton,2,1,H,1519.79,1440.4,79.39
+1995-01-03,Man United,Coventry,2,0,H,1664.9,1459.8,205.1
+1995-01-14,Arsenal,Everton,1,1,D,1505.83,1432.23,73.6
+1995-01-14,Aston Villa,QPR,2,1,H,1447.69,1511.89,-64.2
+1995-01-14,Blackburn,Nott'm Forest,3,0,H,1692.86,1560.74,132.12
+1995-01-14,Chelsea,Sheffield Weds,1,1,D,1474.57,1536.08,-61.51
+1995-01-14,Crystal Palace,Leicester,2,0,H,1460.7,1390.85,69.85
+1995-01-14,Leeds,Southampton,0,0,D,1540.48,1461.42,79.06
+1995-01-14,Liverpool,Ipswich,0,1,A,1597.59,1363.59,234.0
+1995-01-14,Man City,Coventry,0,0,D,1477.12,1454.4,22.72
+1995-01-14,Norwich,Wimbledon,1,2,A,1496.57,1527.96,-31.39
+1995-01-14,West Ham,Tottenham,1,2,A,1454.12,1530.47,-76.35
+1995-01-15,Newcastle,Man United,1,1,D,1597.12,1670.31,-73.19
+1995-01-21,Coventry,Arsenal,0,1,A,1456.87,1502.04,-45.17
+1995-01-21,Everton,Crystal Palace,3,1,H,1436.02,1470.47,-34.45
+1995-01-21,Ipswich,Chelsea,2,2,D,1386.43,1474.47,-88.04
+1995-01-21,Nott'm Forest,Aston Villa,1,2,A,1552.5,1461.12,91.38
+1995-01-21,Sheffield Weds,Newcastle,0,0,D,1536.18,1597.35,-61.17
+1995-01-22,Man United,Blackburn,1,0,H,1670.07,1701.1,-31.03
+1995-01-23,West Ham,Sheffield Weds,0,2,A,1441.09,1536.07,-94.98
+1995-01-24,Arsenal,Southampton,1,1,D,1516.27,1465.34,50.93
+1995-01-24,Leeds,QPR,4,0,H,1536.55,1498.46,38.09
+1995-01-24,Liverpool,Everton,0,0,D,1574.74,1450.15,124.59
+1995-01-25,Aston Villa,Tottenham,1,0,H,1480.27,1543.49,-63.22
+1995-01-25,Chelsea,Nott'm Forest,0,2,A,1473.81,1533.36,-59.55
+1995-01-25,Crystal Palace,Man United,1,1,D,1456.33,1682.23,-225.9
+1995-01-25,Man City,Leicester,0,1,A,1474.65,1381.09,93.56
+1995-01-25,Newcastle,Wimbledon,2,1,H,1597.46,1542.72,54.74
+1995-01-25,Norwich,Coventry,2,2,D,1481.8,1442.64,39.16
+1995-01-28,Blackburn,Ipswich,4,1,H,1688.94,1387.09,301.85
+1995-02-01,Blackburn,Leeds,1,1,D,1692.6,1549.4,143.2
+1995-02-01,Newcastle,Everton,2,0,H,1606.46,1455.13,151.33
+1995-02-04,Coventry,Chelsea,2,2,D,1445.55,1458.08,-12.53
+1995-02-04,Everton,Norwich,2,1,H,1448.2,1478.89,-30.69
+1995-02-04,Ipswich,Crystal Palace,0,2,A,1383.44,1460.66,-77.22
+1995-02-04,Leicester,West Ham,1,2,A,1400.3,1426.93,-26.63
+1995-02-04,Man United,Aston Villa,1,0,H,1677.9,1493.67,184.23
+1995-02-04,Nott'm Forest,Liverpool,1,1,D,1549.09,1569.77,-20.68
+1995-02-04,QPR,Newcastle,3,0,H,1485.61,1613.39,-127.78
+1995-02-04,Sheffield Weds,Arsenal,3,1,H,1550.23,1513.05,37.18
+1995-02-04,Southampton,Man City,2,2,D,1468.56,1455.43,13.13
+1995-02-04,Wimbledon,Leeds,0,0,D,1533.72,1554.76,-21.04
+1995-02-05,Tottenham,Blackburn,3,1,H,1530.1,1687.23,-157.13
+1995-02-11,Arsenal,Leicester,1,1,D,1501.99,1385.36,116.63
+1995-02-11,Aston Villa,Wimbledon,7,1,H,1488.49,1532.46,-43.97
+1995-02-11,Chelsea,Tottenham,1,1,D,1459.57,1549.6,-90.03
+1995-02-11,Crystal Palace,Coventry,0,2,A,1475.61,1444.05,31.56
+1995-02-11,Liverpool,QPR,1,1,D,1571.04,1505.57,65.47
+1995-02-11,Man City,Man United,0,3,A,1457.65,1683.08,-225.43
+1995-02-11,Newcastle,Nott'm Forest,2,1,H,1593.43,1547.82,45.61
+1995-02-11,Norwich,Southampton,2,2,D,1466.75,1466.35,0.4
+1995-02-12,Blackburn,Sheffield Weds,3,1,H,1667.72,1561.29,106.43
+1995-02-13,West Ham,Everton,2,2,D,1441.88,1460.34,-18.46
+1995-02-18,Coventry,West Ham,2,0,H,1463.74,1440.55,23.19
+1995-02-18,Sheffield Weds,Aston Villa,1,2,A,1552.88,1507.03,45.85
+1995-02-21,Arsenal,Nott'm Forest,1,0,H,1497.19,1538.51,-41.32
+1995-02-22,Aston Villa,Leicester,4,4,D,1524.65,1390.16,134.49
+1995-02-22,Blackburn,Wimbledon,2,1,H,1676.14,1513.93,162.21
+1995-02-22,Leeds,Everton,1,0,H,1556.02,1461.67,94.35
+1995-02-22,Man City,Ipswich,2,0,H,1448.02,1368.49,79.53
+1995-02-22,Norwich,Man United,0,2,A,1464.89,1692.71,-227.82
+1995-02-25,Blackburn,Norwich,0,0,D,1681.87,1456.17,225.7
+1995-02-25,Coventry,Leicester,4,2,H,1475.38,1395.34,80.04
+1995-02-25,Crystal Palace,Arsenal,0,3,A,1455.92,1509.74,-53.82
+1995-02-25,Everton,Man United,1,0,H,1453.98,1701.43,-247.45
+1995-02-25,Ipswich,Southampton,2,1,H,1359.09,1468.21,-109.12
+1995-02-25,Man City,Leeds,0,0,D,1457.42,1563.71,-106.29
+1995-02-25,Newcastle,Aston Villa,3,1,H,1602.75,1519.46,83.29
+1995-02-25,Sheffield Weds,Liverpool,1,2,A,1535.25,1567.45,-32.2
+1995-02-25,Tottenham,Wimbledon,1,2,A,1548.88,1508.19,40.69
+1995-02-25,West Ham,Chelsea,1,2,A,1428.9,1460.29,-31.39
+1995-02-26,QPR,Nott'm Forest,1,1,D,1509.16,1525.96,-16.8
+1995-02-28,Ipswich,Newcastle,0,2,A,1374.26,1612.0,-237.74
+1995-03-04,Aston Villa,Blackburn,0,1,A,1510.21,1675.03,-164.82
+1995-03-04,Leeds,Sheffield Weds,0,1,A,1562.53,1520.52,42.01
+1995-03-04,Leicester,Everton,2,2,D,1385.96,1473.93,-87.97
+1995-03-04,Liverpool,Newcastle,2,0,H,1582.18,1620.37,-38.19
+1995-03-04,Man United,Ipswich,9,0,H,1681.48,1365.89,315.59
+1995-03-04,Norwich,Man City,1,1,D,1463.01,1458.6,4.41
+1995-03-04,Nott'm Forest,Tottenham,2,2,D,1527.33,1531.44,-4.11
+1995-03-04,Southampton,Coventry,0,0,D,1453.04,1484.76,-31.72
+1995-03-04,Wimbledon,QPR,1,3,A,1525.63,1507.78,17.85
+1995-03-05,Arsenal,West Ham,0,1,A,1527.22,1414.14,113.08
+1995-03-05,Chelsea,Crystal Palace,0,0,D,1475.06,1438.44,36.62
+1995-03-06,Aston Villa,Coventry,0,0,D,1500.51,1485.72,14.79
+1995-03-07,Wimbledon,Man United,0,1,A,1506.52,1685.8,-179.28
+1995-03-08,Blackburn,Arsenal,3,1,H,1684.73,1507.39,177.34
+1995-03-08,Man City,Chelsea,1,2,A,1460.57,1472.21,-11.64
+1995-03-08,Newcastle,West Ham,2,0,H,1606.07,1433.96,172.11
+1995-03-08,Norwich,Sheffield Weds,0,0,D,1461.04,1538.01,-76.97
+1995-03-08,Nott'm Forest,Everton,2,1,H,1525.6,1473.27,52.33
+1995-03-08,QPR,Leicester,2,0,H,1526.9,1386.62,140.28
+1995-03-08,Tottenham,Ipswich,3,0,H,1533.18,1361.57,171.61
+1995-03-11,Chelsea,Leeds,0,3,A,1487.73,1545.04,-57.31
+1995-03-11,Coventry,Blackburn,1,1,D,1487.97,1690.88,-202.91
+1995-03-11,Leicester,Nott'm Forest,2,4,A,1379.35,1534.68,-155.33
+1995-03-11,Sheffield Weds,Wimbledon,0,1,A,1537.66,1497.33,40.33
+1995-03-11,West Ham,Norwich,2,2,D,1427.66,1461.38,-33.72
+1995-03-14,Crystal Palace,Sheffield Weds,2,1,H,1441.28,1520.24,-78.96
+1995-03-14,Liverpool,Coventry,2,3,A,1596.48,1491.75,104.73
+1995-03-15,Everton,Man City,1,1,D,1464.19,1445.05,19.14
+1995-03-15,Leicester,Leeds,1,3,A,1367.8,1562.35,-194.55
+1995-03-15,Man United,Tottenham,0,0,D,1694.99,1540.08,154.91
+1995-03-15,QPR,Norwich,2,0,H,1534.17,1462.28,71.89
+1995-03-15,Southampton,West Ham,1,1,D,1452.09,1426.76,25.33
+1995-03-18,Aston Villa,West Ham,0,2,A,1498.25,1429.3,68.95
+1995-03-18,Blackburn,Chelsea,2,1,H,1687.11,1470.43,216.68
+1995-03-18,Leeds,Coventry,3,0,H,1572.32,1511.31,61.01
+1995-03-18,Man City,Sheffield Weds,3,2,H,1447.43,1506.23,-58.8
+1995-03-18,Nott'm Forest,Southampton,3,0,H,1546.24,1449.54,96.7
+1995-03-18,QPR,Everton,2,3,A,1543.86,1461.82,82.04
+1995-03-18,Tottenham,Leicester,1,0,H,1545.69,1357.83,187.86
+1995-03-18,Wimbledon,Crystal Palace,2,0,H,1514.75,1455.29,59.46
+1995-03-19,Liverpool,Man United,2,0,H,1576.91,1689.39,-112.48
+1995-03-19,Newcastle,Arsenal,1,0,H,1612.38,1501.24,111.14
+1995-03-20,Norwich,Ipswich,3,0,H,1452.59,1354.66,97.93
+1995-03-21,Wimbledon,Man City,2,0,H,1524.92,1460.65,64.27
+1995-03-22,Man United,Arsenal,3,0,H,1671.79,1494.07,177.72
+1995-03-22,Nott'm Forest,Leeds,3,0,H,1555.81,1583.36,-27.55
+1995-03-22,QPR,Chelsea,1,0,H,1525.01,1465.98,59.03
+1995-03-22,Southampton,Newcastle,3,1,H,1439.97,1619.55,-179.58
+1995-03-22,Tottenham,Liverpool,0,0,D,1550.78,1594.51,-43.73
+1995-04-01,Arsenal,Norwich,5,1,H,1487.36,1462.12,25.24
+1995-04-01,Chelsea,Newcastle,1,1,D,1457.13,1599.12,-141.99
+1995-04-01,Coventry,QPR,0,1,A,1500.27,1533.86,-33.59
+1995-04-01,Crystal Palace,Man City,2,1,H,1445.12,1450.67,-5.55
+1995-04-01,Everton,Blackburn,1,2,A,1480.66,1691.55,-210.89
+1995-04-01,Ipswich,Aston Villa,0,1,A,1345.13,1477.06,-131.93
+1995-04-01,Leicester,Wimbledon,3,4,A,1352.73,1534.9,-182.17
+1995-04-01,Sheffield Weds,Nott'm Forest,1,7,A,1493.0,1570.93,-77.93
+1995-04-02,Man United,Leeds,0,0,D,1678.51,1568.25,110.26
+1995-04-02,Southampton,Tottenham,4,3,H,1460.39,1550.17,-89.78
+1995-04-04,Crystal Palace,Aston Villa,0,0,D,1456.31,1487.97,-31.66
+1995-04-04,QPR,Blackburn,0,1,A,1548.54,1699.68,-151.14
+1995-04-05,Leeds,Ipswich,4,0,H,1572.91,1334.23,238.68
+1995-04-05,Leicester,Norwich,1,0,H,1343.64,1448.66,-105.02
+1995-04-05,Liverpool,Southampton,3,1,H,1595.12,1474.82,120.3
+1995-04-08,Newcastle,Norwich,3,0,H,1596.94,1433.65,163.29
+1995-04-08,Nott'm Forest,West Ham,1,1,D,1589.92,1450.49,139.43
+1995-04-08,QPR,Arsenal,3,1,H,1538.35,1500.82,37.53
+1995-04-08,Sheffield Weds,Leicester,1,0,H,1474.01,1358.65,115.36
+1995-04-09,Liverpool,Leeds,0,1,A,1603.06,1578.26,24.8
+1995-04-10,Wimbledon,Chelsea,1,1,D,1543.99,1459.31,84.68
+1995-04-11,Ipswich,QPR,0,1,A,1328.88,1549.4,-220.52
+1995-04-11,Tottenham,Man City,2,1,H,1535.74,1439.49,96.25
+1995-04-12,Arsenal,Liverpool,0,1,A,1489.77,1586.19,-96.42
+1995-04-12,Chelsea,Southampton,0,2,A,1463.37,1466.89,-3.52
+1995-04-12,Norwich,Nott'm Forest,0,1,A,1426.48,1584.63,-158.15
+1995-04-13,West Ham,Wimbledon,3,0,H,1455.78,1539.93,-84.15
+1995-04-14,Crystal Palace,Tottenham,1,1,D,1455.35,1543.37,-88.02
+1995-04-14,Everton,Newcastle,2,0,H,1472.54,1604.11,-131.57
+1995-04-14,Man City,Liverpool,2,1,H,1431.86,1598.44,-166.58
+1995-04-15,Arsenal,Ipswich,4,1,H,1477.52,1321.07,156.45
+1995-04-15,Chelsea,Aston Villa,1,0,H,1445.16,1488.92,-43.76
+1995-04-15,Coventry,Sheffield Weds,2,0,H,1485.59,1481.05,4.54
+1995-04-15,Leeds,Blackburn,1,1,D,1595.13,1709.87,-114.74
+1995-04-15,Leicester,Man United,0,4,A,1351.61,1673.85,-322.24
+1995-04-15,Southampton,QPR,2,1,H,1485.09,1557.21,-72.12
+1995-04-17,Aston Villa,Arsenal,0,4,A,1476.28,1484.92,-8.64
+1995-04-17,Blackburn,Man City,2,3,A,1708.45,1449.15,259.3
+1995-04-17,Ipswich,West Ham,1,1,D,1313.67,1473.64,-159.97
+1995-04-17,Liverpool,Leicester,2,0,H,1581.14,1344.92,236.22
+1995-04-17,Man United,Chelsea,0,0,D,1680.54,1457.81,222.73
+1995-04-17,Newcastle,Leeds,1,2,A,1585.69,1596.55,-10.86
+1995-04-17,Nott'm Forest,Coventry,2,0,H,1594.57,1498.02,96.55
+1995-04-17,QPR,Crystal Palace,0,1,A,1543.47,1456.01,87.46
+1995-04-17,Sheffield Weds,Everton,0,0,D,1468.62,1490.97,-22.35
+1995-04-17,Tottenham,Norwich,1,0,H,1542.71,1416.54,126.17
+1995-04-17,Wimbledon,Southampton,0,2,A,1522.07,1498.83,23.24
+1995-04-19,Blackburn,Crystal Palace,2,1,H,1685.12,1475.03,210.09
+1995-04-29,Arsenal,Tottenham,1,1,D,1505.87,1549.43,-43.56
+1995-04-29,Chelsea,QPR,1,0,H,1464.6,1524.45,-59.85
+1995-04-29,Crystal Palace,Nott'm Forest,1,2,A,1470.45,1603.34,-132.89
+1995-04-29,Everton,Wimbledon,0,0,D,1492.19,1502.72,-10.53
+1995-04-29,Leeds,Aston Villa,1,0,H,1612.1,1455.33,156.77
+1995-04-29,Leicester,Ipswich,2,0,H,1340.27,1316.34,23.93
+1995-04-29,Man City,Newcastle,0,0,D,1472.48,1570.14,-97.66
+1995-04-29,Norwich,Liverpool,1,2,A,1409.81,1585.79,-175.98
+1995-04-29,Southampton,Sheffield Weds,0,0,D,1518.18,1467.4,50.78
+1995-04-30,West Ham,Blackburn,2,0,H,1470.97,1689.71,-218.74
+1995-05-01,Coventry,Man United,2,3,A,1489.25,1673.75,-184.5
+1995-05-02,Wimbledon,Liverpool,0,0,D,1504.28,1595.1,-90.82
+1995-05-03,Aston Villa,Man City,1,1,D,1449.46,1473.42,-23.96
+1995-05-03,Everton,Chelsea,3,3,D,1490.63,1477.87,12.76
+1995-05-03,Newcastle,Tottenham,3,3,D,1569.2,1550.05,19.15
+1995-05-03,Southampton,Crystal Palace,3,1,H,1514.96,1459.58,55.38
+1995-05-03,West Ham,QPR,0,0,D,1492.91,1511.18,-18.27
+1995-05-04,Arsenal,Wimbledon,0,0,D,1505.25,1505.02,0.23
+1995-05-06,Aston Villa,Liverpool,2,0,H,1448.28,1594.36,-146.08
+1995-05-06,Crystal Palace,West Ham,1,0,H,1449.25,1491.57,-42.32
+1995-05-06,Everton,Southampton,0,0,D,1488.43,1525.29,-36.86
+1995-05-06,Ipswich,Coventry,2,0,H,1304.73,1480.24,-175.51
+1995-05-06,Leeds,Norwich,2,1,H,1617.97,1400.51,217.46
+1995-05-06,Leicester,Chelsea,1,1,D,1351.88,1480.07,-128.19
+1995-05-06,Nott'm Forest,Man City,1,0,H,1614.21,1474.59,139.62
+1995-05-06,QPR,Tottenham,2,1,H,1512.52,1552.43,-39.91
+1995-05-07,Man United,Sheffield Weds,1,0,H,1682.75,1470.61,212.14
+1995-05-08,Blackburn,Newcastle,1,0,H,1667.78,1566.83,100.95
+1995-05-09,Ipswich,Everton,0,1,A,1324.99,1487.62,-162.63
+1995-05-09,Leeds,Crystal Palace,3,1,H,1622.4,1461.84,160.56
+1995-05-09,Tottenham,Coventry,1,3,A,1539.93,1459.98,79.95
+1995-05-10,Man United,Southampton,2,1,H,1687.3,1526.1,161.2
+1995-05-10,West Ham,Liverpool,3,0,H,1478.98,1575.31,-96.33
+1995-05-13,Wimbledon,Nott'm Forest,2,2,D,1506.88,1620.55,-113.67
+1995-05-14,Chelsea,Arsenal,2,1,H,1478.27,1503.39,-25.12
+1995-05-14,Coventry,Everton,0,0,D,1481.59,1497.4,-15.81
+1995-05-14,Liverpool,Blackburn,2,1,H,1556.86,1675.26,-118.4
+1995-05-14,Man City,QPR,2,3,A,1468.25,1525.01,-56.76
+1995-05-14,Newcastle,Crystal Palace,3,2,H,1559.34,1455.19,104.15
+1995-05-14,Norwich,Aston Villa,1,1,D,1396.08,1467.32,-71.24
+1995-05-14,Sheffield Weds,Ipswich,4,1,H,1466.07,1315.21,150.86
+1995-05-14,Southampton,Leicester,2,2,D,1520.34,1353.68,166.66
+1995-05-14,Tottenham,Leeds,1,1,D,1518.33,1629.04,-110.71
+1995-05-14,West Ham,Man United,1,1,D,1497.44,1693.05,-195.61

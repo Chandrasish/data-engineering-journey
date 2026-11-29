@@ -1,0 +1,381 @@
+Date,HomeTeam,AwayTeam,FTHG,FTAG,FTR,HomeElo,AwayElo,Elo_diff
+1999-08-07,Arsenal,Leicester,2,1,H,1664.73,1501.66,163.07
+1999-08-07,Chelsea,Sunderland,4,0,H,1624.56,1478.49,146.07
+1999-08-07,Coventry,Southampton,0,1,A,1488.12,1489.25,-1.13
+1999-08-07,Leeds,Derby,0,0,D,1602.22,1508.22,94.0
+1999-08-07,Middlesbrough,Bradford,0,1,A,1503.82,1500.0,3.82
+1999-08-07,Newcastle,Aston Villa,0,1,A,1482.34,1502.25,-19.91
+1999-08-07,Sheffield Weds,Liverpool,1,2,A,1488.57,1533.08,-44.51
+1999-08-07,Watford,Wimbledon,2,3,A,1500.0,1432.39,67.61
+1999-08-07,West Ham,Tottenham,1,0,H,1524.3,1496.53,27.77
+1999-08-08,Everton,Man United,1,1,D,1483.22,1664.03,-180.81
+1999-08-09,Tottenham,Newcastle,3,1,H,1486.58,1467.13,19.45
+1999-08-10,Derby,Arsenal,1,2,A,1512.5,1670.44,-157.94
+1999-08-10,Sunderland,Watford,2,0,H,1470.23,1481.63,-11.4
+1999-08-10,Wimbledon,Middlesbrough,2,3,A,1450.76,1487.72,-36.96
+1999-08-11,Aston Villa,Everton,3,0,H,1517.46,1486.43,31.03
+1999-08-11,Leicester,Coventry,1,0,H,1495.95,1472.21,23.74
+1999-08-11,Man United,Sheffield Weds,4,0,H,1660.82,1474.31,186.51
+1999-08-11,Southampton,Leeds,0,3,A,1505.16,1597.94,-92.78
+1999-08-14,Bradford,Sheffield Weds,1,1,D,1516.1,1467.44,48.66
+1999-08-14,Derby,Middlesbrough,1,3,A,1502.55,1502.27,0.28
+1999-08-14,Leicester,Chelsea,2,2,D,1506.05,1632.82,-126.77
+1999-08-14,Liverpool,Watford,0,1,A,1547.34,1468.51,78.83
+1999-08-14,Man United,Leeds,2,0,H,1667.69,1613.52,54.17
+1999-08-14,Sunderland,Arsenal,0,0,D,1483.35,1680.39,-197.04
+1999-08-14,Tottenham,Everton,3,2,H,1498.38,1474.07,24.31
+1999-08-14,Wimbledon,Coventry,1,1,D,1436.21,1462.11,-25.9
+1999-08-15,Southampton,Newcastle,4,2,H,1489.58,1455.33,34.25
+1999-08-16,Aston Villa,West Ham,2,2,D,1529.82,1534.25,-4.43
+1999-08-21,Chelsea,Aston Villa,1,0,H,1631.06,1528.1,102.96
+1999-08-21,Coventry,Derby,2,0,H,1463.23,1484.18,-20.95
+1999-08-21,Everton,Southampton,4,1,H,1463.99,1500.76,-36.77
+1999-08-21,Leeds,Sunderland,2,1,H,1603.14,1486.98,116.16
+1999-08-21,Middlesbrough,Liverpool,1,0,H,1520.64,1528.59,-7.95
+1999-08-21,Newcastle,Wimbledon,3,3,D,1444.15,1435.09,9.06
+1999-08-21,Sheffield Weds,Tottenham,1,2,A,1470.6,1508.46,-37.86
+1999-08-21,Watford,Bradford,1,0,H,1487.25,1512.94,-25.69
+1999-08-21,West Ham,Leicester,2,1,H,1535.97,1507.81,28.16
+1999-08-22,Arsenal,Man United,1,2,A,1676.76,1678.06,-1.3
+1999-08-23,Leeds,Liverpool,1,2,A,1610.16,1517.32,92.84
+1999-08-24,Middlesbrough,Leicester,0,3,A,1531.91,1497.87,34.04
+1999-08-24,Watford,Aston Villa,0,1,A,1499.2,1520.68,-21.48
+1999-08-25,Arsenal,Bradford,2,0,H,1660.86,1500.99,159.87
+1999-08-25,Coventry,Man United,1,2,A,1476.77,1693.97,-217.2
+1999-08-25,Everton,Wimbledon,4,0,H,1479.55,1437.19,42.36
+1999-08-25,Newcastle,Sunderland,1,2,A,1442.05,1479.96,-37.91
+1999-08-25,Sheffield Weds,Derby,0,2,A,1456.08,1470.64,-14.56
+1999-08-28,Aston Villa,Middlesbrough,1,0,H,1535.82,1510.28,25.54
+1999-08-28,Bradford,West Ham,0,3,A,1494.33,1545.91,-51.58
+1999-08-28,Derby,Everton,1,0,H,1488.37,1492.19,-3.82
+1999-08-28,Liverpool,Arsenal,2,0,H,1536.51,1667.52,-131.01
+1999-08-28,Southampton,Sheffield Weds,2,0,H,1485.2,1438.36,46.84
+1999-08-28,Tottenham,Leeds,1,2,A,1522.97,1590.97,-68.0
+1999-08-28,Wimbledon,Chelsea,0,1,A,1424.55,1638.48,-213.93
+1999-08-29,Sunderland,Coventry,1,1,D,1494.47,1468.85,25.62
+1999-08-30,Leicester,Watford,1,0,H,1519.5,1484.06,35.44
+1999-08-30,Man United,Newcastle,5,1,H,1701.89,1427.54,274.35
+1999-09-11,Arsenal,Aston Villa,3,1,H,1649.12,1545.86,103.26
+1999-09-11,Chelsea,Newcastle,1,0,H,1646.5,1423.05,223.45
+1999-09-11,Coventry,Leeds,3,4,A,1471.4,1604.32,-132.92
+1999-09-11,Liverpool,Man United,2,3,A,1554.91,1706.37,-151.46
+1999-09-11,Middlesbrough,Southampton,3,2,H,1500.25,1495.88,4.37
+1999-09-11,Sheffield Weds,Everton,0,2,A,1427.69,1481.07,-53.38
+1999-09-11,Sunderland,Leicester,2,0,H,1491.92,1529.18,-37.26
+1999-09-11,West Ham,Watford,1,0,H,1563.5,1474.38,89.12
+1999-09-11,Wimbledon,Derby,2,2,D,1416.53,1499.49,-82.96
+1999-09-12,Bradford,Tottenham,1,1,D,1476.74,1509.62,-32.88
+1999-09-18,Aston Villa,Bradford,1,0,H,1537.33,1475.82,61.51
+1999-09-18,Derby,Sunderland,0,5,A,1498.97,1506.18,-7.21
+1999-09-18,Leicester,Liverpool,2,2,D,1514.92,1544.73,-29.81
+1999-09-18,Man United,Wimbledon,1,1,D,1716.55,1417.04,299.51
+1999-09-18,Southampton,Arsenal,0,1,A,1485.06,1657.64,-172.58
+1999-09-18,Watford,Chelsea,1,0,H,1466.52,1650.8,-184.28
+1999-09-19,Everton,West Ham,1,0,H,1497.08,1571.35,-74.27
+1999-09-19,Leeds,Middlesbrough,2,0,H,1615.18,1511.06,104.12
+1999-09-19,Newcastle,Sheffield Weds,8,0,H,1418.75,1411.68,7.07
+1999-09-19,Tottenham,Coventry,3,2,H,1510.55,1460.54,50.01
+1999-09-25,Arsenal,Watford,1,0,H,1667.07,1484.44,182.63
+1999-09-25,Coventry,West Ham,1,0,H,1451.37,1557.53,-106.16
+1999-09-25,Derby,Bradford,0,1,A,1476.89,1467.05,9.84
+1999-09-25,Leeds,Newcastle,3,2,H,1623.68,1435.45,188.23
+1999-09-25,Leicester,Aston Villa,3,1,H,1513.91,1546.1,-32.19
+1999-09-25,Man United,Southampton,3,3,D,1708.74,1475.64,233.1
+1999-09-25,Middlesbrough,Chelsea,0,1,A,1502.57,1632.89,-130.32
+1999-09-25,Sunderland,Sheffield Weds,1,0,H,1528.26,1394.98,133.28
+1999-09-26,Wimbledon,Tottenham,1,1,D,1424.86,1519.71,-94.85
+1999-09-27,Liverpool,Everton,0,1,A,1545.74,1510.91,34.83
+1999-10-02,Aston Villa,Liverpool,0,0,D,1532.06,1528.51,3.55
+1999-10-02,Bradford,Sunderland,0,4,A,1483.37,1534.78,-51.41
+1999-10-02,Everton,Coventry,1,1,D,1528.14,1466.43,61.71
+1999-10-02,Sheffield Weds,Wimbledon,5,1,H,1388.46,1425.71,-37.25
+1999-10-03,Chelsea,Man United,5,0,H,1643.85,1701.79,-57.94
+1999-10-03,Newcastle,Middlesbrough,2,1,H,1430.36,1491.6,-61.24
+1999-10-03,Tottenham,Leicester,2,3,A,1518.85,1527.95,-9.1
+1999-10-03,Watford,Leeds,1,2,A,1479.22,1628.77,-149.55
+1999-10-03,West Ham,Arsenal,2,1,H,1542.48,1672.29,-129.81
+1999-10-04,Southampton,Derby,3,3,D,1482.59,1460.57,22.02
+1999-10-16,Arsenal,Everton,4,1,H,1656.34,1524.64,131.7
+1999-10-16,Coventry,Newcastle,4,1,H,1469.92,1443.68,26.24
+1999-10-16,Derby,Tottenham,0,1,A,1463.02,1503.24,-40.22
+1999-10-16,Leeds,Sheffield Weds,2,0,H,1639.02,1405.07,233.95
+1999-10-16,Leicester,Southampton,2,1,H,1543.56,1480.14,63.42
+1999-10-16,Liverpool,Chelsea,1,0,H,1530.46,1662.43,-131.97
+1999-10-16,Man United,Watford,4,1,H,1683.21,1468.97,214.24
+1999-10-16,Wimbledon,Bradford,3,2,H,1409.11,1464.62,-55.51
+1999-10-17,Middlesbrough,West Ham,2,0,H,1478.28,1558.42,-80.14
+1999-10-18,Sunderland,Aston Villa,2,1,H,1553.54,1530.12,23.42
+1999-10-23,Aston Villa,Wimbledon,1,1,D,1520.0,1422.2,97.8
+1999-10-23,Bradford,Leicester,3,1,H,1451.52,1552.26,-100.74
+1999-10-23,Chelsea,Arsenal,2,3,A,1646.4,1664.59,-18.19
+1999-10-23,Sheffield Weds,Coventry,0,0,D,1400.37,1482.5,-82.13
+1999-10-23,Southampton,Liverpool,1,1,D,1471.43,1546.49,-75.06
+1999-10-23,Tottenham,Man United,3,1,H,1517.66,1688.87,-171.21
+1999-10-24,Everton,Leeds,4,4,D,1516.39,1643.72,-127.33
+1999-10-24,Watford,Middlesbrough,1,3,A,1463.31,1494.45,-31.14
+1999-10-24,West Ham,Sunderland,1,1,D,1542.26,1563.65,-21.39
+1999-10-25,Newcastle,Derby,2,0,H,1431.1,1448.6,-17.5
+1999-10-27,Liverpool,West Ham,1,0,H,1546.2,1541.01,5.19
+1999-10-30,Arsenal,Newcastle,0,0,D,1679.86,1444.48,235.38
+1999-10-30,Derby,Chelsea,3,1,H,1435.21,1631.13,-195.92
+1999-10-30,Leeds,West Ham,1,0,H,1641.94,1530.23,111.71
+1999-10-30,Leicester,Sheffield Weds,3,0,H,1535.18,1400.86,134.32
+1999-10-30,Man United,Aston Villa,3,0,H,1668.78,1515.63,153.15
+1999-10-30,Middlesbrough,Everton,2,1,H,1511.45,1518.17,-6.72
+1999-10-30,Wimbledon,Southampton,1,1,D,1426.57,1471.72,-45.15
+1999-10-31,Coventry,Watford,4,0,H,1482.01,1446.31,35.7
+1999-10-31,Sunderland,Tottenham,2,1,H,1564.89,1537.75,27.14
+1999-11-01,Liverpool,Bradford,3,1,H,1556.98,1468.6,88.38
+1999-11-06,Aston Villa,Southampton,0,1,A,1508.13,1472.29,35.84
+1999-11-06,Bradford,Coventry,1,1,D,1459.54,1494.97,-35.43
+1999-11-06,Liverpool,Derby,2,0,H,1566.05,1456.28,109.77
+1999-11-06,Man United,Leicester,2,0,H,1676.29,1543.34,132.95
+1999-11-06,Middlesbrough,Sunderland,1,1,D,1522.68,1574.87,-52.19
+1999-11-06,Sheffield Weds,Watford,2,2,D,1392.7,1433.36,-40.66
+1999-11-07,Chelsea,West Ham,0,0,D,1610.06,1523.07,86.99
+1999-11-07,Newcastle,Everton,1,1,D,1451.47,1506.94,-55.47
+1999-11-07,Tottenham,Arsenal,2,1,H,1527.77,1672.88,-145.11
+1999-11-07,Wimbledon,Leeds,2,0,H,1426.0,1649.1,-223.1
+1999-11-20,Arsenal,Middlesbrough,5,1,H,1656.36,1522.31,134.05
+1999-11-20,Derby,Man United,1,2,A,1447.98,1683.8,-235.82
+1999-11-20,Everton,Chelsea,1,1,D,1507.21,1605.94,-98.73
+1999-11-20,Leeds,Bradford,2,1,H,1627.0,1458.69,168.31
+1999-11-20,Leicester,Wimbledon,2,1,H,1535.83,1448.1,87.73
+1999-11-20,Southampton,Tottenham,0,1,A,1489.56,1544.29,-54.73
+1999-11-20,Sunderland,Liverpool,0,2,A,1575.24,1574.34,0.9
+1999-11-20,Watford,Newcastle,1,1,D,1434.06,1451.2,-17.14
+1999-11-21,West Ham,Sheffield Weds,4,3,H,1527.19,1392.0,135.19
+1999-11-22,Coventry,Aston Villa,2,1,H,1495.82,1490.86,4.96
+1999-11-27,Coventry,Leicester,0,1,A,1506.61,1543.73,-37.12
+1999-11-27,Everton,Aston Villa,0,0,D,1508.18,1480.07,28.11
+1999-11-27,Middlesbrough,Wimbledon,0,0,D,1513.6,1440.2,73.4
+1999-11-27,Watford,Sunderland,2,3,A,1432.69,1556.84,-124.15
+1999-11-27,West Ham,Liverpool,1,0,H,1533.65,1592.74,-59.09
+1999-11-28,Arsenal,Derby,2,1,H,1665.07,1440.65,224.42
+1999-11-28,Chelsea,Bradford,1,0,H,1604.97,1453.11,151.86
+1999-11-28,Leeds,Southampton,1,0,H,1632.58,1475.7,156.88
+1999-11-28,Newcastle,Tottenham,2,1,H,1452.56,1558.15,-105.59
+1999-12-04,Aston Villa,Newcastle,0,1,A,1482.69,1467.6,15.09
+1999-12-04,Bradford,Middlesbrough,1,1,D,1447.11,1509.81,-62.7
+1999-12-04,Leicester,Arsenal,0,3,A,1558.27,1669.35,-111.08
+1999-12-04,Man United,Everton,5,1,H,1691.13,1505.56,185.57
+1999-12-04,Southampton,Coventry,0,0,D,1469.83,1492.06,-22.23
+1999-12-04,Sunderland,Chelsea,4,1,H,1568.04,1610.98,-42.94
+1999-12-04,Wimbledon,Watford,5,0,H,1443.98,1421.49,22.49
+1999-12-05,Derby,Leeds,0,1,A,1436.37,1638.45,-202.08
+1999-12-05,Liverpool,Sheffield Weds,4,1,H,1579.5,1385.54,193.96
+1999-12-06,Tottenham,West Ham,0,0,D,1543.12,1546.89,-3.77
+1999-12-18,Arsenal,Wimbledon,1,1,D,1684.05,1458.27,225.78
+1999-12-18,Aston Villa,Sheffield Weds,2,1,H,1466.17,1379.31,86.86
+1999-12-18,Bradford,Newcastle,2,0,H,1447.04,1484.11,-37.07
+1999-12-18,Leicester,Derby,0,1,A,1543.57,1427.96,115.61
+1999-12-18,Liverpool,Coventry,2,0,H,1585.73,1493.29,92.44
+1999-12-18,Middlesbrough,Tottenham,2,1,H,1509.88,1541.38,-31.5
+1999-12-18,Sunderland,Southampton,2,0,H,1583.9,1468.6,115.3
+1999-12-18,Watford,Everton,1,3,A,1407.21,1498.66,-91.45
+1999-12-18,West Ham,Man United,2,4,A,1548.64,1698.03,-149.39
+1999-12-19,Chelsea,Leeds,0,2,A,1595.12,1646.86,-51.74
+1999-12-26,Coventry,Arsenal,3,2,H,1484.37,1677.21,-192.84
+1999-12-26,Derby,Aston Villa,0,2,A,1447.85,1474.1,-26.25
+1999-12-26,Everton,Sunderland,5,0,H,1512.98,1592.0,-79.02
+1999-12-26,Leeds,Leicester,2,1,H,1662.95,1523.68,139.27
+1999-12-26,Man United,Bradford,4,0,H,1709.83,1461.29,248.54
+1999-12-26,Newcastle,Liverpool,2,2,D,1469.86,1594.64,-124.78
+1999-12-26,Sheffield Weds,Middlesbrough,1,0,H,1371.38,1522.05,-150.67
+1999-12-26,Southampton,Chelsea,1,2,A,1460.5,1579.04,-118.54
+1999-12-26,Tottenham,Watford,4,0,H,1529.21,1392.89,136.32
+1999-12-26,Wimbledon,West Ham,2,2,D,1465.11,1536.83,-71.72
+1999-12-28,Arsenal,Leeds,2,0,H,1659.0,1669.3,-10.3
+1999-12-28,Bradford,Everton,0,0,D,1456.19,1532.7,-76.51
+1999-12-28,Leicester,Newcastle,1,2,A,1517.33,1471.57,45.76
+1999-12-28,Liverpool,Wimbledon,3,1,H,1592.94,1465.3,127.64
+1999-12-28,Sunderland,Man United,2,2,D,1572.28,1714.93,-142.65
+1999-12-28,Watford,Southampton,3,2,H,1384.27,1449.09,-64.82
+1999-12-28,West Ham,Derby,1,1,D,1536.64,1430.64,106.0
+1999-12-29,Aston Villa,Tottenham,1,1,D,1491.31,1537.83,-46.52
+1999-12-29,Chelsea,Sheffield Weds,3,0,H,1590.44,1388.11,202.33
+2000-01-03,Derby,Watford,2,0,H,1435.2,1397.73,37.47
+2000-01-03,Everton,Leicester,2,2,D,1532.37,1499.71,32.66
+2000-01-03,Leeds,Aston Villa,1,2,A,1656.22,1490.78,165.44
+2000-01-03,Newcastle,West Ham,2,2,D,1489.19,1532.08,-42.89
+2000-01-03,Sheffield Weds,Arsenal,1,1,D,1382.12,1672.07,-289.95
+2000-01-03,Southampton,Bradford,1,0,H,1435.63,1456.52,-20.89
+2000-01-03,Tottenham,Liverpool,1,0,H,1538.36,1600.63,-62.27
+2000-01-03,Wimbledon,Sunderland,1,0,H,1457.61,1574.48,-116.87
+2000-01-04,Coventry,Chelsea,2,2,D,1502.58,1596.43,-93.85
+2000-01-08,Bradford,Chelsea,1,1,D,1444.76,1595.6,-150.84
+2000-01-12,Chelsea,Tottenham,1,0,H,1593.18,1551.72,41.46
+2000-01-15,Arsenal,Sunderland,4,1,H,1666.37,1559.01,107.36
+2000-01-15,Chelsea,Leicester,1,1,D,1602.64,1502.45,100.19
+2000-01-15,Coventry,Wimbledon,2,0,H,1503.41,1473.07,30.34
+2000-01-15,Everton,Tottenham,2,2,D,1529.63,1542.26,-12.63
+2000-01-15,Middlesbrough,Derby,1,4,A,1505.33,1446.25,59.08
+2000-01-15,Sheffield Weds,Bradford,2,0,H,1387.82,1447.18,-59.36
+2000-01-15,Watford,Liverpool,2,3,A,1386.68,1587.27,-200.59
+2000-01-15,West Ham,Aston Villa,1,1,D,1532.72,1512.06,20.66
+2000-01-16,Newcastle,Southampton,5,0,H,1488.55,1447.4,41.15
+2000-01-22,Aston Villa,Chelsea,0,0,D,1514.48,1598.22,-83.74
+2000-01-22,Bradford,Watford,3,2,H,1431.94,1378.22,53.72
+2000-01-22,Derby,Coventry,0,0,D,1468.98,1514.75,-45.77
+2000-01-22,Leicester,West Ham,1,3,A,1506.87,1530.3,-23.43
+2000-01-22,Liverpool,Middlesbrough,0,0,D,1595.73,1482.6,113.13
+2000-01-22,Southampton,Everton,2,0,H,1434.06,1528.13,-94.07
+2000-01-22,Tottenham,Sheffield Weds,0,1,A,1543.75,1403.06,140.69
+2000-01-22,Wimbledon,Newcastle,2,0,H,1461.73,1501.89,-40.16
+2000-01-23,Sunderland,Leeds,1,2,A,1549.85,1634.94,-85.09
+2000-01-24,Man United,Arsenal,1,1,D,1712.73,1675.53,37.2
+2000-01-29,Man United,Middlesbrough,1,0,H,1709.87,1487.32,222.55
+2000-02-02,Sheffield Weds,Man United,0,1,A,1423.68,1714.19,-290.51
+2000-02-05,Aston Villa,Watford,4,0,H,1515.02,1369.18,145.84
+2000-02-05,Bradford,Arsenal,2,1,H,1440.97,1678.39,-237.42
+2000-02-05,Derby,Sheffield Weds,3,3,D,1468.43,1417.91,50.52
+2000-02-05,Leicester,Middlesbrough,2,1,H,1489.54,1483.0,6.54
+2000-02-05,Liverpool,Leeds,3,1,H,1591.01,1647.63,-56.62
+2000-02-05,Man United,Coventry,3,2,H,1719.97,1515.31,204.66
+2000-02-05,Southampton,West Ham,2,1,H,1450.84,1547.64,-96.8
+2000-02-05,Sunderland,Newcastle,2,2,D,1537.17,1487.5,49.67
+2000-02-05,Tottenham,Chelsea,0,1,A,1523.13,1597.68,-74.55
+2000-02-06,Wimbledon,Everton,0,3,A,1476.12,1511.35,-35.23
+2000-02-12,Chelsea,Wimbledon,3,1,H,1610.77,1457.74,153.03
+2000-02-12,Coventry,Sunderland,3,2,H,1510.6,1533.98,-23.38
+2000-02-12,Everton,Derby,2,1,H,1529.73,1465.22,64.51
+2000-02-12,Leeds,Tottenham,1,0,H,1632.51,1510.04,122.47
+2000-02-12,Newcastle,Man United,3,0,H,1490.69,1724.68,-233.99
+2000-02-12,Sheffield Weds,Southampton,0,1,A,1421.12,1465.54,-44.42
+2000-02-12,Watford,Leicester,1,1,D,1360.91,1500.27,-139.36
+2000-02-12,West Ham,Bradford,5,4,H,1532.94,1460.62,72.32
+2000-02-13,Arsenal,Liverpool,0,1,A,1658.74,1606.13,52.61
+2000-02-14,Middlesbrough,Aston Villa,0,4,A,1472.27,1523.29,-51.02
+2000-02-19,Middlesbrough,Coventry,2,0,H,1453.49,1522.46,-68.97
+2000-02-20,Leeds,Man United,0,1,A,1639.34,1700.1,-60.76
+2000-02-26,Arsenal,Southampton,3,1,H,1640.88,1479.8,161.08
+2000-02-26,Bradford,Aston Villa,1,1,D,1452.22,1542.06,-89.84
+2000-02-26,Chelsea,Watford,2,1,H,1617.65,1363.02,254.63
+2000-02-26,Coventry,Tottenham,0,1,A,1506.79,1503.2,3.59
+2000-02-26,Middlesbrough,Leeds,0,0,D,1469.16,1625.71,-156.55
+2000-02-26,Sheffield Weds,Newcastle,0,2,A,1406.85,1515.26,-108.41
+2000-02-26,Sunderland,Derby,1,1,D,1522.12,1456.56,65.56
+2000-02-26,West Ham,Everton,0,4,A,1541.35,1538.39,2.96
+2000-02-26,Wimbledon,Man United,2,2,D,1450.86,1713.73,-262.87
+2000-03-04,Derby,Wimbledon,4,0,H,1460.15,1456.01,4.14
+2000-03-04,Everton,Sheffield Weds,1,1,D,1559.93,1393.29,166.64
+2000-03-04,Man United,Liverpool,1,1,D,1708.58,1623.99,84.59
+2000-03-04,Newcastle,Chelsea,0,1,A,1528.83,1621.34,-92.51
+2000-03-04,Southampton,Middlesbrough,1,1,D,1473.17,1471.74,1.43
+2000-03-04,Tottenham,Bradford,1,1,D,1519.29,1452.93,66.36
+2000-03-04,Watford,West Ham,1,2,A,1359.33,1519.81,-160.48
+2000-03-05,Aston Villa,Arsenal,1,1,D,1541.35,1647.51,-106.16
+2000-03-05,Leeds,Coventry,3,0,H,1623.13,1490.7,132.43
+2000-03-05,Leicester,Sunderland,5,2,H,1498.16,1518.53,-20.37
+2000-03-08,West Ham,Southampton,2,0,H,1529.67,1471.28,58.39
+2000-03-11,Aston Villa,Coventry,1,0,H,1542.53,1482.47,60.06
+2000-03-11,Chelsea,Everton,1,1,D,1633.74,1554.1,79.64
+2000-03-11,Liverpool,Sunderland,1,1,D,1628.04,1503.76,124.28
+2000-03-11,Man United,Derby,3,1,H,1704.52,1474.65,229.87
+2000-03-11,Newcastle,Watford,1,0,H,1516.43,1349.47,166.96
+2000-03-11,Sheffield Weds,West Ham,3,1,H,1399.11,1539.88,-140.77
+2000-03-11,Tottenham,Southampton,7,2,H,1515.68,1461.07,54.61
+2000-03-11,Wimbledon,Leicester,2,1,H,1441.51,1512.93,-71.42
+2000-03-12,Bradford,Leeds,1,2,A,1456.54,1631.36,-174.82
+2000-03-12,Middlesbrough,Arsenal,2,1,H,1473.63,1646.33,-172.7
+2000-03-15,Coventry,Everton,1,0,H,1473.66,1558.04,-84.38
+2000-03-15,Liverpool,Aston Villa,0,0,D,1623.08,1551.34,71.74
+2000-03-18,Coventry,Bradford,4,0,H,1487.87,1447.2,40.67
+2000-03-18,Derby,Liverpool,0,2,A,1469.85,1619.33,-149.48
+2000-03-18,Leicester,Man United,0,2,A,1499.21,1709.32,-210.11
+2000-03-18,Southampton,Aston Villa,2,0,H,1448.39,1555.09,-106.7
+2000-03-18,Sunderland,Middlesbrough,1,1,D,1508.73,1491.14,17.59
+2000-03-18,Watford,Sheffield Weds,1,0,H,1343.86,1417.93,-74.07
+2000-03-18,West Ham,Chelsea,0,0,D,1521.06,1629.8,-108.74
+2000-03-19,Arsenal,Tottenham,2,1,H,1628.82,1528.36,100.46
+2000-03-19,Everton,Newcastle,0,2,A,1543.82,1522.04,21.78
+2000-03-19,Leeds,Wimbledon,4,1,H,1640.71,1455.23,185.48
+2000-03-25,Aston Villa,Derby,2,0,H,1537.74,1458.05,79.69
+2000-03-25,Bradford,Man United,0,4,A,1434.48,1718.69,-284.21
+2000-03-25,Chelsea,Southampton,1,1,D,1628.55,1465.74,162.81
+2000-03-25,Liverpool,Newcastle,2,1,H,1631.13,1541.32,89.81
+2000-03-25,Middlesbrough,Sheffield Weds,1,0,H,1493.47,1404.12,89.35
+2000-03-25,Sunderland,Everton,2,1,H,1506.39,1524.54,-18.15
+2000-03-25,Watford,Tottenham,1,1,D,1357.68,1520.86,-163.18
+2000-03-26,Arsenal,Coventry,3,0,H,1636.32,1500.59,135.73
+2000-03-26,Leicester,Leeds,2,1,H,1489.84,1647.18,-157.34
+2000-03-26,West Ham,Wimbledon,2,1,H,1522.31,1448.75,73.56
+2000-04-01,Coventry,Liverpool,0,3,A,1492.48,1638.97,-146.49
+2000-04-01,Everton,Watford,4,2,H,1512.88,1360.43,152.45
+2000-04-01,Leeds,Chelsea,0,1,A,1630.22,1622.79,7.43
+2000-04-01,Man United,West Ham,7,1,H,1726.66,1530.68,195.98
+2000-04-01,Newcastle,Bradford,2,0,H,1533.49,1426.51,106.98
+2000-04-01,Southampton,Sunderland,1,2,A,1471.49,1518.06,-46.57
+2000-04-01,Wimbledon,Arsenal,1,3,A,1440.39,1644.43,-204.04
+2000-04-02,Derby,Leicester,3,0,H,1448.67,1506.8,-58.13
+2000-04-03,Tottenham,Middlesbrough,2,3,A,1518.11,1501.32,16.79
+2000-04-05,Sheffield Weds,Aston Villa,0,1,A,1396.27,1547.13,-150.86
+2000-04-08,Bradford,Southampton,1,2,A,1418.12,1457.31,-39.19
+2000-04-08,Leicester,Everton,1,1,D,1490.21,1519.77,-29.56
+2000-04-08,Sunderland,Wimbledon,2,1,H,1532.23,1430.78,101.45
+2000-04-08,Watford,Derby,0,0,D,1353.54,1465.26,-111.72
+2000-04-09,Aston Villa,Leeds,1,0,H,1557.34,1613.99,-56.65
+2000-04-09,Liverpool,Tottenham,2,0,H,1652.0,1501.53,150.47
+2000-04-10,Middlesbrough,Man United,3,4,A,1517.9,1733.84,-215.94
+2000-04-12,Chelsea,Coventry,2,1,H,1639.03,1479.45,159.58
+2000-04-12,West Ham,Newcastle,2,1,H,1523.49,1541.88,-18.39
+2000-04-12,Wimbledon,Sheffield Weds,0,2,A,1423.32,1386.06,37.26
+2000-04-15,Coventry,Middlesbrough,2,1,H,1473.65,1509.94,-36.29
+2000-04-15,Derby,West Ham,1,2,A,1463.93,1535.16,-71.23
+2000-04-15,Everton,Bradford,4,0,H,1520.78,1403.65,117.13
+2000-04-15,Man United,Sunderland,4,0,H,1741.8,1539.7,202.1
+2000-04-15,Newcastle,Leicester,0,2,A,1530.21,1489.19,41.02
+2000-04-15,Sheffield Weds,Chelsea,1,0,H,1405.99,1644.83,-238.84
+2000-04-15,Southampton,Watford,2,0,H,1471.78,1354.88,116.9
+2000-04-15,Tottenham,Aston Villa,2,4,A,1494.58,1570.48,-75.9
+2000-04-16,Leeds,Arsenal,0,4,A,1600.85,1654.03,-53.18
+2000-04-16,Wimbledon,Liverpool,1,2,A,1403.39,1658.95,-255.56
+2000-04-19,Leicester,Tottenham,0,1,A,1509.27,1479.57,29.7
+2000-04-21,Bradford,Derby,4,4,D,1394.29,1450.7,-56.41
+2000-04-21,Everton,Liverpool,0,0,D,1530.15,1665.69,-135.54
+2000-04-22,Aston Villa,Leicester,2,2,D,1585.49,1492.22,93.27
+2000-04-22,Chelsea,Middlesbrough,1,1,D,1625.14,1497.59,127.55
+2000-04-22,Sheffield Weds,Sunderland,0,2,A,1425.68,1533.32,-107.64
+2000-04-22,Southampton,Man United,1,3,A,1479.83,1748.19,-268.36
+2000-04-22,Tottenham,Wimbledon,2,0,H,1496.62,1396.65,99.97
+2000-04-22,West Ham,Coventry,5,0,H,1548.39,1486.01,62.38
+2000-04-23,Newcastle,Leeds,2,2,D,1510.13,1582.19,-72.06
+2000-04-23,Watford,Arsenal,2,3,A,1346.83,1672.69,-325.86
+2000-04-24,Derby,Southampton,2,0,H,1450.95,1472.49,-21.54
+2000-04-24,Man United,Chelsea,3,2,H,1755.52,1620.1,135.42
+2000-04-24,Sunderland,Bradford,0,1,A,1546.92,1394.04,152.88
+2000-04-29,Aston Villa,Sunderland,1,1,D,1581.22,1525.96,55.26
+2000-04-29,Chelsea,Liverpool,2,0,H,1613.64,1663.69,-50.05
+2000-04-29,Everton,Arsenal,0,1,A,1532.15,1677.6,-145.45
+2000-04-29,Newcastle,Coventry,2,0,H,1510.34,1473.7,36.64
+2000-04-29,Southampton,Leicester,1,2,A,1458.93,1496.48,-37.55
+2000-04-29,Tottenham,Derby,1,1,D,1505.26,1464.51,40.75
+2000-04-29,Watford,Man United,2,3,A,1341.92,1761.98,-420.06
+2000-04-29,West Ham,Middlesbrough,0,1,A,1560.69,1502.62,58.07
+2000-04-30,Bradford,Wimbledon,3,0,H,1414.99,1388.01,26.98
+2000-04-30,Sheffield Weds,Leeds,0,3,A,1412.08,1581.98,-169.9
+2000-05-02,Arsenal,West Ham,2,1,H,1688.0,1542.64,145.36
+2000-05-02,Middlesbrough,Newcastle,2,2,D,1520.67,1521.42,-0.75
+2000-05-03,Leeds,Watford,3,1,H,1593.95,1338.84,255.11
+2000-05-03,Liverpool,Leicester,0,2,A,1648.86,1511.01,137.85
+2000-05-06,Arsenal,Chelsea,2,1,H,1694.18,1628.47,65.71
+2000-05-06,Coventry,Sheffield Weds,4,1,H,1462.62,1400.11,62.51
+2000-05-06,Derby,Newcastle,0,0,D,1467.47,1523.25,-55.78
+2000-05-06,Leicester,Bradford,3,0,H,1534.65,1427.54,107.11
+2000-05-06,Man United,Tottenham,3,1,H,1765.07,1502.31,262.76
+2000-05-06,Middlesbrough,Watford,1,1,D,1518.84,1334.6,184.24
+2000-05-06,Sunderland,West Ham,1,0,H,1529.29,1536.46,-7.17
+2000-05-06,Wimbledon,Aston Villa,2,2,D,1375.46,1577.89,-202.43
+2000-05-07,Liverpool,Southampton,0,0,D,1625.23,1444.4,180.83
+2000-05-08,Leeds,Everton,1,1,D,1598.19,1521.75,76.44
+2000-05-09,Arsenal,Sheffield Weds,3,3,D,1702.81,1389.13,313.68
+2000-05-14,Aston Villa,Man United,0,1,A,1574.13,1769.15,-195.02
+2000-05-14,Bradford,Liverpool,1,0,H,1418.37,1619.14,-200.77
+2000-05-14,Chelsea,Derby,4,0,H,1619.84,1467.2,152.64
+2000-05-14,Everton,Middlesbrough,0,2,A,1525.61,1512.69,12.92
+2000-05-14,Newcastle,Arsenal,4,2,H,1523.52,1694.84,-171.32
+2000-05-14,Sheffield Weds,Leicester,4,0,H,1397.1,1543.82,-146.72
+2000-05-14,Southampton,Wimbledon,2,0,H,1450.49,1379.22,71.27
+2000-05-14,Tottenham,Sunderland,3,1,H,1498.23,1540.54,-42.31
+2000-05-14,Watford,Coventry,1,0,H,1340.75,1473.6,-132.85
+2000-05-14,West Ham,Leeds,0,0,D,1525.22,1594.33,-69.11

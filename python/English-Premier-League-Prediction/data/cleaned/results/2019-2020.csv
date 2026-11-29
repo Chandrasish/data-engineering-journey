@@ -1,0 +1,381 @@
+Date,HomeTeam,AwayTeam,FTHG,FTAG,FTR,HomeElo,AwayElo,Elo_diff
+2019-08-09,Liverpool,Norwich,4,1,H,1730.45,1463.92,266.53
+2019-08-10,West Ham,Man City,0,5,A,1518.54,1748.75,-230.21
+2019-08-10,Bournemouth,Sheffield United,1,1,D,1474.5,1498.46,-23.96
+2019-08-10,Burnley,Southampton,3,0,H,1474.93,1470.32,4.61
+2019-08-10,Crystal Palace,Everton,0,0,D,1531.03,1543.94,-12.91
+2019-08-10,Watford,Brighton,0,3,A,1481.7,1423.48,58.22
+2019-08-10,Tottenham,Aston Villa,3,1,H,1583.5,1437.28,146.22
+2019-08-11,Leicester,Wolves,0,0,D,1514.02,1535.49,-21.47
+2019-08-11,Newcastle,Arsenal,0,1,A,1507.62,1584.2,-76.58
+2019-08-11,Man United,Chelsea,4,0,H,1583.68,1604.72,-21.04
+2019-08-17,Arsenal,Burnley,2,1,H,1597.22,1488.52,108.7
+2019-08-17,Aston Villa,Bournemouth,1,2,A,1430.2,1473.32,-43.12
+2019-08-17,Brighton,West Ham,1,1,D,1446.17,1507.98,-61.81
+2019-08-17,Everton,Watford,1,0,H,1545.43,1459.0,86.43
+2019-08-17,Norwich,Newcastle,3,1,H,1459.55,1494.6,-35.05
+2019-08-17,Southampton,Liverpool,1,2,A,1456.74,1734.82,-278.08
+2019-08-17,Man City,Tottenham,2,2,D,1759.32,1590.59,168.73
+2019-08-18,Sheffield United,Crystal Palace,1,0,H,1499.63,1529.55,-29.92
+2019-08-18,Chelsea,Leicester,1,1,D,1588.95,1512.77,76.18
+2019-08-19,Wolves,Man United,1,1,D,1536.74,1599.46,-62.72
+2019-08-23,Aston Villa,Everton,2,0,H,1415.88,1553.37,-137.49
+2019-08-24,Norwich,Chelsea,2,3,A,1473.71,1585.09,-111.38
+2019-08-24,Brighton,Southampton,0,2,A,1446.08,1450.63,-4.55
+2019-08-24,Man United,Crystal Palace,1,2,A,1599.52,1517.43,82.09
+2019-08-24,Sheffield United,Leicester,1,2,A,1511.74,1516.62,-4.88
+2019-08-24,Watford,West Ham,1,3,A,1451.06,1508.07,-57.01
+2019-08-24,Liverpool,Arsenal,3,1,H,1740.93,1604.46,136.47
+2019-08-25,Bournemouth,Man City,1,3,A,1487.63,1753.45,-265.82
+2019-08-25,Tottenham,Newcastle,0,1,A,1596.46,1480.44,116.02
+2019-08-25,Wolves,Burnley,1,1,D,1536.67,1481.27,55.4
+2019-08-31,Southampton,Man United,1,1,D,1468.79,1580.67,-111.88
+2019-08-31,Chelsea,Sheffield United,2,2,D,1596.77,1495.97,100.8
+2019-08-31,Crystal Palace,Aston Villa,1,0,H,1536.28,1434.56,101.72
+2019-08-31,Leicester,Bournemouth,3,1,H,1532.4,1480.22,52.18
+2019-08-31,Man City,Brighton,4,0,H,1760.87,1427.92,332.95
+2019-08-31,Newcastle,Watford,1,1,D,1500.35,1435.21,65.14
+2019-08-31,West Ham,Norwich,2,0,H,1523.92,1462.03,61.89
+2019-08-31,Burnley,Liverpool,0,3,A,1484.61,1748.33,-263.72
+2019-09-01,Everton,Wolves,3,2,H,1534.69,1533.34,1.35
+2019-09-01,Arsenal,Tottenham,2,2,D,1597.07,1576.55,20.52
+2019-09-14,Liverpool,Newcastle,3,1,H,1756.51,1496.77,259.74
+2019-09-14,Brighton,Burnley,1,1,D,1424.6,1476.42,-51.82
+2019-09-14,Man United,Leicester,1,0,H,1579.33,1542.85,36.48
+2019-09-14,Sheffield United,Southampton,0,1,A,1500.41,1470.13,30.28
+2019-09-14,Tottenham,Crystal Palace,4,0,H,1578.96,1543.74,35.22
+2019-09-14,Wolves,Chelsea,2,5,A,1522.42,1592.33,-69.91
+2019-09-14,Norwich,Man City,3,2,H,1451.95,1764.19,-312.24
+2019-09-15,Bournemouth,Everton,3,1,H,1469.76,1545.62,-75.86
+2019-09-15,Watford,Arsenal,2,2,D,1438.79,1594.65,-155.86
+2019-09-16,Aston Villa,West Ham,0,0,D,1427.11,1533.99,-106.88
+2019-09-20,Southampton,Bournemouth,1,3,A,1487.2,1485.74,1.46
+2019-09-21,Leicester,Tottenham,2,1,H,1533.21,1591.94,-58.73
+2019-09-21,Burnley,Norwich,2,0,H,1476.8,1473.66,3.14
+2019-09-21,Everton,Sheffield United,0,2,A,1529.64,1483.34,46.3
+2019-09-21,Man City,Watford,8,0,H,1742.48,1441.35,301.13
+2019-09-21,Newcastle,Brighton,0,0,D,1492.63,1424.22,68.41
+2019-09-22,Crystal Palace,Wolves,1,1,D,1530.76,1505.72,25.04
+2019-09-22,West Ham,Man United,2,0,H,1532.79,1588.97,-56.18
+2019-09-22,Arsenal,Aston Villa,3,2,H,1592.1,1428.31,163.79
+2019-09-22,Chelsea,Liverpool,1,2,A,1609.02,1760.65,-151.63
+2019-09-28,Sheffield United,Liverpool,0,1,A,1503.63,1770.82,-267.19
+2019-09-28,Aston Villa,Burnley,2,2,D,1422.61,1489.3,-66.69
+2019-09-28,Bournemouth,West Ham,2,2,D,1504.16,1547.89,-43.73
+2019-09-28,Chelsea,Brighton,2,0,H,1598.85,1427.88,170.97
+2019-09-28,Crystal Palace,Norwich,2,0,H,1528.23,1461.16,67.07
+2019-09-28,Tottenham,Southampton,2,1,H,1578.72,1468.78,109.94
+2019-09-28,Wolves,Watford,2,0,H,1508.26,1436.8,71.46
+2019-09-28,Everton,Man City,1,3,A,1509.35,1747.03,-237.68
+2019-09-29,Leicester,Newcastle,5,0,H,1546.44,1488.97,57.47
+2019-09-30,Man United,Arsenal,1,1,D,1573.87,1597.79,-23.92
+2019-10-05,Brighton,Tottenham,3,0,H,1421.55,1585.93,-164.38
+2019-10-05,Burnley,Everton,1,0,H,1489.25,1500.98,-11.73
+2019-10-05,Liverpool,Leicester,2,1,H,1777.23,1558.98,218.25
+2019-10-05,Norwich,Aston Villa,1,5,A,1451.29,1422.66,28.63
+2019-10-05,Watford,Sheffield United,0,0,D,1427.1,1497.23,-70.13
+2019-10-05,West Ham,Crystal Palace,1,2,A,1548.5,1538.1,10.4
+2019-10-06,Arsenal,Bournemouth,1,0,H,1598.96,1503.55,95.41
+2019-10-06,Man City,Wolves,0,2,A,1755.4,1517.96,237.44
+2019-10-06,Southampton,Chelsea,1,4,A,1461.58,1605.18,-143.6
+2019-10-06,Newcastle,Man United,1,0,H,1476.43,1572.7,-96.27
+2019-10-19,Everton,West Ham,2,0,H,1489.56,1532.16,-42.6
+2019-10-19,Aston Villa,Brighton,2,1,H,1445.46,1443.19,2.27
+2019-10-19,Bournemouth,Norwich,0,0,D,1495.89,1428.5,67.39
+2019-10-19,Chelsea,Newcastle,1,0,H,1618.35,1491.1,127.25
+2019-10-19,Leicester,Burnley,2,1,H,1554.57,1500.66,53.91
+2019-10-19,Tottenham,Watford,1,1,D,1564.28,1427.25,137.03
+2019-10-19,Wolves,Southampton,1,1,D,1544.32,1448.41,95.91
+2019-10-19,Crystal Palace,Man City,0,2,A,1554.44,1729.04,-174.6
+2019-10-20,Man United,Liverpool,1,1,D,1558.02,1781.64,-223.62
+2019-10-21,Sheffield United,Arsenal,1,0,H,1497.08,1606.62,-109.54
+2019-10-25,Southampton,Leicester,0,9,A,1452.74,1563.6,-110.86
+2019-10-26,Man City,Aston Villa,3,0,H,1739.8,1456.35,283.45
+2019-10-26,Brighton,Everton,3,2,H,1432.3,1504.06,-71.76
+2019-10-26,Watford,Bournemouth,0,0,D,1432.48,1492.25,-59.77
+2019-10-26,West Ham,Sheffield United,1,1,D,1517.66,1512.26,5.4
+2019-10-26,Burnley,Chelsea,2,4,A,1491.64,1625.04,-133.4
+2019-10-27,Newcastle,Wolves,1,1,D,1484.41,1540.0,-55.59
+2019-10-27,Arsenal,Crystal Palace,2,2,D,1591.44,1543.68,47.76
+2019-10-27,Liverpool,Tottenham,2,1,H,1777.37,1559.04,218.33
+2019-10-27,Norwich,Man United,1,3,A,1432.13,1562.3,-130.17
+2019-11-02,Bournemouth,Man United,1,0,H,1492.4,1574.92,-82.52
+2019-11-02,Arsenal,Wolves,1,1,D,1588.3,1540.27,48.03
+2019-11-02,Aston Villa,Liverpool,1,2,A,1452.33,1781.78,-329.45
+2019-11-02,Brighton,Norwich,2,0,H,1446.03,1419.51,26.52
+2019-11-02,Man City,Southampton,2,1,H,1743.82,1434.05,309.77
+2019-11-02,Sheffield United,Burnley,3,0,H,1514.26,1479.15,35.11
+2019-11-02,West Ham,Newcastle,2,3,A,1515.67,1484.14,31.53
+2019-11-02,Watford,Chelsea,1,2,A,1432.33,1637.52,-205.19
+2019-11-03,Crystal Palace,Leicester,0,2,A,1546.82,1582.29,-35.47
+2019-11-03,Everton,Tottenham,1,1,D,1490.33,1554.63,-64.3
+2019-11-08,Norwich,Watford,0,2,A,1408.01,1424.02,-16.01
+2019-11-09,Chelsea,Crystal Palace,2,0,H,1645.83,1530.01,115.82
+2019-11-09,Burnley,West Ham,3,0,H,1466.97,1498.55,-31.58
+2019-11-09,Newcastle,Bournemouth,2,1,H,1501.25,1506.55,-5.3
+2019-11-09,Southampton,Everton,1,2,A,1431.26,1490.31,-59.05
+2019-11-09,Tottenham,Sheffield United,1,1,D,1554.65,1526.44,28.21
+2019-11-09,Leicester,Arsenal,2,0,H,1599.09,1585.16,13.93
+2019-11-10,Man United,Brighton,3,1,H,1560.77,1457.53,103.24
+2019-11-10,Wolves,Aston Villa,2,1,H,1543.41,1447.51,95.9
+2019-11-10,Liverpool,Man City,3,1,H,1786.6,1746.61,39.99
+2019-11-23,West Ham,Tottenham,2,3,A,1483.24,1552.03,-68.79
+2019-11-23,Arsenal,Southampton,2,2,D,1573.12,1417.56,155.56
+2019-11-23,Bournemouth,Wolves,1,2,A,1495.37,1551.05,-55.68
+2019-11-23,Brighton,Leicester,0,2,A,1449.01,1611.12,-162.11
+2019-11-23,Crystal Palace,Liverpool,1,2,A,1521.92,1797.55,-275.63
+2019-11-23,Everton,Norwich,0,2,A,1504.0,1390.34,113.66
+2019-11-23,Watford,Burnley,0,3,A,1441.69,1482.28,-40.59
+2019-11-23,Man City,Chelsea,2,1,H,1735.66,1653.92,81.74
+2019-11-24,Sheffield United,Man United,3,3,D,1529.06,1569.3,-40.24
+2019-11-25,Aston Villa,Newcastle,2,0,H,1439.87,1512.43,-72.56
+2019-11-30,Newcastle,Man City,2,2,D,1496.6,1743.75,-247.15
+2019-11-30,Burnley,Crystal Palace,0,2,A,1500.4,1515.75,-15.35
+2019-11-30,Chelsea,West Ham,0,1,A,1645.82,1469.93,175.89
+2019-11-30,Liverpool,Brighton,2,1,H,1803.73,1437.74,365.99
+2019-11-30,Tottenham,Bournemouth,3,2,H,1565.35,1481.55,83.8
+2019-11-30,Southampton,Watford,2,1,H,1423.17,1423.57,-0.4
+2019-12-01,Norwich,Arsenal,2,2,D,1413.17,1567.51,-154.34
+2019-12-01,Wolves,Sheffield United,1,1,D,1564.88,1528.35,36.53
+2019-12-01,Leicester,Everton,2,1,H,1622.4,1481.18,141.22
+2019-12-01,Man United,Aston Villa,2,2,D,1570.01,1455.7,114.31
+2019-12-03,Crystal Palace,Bournemouth,1,0,H,1533.44,1473.52,59.92
+2019-12-03,Burnley,Man City,1,4,A,1482.7,1738.94,-256.24
+2019-12-04,Chelsea,Aston Villa,2,1,H,1624.28,1460.45,163.83
+2019-12-04,Leicester,Watford,2,0,H,1628.69,1412.58,216.11
+2019-12-04,Man United,Tottenham,2,1,H,1565.26,1573.38,-8.12
+2019-12-04,Southampton,Norwich,2,1,H,1434.16,1415.69,18.47
+2019-12-04,Wolves,West Ham,2,0,H,1562.04,1491.47,70.57
+2019-12-04,Liverpool,Everton,5,2,H,1805.81,1474.88,330.93
+2019-12-05,Sheffield United,Newcastle,0,2,A,1531.19,1501.41,29.78
+2019-12-05,Arsenal,Brighton,1,2,A,1564.99,1435.66,129.33
+2019-12-07,Everton,Chelsea,3,1,H,1471.74,1629.97,-158.23
+2019-12-07,Bournemouth,Liverpool,0,3,A,1464.7,1808.95,-344.25
+2019-12-07,Tottenham,Burnley,5,0,H,1562.1,1474.25,87.85
+2019-12-07,Watford,Crystal Palace,0,0,D,1407.45,1542.26,-134.81
+2019-12-07,Man City,Man United,1,2,A,1747.39,1576.54,170.85
+2019-12-08,Aston Villa,Leicester,1,4,A,1454.76,1633.82,-179.06
+2019-12-08,Newcastle,Southampton,2,1,H,1521.03,1444.45,76.58
+2019-12-08,Norwich,Sheffield United,1,2,A,1405.39,1511.58,-106.19
+2019-12-08,Brighton,Wolves,2,2,D,1455.96,1571.77,-115.81
+2019-12-09,West Ham,Arsenal,1,3,A,1481.74,1544.7,-62.96
+2019-12-14,Liverpool,Watford,2,0,H,1814.6,1409.43,405.17
+2019-12-14,Burnley,Newcastle,1,0,H,1463.14,1529.29,-66.15
+2019-12-14,Chelsea,Bournemouth,0,1,A,1610.41,1459.05,151.36
+2019-12-14,Leicester,Norwich,1,1,D,1645.38,1393.52,251.86
+2019-12-14,Sheffield United,Aston Villa,2,0,H,1523.45,1443.19,80.26
+2019-12-14,Southampton,West Ham,0,1,A,1436.19,1466.15,-29.96
+2019-12-15,Man United,Everton,1,1,D,1597.97,1491.29,106.68
+2019-12-15,Wolves,Tottenham,1,2,A,1570.32,1573.22,-2.9
+2019-12-15,Arsenal,Man City,0,3,A,1560.28,1725.97,-165.69
+2019-12-16,Crystal Palace,Brighton,1,1,D,1540.28,1457.41,82.87
+2019-12-21,Everton,Arsenal,0,0,D,1495.87,1548.12,-52.25
+2019-12-21,Aston Villa,Southampton,1,3,A,1433.82,1421.37,12.45
+2019-12-21,Bournemouth,Burnley,0,1,A,1479.96,1476.65,3.31
+2019-12-21,Brighton,Sheffield United,0,1,A,1461.42,1532.82,-71.4
+2019-12-21,Newcastle,Crystal Palace,1,0,H,1515.78,1536.26,-20.48
+2019-12-21,Norwich,Wolves,1,2,A,1400.74,1554.47,-153.73
+2019-12-21,Man City,Leicester,3,1,H,1738.13,1638.16,99.97
+2019-12-22,Watford,Man United,2,0,H,1407.49,1593.39,-185.9
+2019-12-22,Tottenham,Chelsea,0,2,A,1589.06,1589.5,-0.44
+2019-12-26,Tottenham,Brighton,2,1,H,1570.72,1448.21,122.51
+2019-12-26,Aston Villa,Norwich,1,0,H,1414.93,1390.64,24.29
+2019-12-26,Bournemouth,Arsenal,1,1,D,1463.88,1548.49,-84.61
+2019-12-26,Chelsea,Southampton,0,2,A,1607.84,1440.26,167.58
+2019-12-26,Crystal Palace,West Ham,2,1,H,1524.51,1480.97,43.54
+2019-12-26,Everton,Burnley,1,0,H,1495.5,1492.73,2.77
+2019-12-26,Sheffield United,Watford,1,1,D,1546.04,1428.17,117.87
+2019-12-26,Man United,Newcastle,4,1,H,1572.71,1527.53,45.18
+2019-12-26,Leicester,Liverpool,0,4,A,1629.52,1816.54,-187.02
+2019-12-27,Wolves,Man City,3,2,H,1564.57,1746.78,-182.21
+2019-12-28,Brighton,Bournemouth,2,0,H,1441.38,1464.44,-23.06
+2019-12-28,Newcastle,Everton,1,2,A,1515.79,1506.37,9.42
+2019-12-28,Southampton,Crystal Palace,1,1,D,1464.81,1533.9,-69.09
+2019-12-28,Watford,Aston Villa,3,0,H,1433.0,1425.01,7.99
+2019-12-28,Norwich,Tottenham,2,2,D,1380.56,1577.55,-196.99
+2019-12-28,West Ham,Leicester,1,2,A,1471.58,1617.56,-145.98
+2019-12-28,Burnley,Man United,0,2,A,1481.85,1584.45,-102.6
+2019-12-29,Arsenal,Chelsea,1,2,A,1547.92,1583.29,-35.37
+2019-12-29,Liverpool,Wolves,1,0,H,1828.5,1582.42,246.08
+2019-12-29,Man City,Sheffield United,2,0,H,1728.93,1541.21,187.72
+2020-01-01,Brighton,Chelsea,1,1,D,1455.01,1597.9,-142.89
+2020-01-01,Burnley,Aston Villa,1,2,A,1468.03,1411.59,56.44
+2020-01-01,Newcastle,Leicester,0,3,A,1499.49,1627.94,-128.45
+2020-01-01,Southampton,Tottenham,1,0,H,1464.93,1573.93,-109.0
+2020-01-01,Watford,Wolves,2,1,H,1446.42,1578.57,-132.15
+2020-01-01,Man City,Everton,2,1,H,1734.8,1522.68,212.12
+2020-01-01,Norwich,Crystal Palace,1,1,D,1384.19,1533.79,-149.6
+2020-01-01,West Ham,Bournemouth,4,0,H,1461.2,1450.81,10.39
+2020-01-01,Arsenal,Man United,2,0,H,1533.31,1598.27,-64.96
+2020-01-02,Liverpool,Sheffield United,2,0,H,1832.35,1535.35,297.0
+2020-01-10,Sheffield United,West Ham,1,0,H,1531.92,1475.39,56.53
+2020-01-11,Crystal Palace,Arsenal,1,1,D,1531.4,1548.8,-17.4
+2020-01-11,Chelsea,Burnley,3,0,H,1595.7,1450.04,145.66
+2020-01-11,Everton,Brighton,1,0,H,1518.14,1457.21,60.93
+2020-01-11,Leicester,Southampton,1,2,A,1641.82,1480.09,161.73
+2020-01-11,Man United,Norwich,4,0,H,1582.78,1386.57,196.21
+2020-01-11,Wolves,Newcastle,1,1,D,1562.53,1485.61,76.92
+2020-01-11,Tottenham,Liverpool,0,1,A,1558.77,1835.78,-277.01
+2020-01-12,Bournemouth,Watford,0,3,A,1436.62,1462.46,-25.84
+2020-01-12,Aston Villa,Man City,1,6,A,1429.58,1739.34,-309.76
+2020-01-18,Watford,Tottenham,0,0,D,1481.29,1552.63,-71.34
+2020-01-18,Arsenal,Sheffield United,1,1,D,1550.17,1540.86,9.31
+2020-01-18,Brighton,Aston Villa,1,1,D,1448.43,1422.13,26.3
+2020-01-18,Man City,Crystal Palace,2,2,D,1746.79,1530.04,216.75
+2020-01-18,Norwich,Bournemouth,1,0,H,1380.01,1417.79,-37.78
+2020-01-18,Southampton,Wolves,2,3,A,1501.28,1558.66,-57.38
+2020-01-18,West Ham,Everton,1,1,D,1466.45,1526.93,-60.48
+2020-01-18,Newcastle,Chelsea,1,0,H,1489.49,1603.46,-113.97
+2020-01-19,Burnley,Leicester,2,1,H,1442.28,1620.63,-178.35
+2020-01-19,Liverpool,Man United,2,0,H,1841.92,1589.35,252.57
+2020-01-21,Aston Villa,Watford,2,1,H,1424.7,1481.47,-56.77
+2020-01-21,Bournemouth,Brighton,3,1,H,1405.37,1445.86,-40.49
+2020-01-21,Crystal Palace,Southampton,0,2,A,1536.74,1487.52,49.22
+2020-01-21,Everton,Newcastle,2,2,D,1527.06,1504.84,22.22
+2020-01-21,Sheffield United,Man City,0,1,A,1542.96,1740.08,-197.12
+2020-01-21,Chelsea,Arsenal,2,2,D,1588.11,1548.06,40.05
+2020-01-22,Leicester,West Ham,4,1,H,1602.92,1466.32,136.6
+2020-01-22,Tottenham,Norwich,2,1,H,1552.45,1392.42,160.03
+2020-01-22,Man United,Burnley,0,2,A,1585.06,1459.99,125.07
+2020-01-23,Wolves,Liverpool,1,2,A,1572.42,1846.21,-273.79
+2020-01-29,West Ham,Liverpool,0,2,A,1458.24,1852.43,-394.19
+2020-02-01,Leicester,Chelsea,2,2,D,1611.0,1585.17,25.83
+2020-02-01,Bournemouth,Aston Villa,2,1,H,1419.78,1437.84,-18.06
+2020-02-01,Crystal Palace,Sheffield United,0,1,A,1516.33,1534.39,-18.06
+2020-02-01,Liverpool,Southampton,4,0,H,1856.48,1507.93,348.55
+2020-02-01,Newcastle,Norwich,0,0,D,1507.3,1386.63,120.67
+2020-02-01,Watford,Everton,2,3,A,1468.33,1524.6,-56.27
+2020-02-01,West Ham,Brighton,3,3,D,1454.19,1431.46,22.73
+2020-02-01,Man United,Wolves,0,0,D,1561.84,1566.2,-4.36
+2020-02-02,Burnley,Arsenal,0,0,D,1483.2,1550.99,-67.79
+2020-02-02,Tottenham,Man City,2,0,H,1558.24,1748.66,-190.42
+2020-02-08,Everton,Crystal Palace,3,1,H,1538.4,1501.05,37.35
+2020-02-08,Brighton,Watford,1,1,D,1433.93,1454.52,-20.59
+2020-02-09,Sheffield United,Bournemouth,2,1,H,1549.66,1431.43,118.23
+2020-02-14,Wolves,Leicester,0,0,D,1567.92,1608.44,-40.52
+2020-02-15,Southampton,Burnley,1,2,A,1504.87,1483.28,21.59
+2020-02-15,Norwich,Liverpool,0,1,A,1391.52,1859.54,-468.02
+2020-02-16,Aston Villa,Tottenham,2,3,A,1426.19,1579.09,-152.9
+2020-02-16,Arsenal,Newcastle,4,0,H,1550.91,1502.41,48.5
+2020-02-17,Chelsea,Man United,0,2,A,1587.73,1560.11,27.62
+2020-02-19,Man City,West Ham,2,0,H,1727.81,1451.72,276.09
+2020-02-22,Chelsea,Tottenham,2,1,H,1568.2,1589.22,-21.02
+2020-02-22,Burnley,Bournemouth,3,0,H,1500.04,1424.48,75.56
+2020-02-22,Crystal Palace,Newcastle,1,0,H,1490.0,1490.06,-0.06
+2020-02-22,Sheffield United,Brighton,1,1,D,1556.62,1432.66,123.96
+2020-02-22,Southampton,Aston Villa,2,0,H,1488.12,1416.06,72.06
+2020-02-22,Leicester,Man City,0,1,A,1609.15,1731.62,-122.47
+2020-02-23,Man United,Watford,3,0,H,1579.64,1455.79,123.85
+2020-02-23,Wolves,Norwich,3,0,H,1567.22,1389.11,178.11
+2020-02-23,Arsenal,Everton,3,2,H,1563.27,1549.46,13.81
+2020-02-24,Liverpool,West Ham,3,2,H,1861.95,1447.9,414.05
+2020-02-28,Norwich,Leicester,1,0,H,1382.41,1597.89,-215.48
+2020-02-29,Brighton,Crystal Palace,0,1,A,1437.62,1500.97,-63.35
+2020-02-29,Bournemouth,Chelsea,2,2,D,1414.04,1579.97,-165.93
+2020-02-29,Newcastle,Burnley,0,0,D,1479.08,1510.47,-31.39
+2020-02-29,West Ham,Southampton,3,1,H,1446.3,1497.8,-51.5
+2020-02-29,Watford,Liverpool,3,0,H,1447.25,1863.55,-416.3
+2020-03-01,Everton,Man United,1,1,D,1538.99,1588.18,-49.19
+2020-03-01,Tottenham,Wolves,2,3,A,1577.45,1573.92,3.53
+2020-03-07,Liverpool,Bournemouth,2,1,H,1833.65,1416.87,416.78
+2020-03-07,Arsenal,West Ham,1,0,H,1573.73,1461.19,112.54
+2020-03-07,Crystal Palace,Watford,1,0,H,1514.5,1477.16,37.34
+2020-03-07,Sheffield United,Norwich,1,0,H,1551.66,1401.37,150.29
+2020-03-07,Southampton,Newcastle,0,1,A,1482.91,1478.11,4.8
+2020-03-07,Wolves,Brighton,0,0,D,1590.01,1424.09,165.92
+2020-03-07,Burnley,Tottenham,1,1,D,1511.43,1561.36,-49.93
+2020-03-08,Chelsea,Everton,4,0,H,1577.15,1538.54,38.61
+2020-03-08,Man United,Man City,2,0,H,1588.64,1742.88,-154.24
+2020-03-09,Leicester,Aston Villa,4,0,H,1578.93,1406.38,172.55
+2020-06-17,Aston Villa,Sheffield United,0,0,D,1399.05,1557.71,-158.66
+2020-06-17,Man City,Arsenal,3,0,H,1723.49,1580.86,142.63
+2020-06-19,Norwich,Southampton,0,3,A,1395.32,1466.77,-71.45
+2020-06-19,Tottenham,Man United,1,1,D,1561.8,1608.02,-46.22
+2020-06-20,Watford,Leicester,1,1,D,1467.55,1586.26,-118.71
+2020-06-20,Brighton,Arsenal,2,1,H,1429.9,1572.99,-143.09
+2020-06-20,West Ham,Wolves,0,2,A,1454.06,1584.19,-130.13
+2020-06-20,Bournemouth,Crystal Palace,0,2,A,1415.29,1524.11,-108.82
+2020-06-21,Newcastle,Sheffield United,3,0,H,1494.25,1555.07,-60.82
+2020-06-21,Aston Villa,Chelsea,1,2,A,1401.68,1589.97,-188.29
+2020-06-21,Everton,Liverpool,0,0,D,1525.72,1835.23,-309.51
+2020-06-22,Man City,Burnley,5,0,H,1731.36,1511.0,220.36
+2020-06-23,Leicester,Brighton,0,0,D,1584.72,1446.34,138.38
+2020-06-23,Tottenham,West Ham,2,0,H,1561.26,1441.44,119.82
+2020-06-24,Man United,Sheffield United,3,0,H,1608.56,1538.35,70.21
+2020-06-24,Newcastle,Aston Villa,1,1,D,1510.98,1392.8,118.18
+2020-06-24,Norwich,Everton,0,1,A,1378.7,1531.79,-153.09
+2020-06-24,Wolves,Bournemouth,1,0,H,1596.82,1401.74,195.08
+2020-06-24,Liverpool,Crystal Palace,4,0,H,1829.16,1537.66,291.5
+2020-06-25,Burnley,Watford,1,0,H,1504.85,1469.08,35.77
+2020-06-25,Southampton,Arsenal,0,2,A,1483.39,1556.55,-73.16
+2020-06-25,Chelsea,Man City,2,1,H,1598.84,1737.51,-138.67
+2020-06-27,Aston Villa,Wolves,0,1,A,1397.64,1601.74,-204.1
+2020-06-28,Watford,Southampton,1,3,A,1459.42,1468.26,-8.84
+2020-06-29,Crystal Palace,Burnley,0,1,A,1533.55,1514.52,19.03
+2020-06-30,Brighton,Man United,0,3,A,1451.61,1619.22,-167.61
+2020-07-01,Arsenal,Norwich,4,0,H,1571.68,1368.58,203.1
+2020-07-01,Bournemouth,Newcastle,1,4,A,1396.81,1506.15,-109.34
+2020-07-01,Everton,Leicester,2,1,H,1541.91,1579.46,-37.55
+2020-07-01,West Ham,Chelsea,3,2,H,1433.49,1615.12,-181.63
+2020-07-02,Sheffield United,Tottenham,3,1,H,1527.69,1569.21,-41.52
+2020-07-02,Man City,Liverpool,4,0,H,1721.23,1833.27,-112.04
+2020-07-04,Norwich,Brighton,0,1,A,1362.22,1439.54,-77.32
+2020-07-04,Leicester,Crystal Palace,3,0,H,1567.05,1516.89,50.16
+2020-07-04,Man United,Bournemouth,5,2,H,1631.29,1382.03,249.26
+2020-07-04,Wolves,Arsenal,0,2,A,1610.09,1578.03,32.06
+2020-07-04,Chelsea,Watford,3,0,H,1597.3,1441.44,155.86
+2020-07-05,Burnley,Sheffield United,1,1,D,1531.18,1542.14,-10.96
+2020-07-05,Newcastle,West Ham,2,2,D,1520.93,1451.31,69.62
+2020-07-05,Liverpool,Aston Villa,2,0,H,1812.8,1389.29,423.51
+2020-07-05,Southampton,Man City,1,0,H,1486.24,1741.7,-255.46
+2020-07-06,Tottenham,Everton,1,0,H,1554.76,1554.31,0.45
+2020-07-07,Crystal Palace,Chelsea,2,3,A,1505.38,1604.72,-99.34
+2020-07-07,Watford,Norwich,2,1,H,1434.02,1349.24,84.78
+2020-07-07,Arsenal,Leicester,1,1,D,1597.74,1578.57,19.17
+2020-07-08,Man City,Newcastle,5,0,H,1721.52,1517.24,204.28
+2020-07-08,Sheffield United,Wolves,1,0,H,1543.68,1590.37,-46.69
+2020-07-08,West Ham,Burnley,0,1,A,1455.01,1529.64,-74.63
+2020-07-08,Brighton,Liverpool,1,3,A,1452.53,1814.55,-362.02
+2020-07-09,Bournemouth,Tottenham,0,0,D,1377.26,1565.72,-188.46
+2020-07-09,Everton,Southampton,1,1,D,1543.36,1506.42,36.94
+2020-07-09,Aston Villa,Man United,0,3,A,1387.53,1636.06,-248.53
+2020-07-11,Norwich,West Ham,0,4,A,1341.24,1441.91,-100.67
+2020-07-11,Watford,Newcastle,2,1,H,1442.02,1510.6,-68.58
+2020-07-11,Liverpool,Burnley,1,1,D,1819.3,1542.73,276.57
+2020-07-11,Sheffield United,Chelsea,3,0,H,1556.44,1616.85,-60.41
+2020-07-11,Brighton,Man City,0,5,A,1447.78,1728.15,-280.37
+2020-07-12,Wolves,Everton,3,0,H,1577.62,1540.5,37.12
+2020-07-12,Aston Villa,Crystal Palace,2,0,H,1378.8,1493.24,-114.44
+2020-07-12,Tottenham,Arsenal,2,1,H,1562.31,1595.37,-33.06
+2020-07-12,Bournemouth,Leicester,4,1,H,1380.68,1580.95,-200.27
+2020-07-13,Man United,Southampton,2,2,D,1644.79,1509.28,135.51
+2020-07-14,Chelsea,Norwich,1,0,H,1600.15,1325.04,275.11
+2020-07-15,Burnley,Wolves,1,1,D,1550.27,1589.71,-39.44
+2020-07-15,Man City,Bournemouth,2,1,H,1736.67,1403.88,332.79
+2020-07-15,Newcastle,Tottenham,1,3,A,1496.99,1574.54,-77.55
+2020-07-15,Arsenal,Liverpool,2,1,H,1583.13,1811.76,-228.63
+2020-07-16,Everton,Aston Villa,1,1,D,1528.41,1396.48,131.93
+2020-07-16,Leicester,Sheffield United,2,0,H,1557.74,1573.15,-15.41
+2020-07-16,Crystal Palace,Man United,0,2,A,1475.56,1639.59,-164.03
+2020-07-16,Southampton,Brighton,1,1,D,1514.48,1439.27,75.21
+2020-07-17,West Ham,Watford,3,1,H,1458.11,1455.62,2.49
+2020-07-18,Norwich,Burnley,0,2,A,1321.71,1549.54,-227.83
+2020-07-19,Bournemouth,Southampton,0,2,A,1401.41,1510.65,-109.24
+2020-07-19,Tottenham,Leicester,3,0,H,1589.47,1571.03,18.44
+2020-07-20,Brighton,Newcastle,0,0,D,1443.1,1482.06,-38.96
+2020-07-20,Sheffield United,Everton,0,1,A,1559.85,1523.28,36.57
+2020-07-20,Wolves,Crystal Palace,2,0,H,1590.45,1464.36,126.09
+2020-07-21,Watford,Man City,0,4,A,1443.1,1739.14,-296.04
+2020-07-21,Aston Villa,Arsenal,1,0,H,1401.61,1602.51,-200.9
+2020-07-22,Man United,West Ham,1,1,D,1650.78,1470.63,180.15
+2020-07-22,Liverpool,Chelsea,5,3,H,1792.38,1603.48,188.9
+2020-07-26,Arsenal,Watford,3,2,H,1584.03,1435.55,148.48
+2020-07-26,Burnley,Brighton,1,2,A,1558.26,1442.35,115.91
+2020-07-26,Chelsea,Wolves,2,0,H,1597.65,1598.18,-0.53
+2020-07-26,Crystal Palace,Tottenham,1,1,D,1456.62,1602.41,-145.79
+2020-07-26,Everton,Bournemouth,1,3,A,1540.57,1387.88,152.69
+2020-07-26,Leicester,Man United,0,2,A,1558.09,1644.7,-86.61
+2020-07-26,Man City,Norwich,5,0,H,1746.69,1312.99,433.7
+2020-07-26,Newcastle,Liverpool,1,3,A,1482.81,1798.21,-315.4
+2020-07-26,Southampton,Sheffield United,3,1,H,1524.18,1542.55,-18.37
+2020-07-26,West Ham,Aston Villa,1,1,D,1476.71,1420.09,56.62

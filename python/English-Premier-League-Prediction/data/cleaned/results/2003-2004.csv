@@ -1,0 +1,381 @@
+Date,HomeTeam,AwayTeam,FTHG,FTAG,FTR,HomeElo,AwayElo,Elo_diff
+2003-08-16,Arsenal,Everton,2,1,H,1658.15,1523.88,134.27
+2003-08-16,Birmingham,Tottenham,1,0,H,1508.2,1474.5,33.7
+2003-08-16,Blackburn,Wolves,5,1,H,1573.66,1500.0,73.66
+2003-08-16,Fulham,Middlesbrough,3,2,H,1500.45,1488.82,11.63
+2003-08-16,Leicester,Southampton,2,2,D,1437.22,1514.83,-77.61
+2003-08-16,Man United,Bolton,4,0,H,1693.99,1502.71,191.28
+2003-08-16,Portsmouth,Aston Villa,2,1,H,1500.0,1489.49,10.51
+2003-08-17,Charlton,Man City,0,3,A,1484.78,1493.28,-8.5
+2003-08-17,Leeds,Newcastle,2,2,D,1519.11,1589.55,-70.44
+2003-08-17,Liverpool,Chelsea,1,2,A,1591.09,1589.59,1.5
+2003-08-23,Bolton,Blackburn,2,2,D,1495.99,1584.86,-88.87
+2003-08-23,Chelsea,Leicester,2,1,H,1605.61,1437.58,168.03
+2003-08-23,Everton,Fulham,3,1,H,1517.39,1510.99,6.4
+2003-08-23,Man City,Portsmouth,1,1,D,1512.94,1510.58,2.36
+2003-08-23,Newcastle,Man United,1,2,A,1589.39,1700.71,-111.32
+2003-08-23,Southampton,Birmingham,0,0,D,1514.46,1517.94,-3.48
+2003-08-23,Tottenham,Leeds,2,1,H,1464.76,1519.27,-54.51
+2003-08-23,Wolves,Charlton,0,4,A,1488.8,1465.12,23.68
+2003-08-24,Aston Villa,Liverpool,0,0,D,1478.9,1575.08,-96.18
+2003-08-24,Middlesbrough,Arsenal,0,4,A,1478.28,1664.64,-186.36
+2003-08-25,Blackburn,Man City,2,3,A,1584.18,1511.03,73.15
+2003-08-26,Charlton,Everton,2,2,D,1487.67,1529.74,-42.07
+2003-08-26,Leeds,Southampton,0,0,D,1506.21,1512.71,-6.5
+2003-08-26,Leicester,Middlesbrough,0,0,D,1432.0,1466.29,-34.29
+2003-08-26,Portsmouth,Bolton,4,0,H,1512.5,1496.67,15.83
+2003-08-27,Arsenal,Aston Villa,2,0,H,1676.63,1479.8,196.83
+2003-08-27,Liverpool,Tottenham,0,0,D,1574.18,1477.82,96.36
+2003-08-27,Man United,Wolves,1,0,H,1712.39,1466.24,246.15
+2003-08-30,Aston Villa,Leicester,3,1,H,1474.18,1431.12,43.06
+2003-08-30,Bolton,Charlton,0,0,D,1482.75,1487.02,-4.27
+2003-08-30,Chelsea,Blackburn,2,2,D,1611.19,1565.62,45.57
+2003-08-30,Everton,Liverpool,0,3,A,1530.4,1569.84,-39.44
+2003-08-30,Middlesbrough,Leeds,2,3,A,1467.17,1504.54,-37.37
+2003-08-30,Newcastle,Birmingham,0,1,A,1577.71,1519.69,58.02
+2003-08-30,Tottenham,Fulham,0,3,A,1482.16,1498.64,-16.48
+2003-08-30,Wolves,Portsmouth,0,0,D,1462.39,1526.42,-64.03
+2003-08-31,Man City,Arsenal,1,2,A,1529.58,1682.25,-152.67
+2003-08-31,Southampton,Man United,1,0,H,1514.38,1716.24,-201.86
+2003-09-13,Arsenal,Portsmouth,1,1,D,1692.39,1526.45,165.94
+2003-09-13,Blackburn,Liverpool,1,3,A,1568.7,1588.02,-19.32
+2003-09-13,Bolton,Middlesbrough,2,0,H,1481.02,1452.64,28.38
+2003-09-13,Charlton,Man United,0,2,A,1488.75,1697.72,-208.97
+2003-09-13,Chelsea,Tottenham,4,2,H,1608.11,1462.87,145.24
+2003-09-13,Everton,Newcastle,2,2,D,1512.23,1559.67,-47.44
+2003-09-13,Southampton,Wolves,2,0,H,1532.89,1462.36,70.53
+2003-09-14,Birmingham,Fulham,2,2,D,1537.74,1517.92,19.82
+2003-09-14,Man City,Aston Villa,4,1,H,1519.45,1485.0,34.45
+2003-09-15,Leicester,Leeds,4,0,H,1420.29,1519.07,-98.78
+2003-09-20,Aston Villa,Charlton,2,1,H,1472.79,1479.33,-6.54
+2003-09-20,Fulham,Man City,2,2,D,1520.31,1531.66,-11.35
+2003-09-20,Leeds,Birmingham,0,2,A,1499.28,1535.34,-36.06
+2003-09-20,Liverpool,Leicester,2,1,H,1605.54,1440.09,165.45
+2003-09-20,Newcastle,Bolton,0,0,D,1560.17,1492.45,67.72
+2003-09-20,Portsmouth,Blackburn,1,2,A,1532.26,1551.18,-18.92
+2003-09-20,Tottenham,Southampton,1,3,A,1455.76,1542.63,-86.87
+2003-09-20,Wolves,Chelsea,0,5,A,1452.62,1615.22,-162.6
+2003-09-21,Man United,Arsenal,0,0,D,1707.14,1686.57,20.57
+2003-09-21,Middlesbrough,Everton,1,0,H,1441.21,1511.72,-70.51
+2003-09-26,Arsenal,Newcastle,3,2,H,1688.99,1556.53,132.46
+2003-09-27,Birmingham,Portsmouth,2,0,H,1552.12,1517.02,35.1
+2003-09-27,Bolton,Wolves,1,1,D,1496.09,1438.86,57.23
+2003-09-27,Chelsea,Aston Villa,1,0,H,1628.99,1484.01,144.98
+2003-09-27,Leicester,Man United,1,4,A,1434.44,1704.73,-270.29
+2003-09-27,Southampton,Middlesbrough,0,1,A,1557.15,1454.89,102.26
+2003-09-28,Blackburn,Fulham,0,2,A,1566.43,1518.78,47.65
+2003-09-28,Charlton,Liverpool,3,2,H,1468.11,1611.19,-143.08
+2003-09-28,Everton,Leeds,4,0,H,1498.04,1482.5,15.54
+2003-09-28,Man City,Tottenham,0,0,D,1533.19,1441.24,91.95
+2003-10-04,Fulham,Leicester,2,0,H,1539.13,1426.49,112.64
+2003-10-04,Leeds,Blackburn,2,1,H,1468.56,1546.08,-77.52
+2003-10-04,Liverpool,Arsenal,1,2,A,1594.74,1695.53,-100.79
+2003-10-04,Man United,Birmingham,3,0,H,1712.68,1563.27,149.41
+2003-10-04,Newcastle,Southampton,1,0,H,1549.98,1537.66,12.32
+2003-10-04,Portsmouth,Charlton,1,2,A,1505.87,1484.55,21.32
+2003-10-04,Tottenham,Everton,3,0,H,1445.47,1511.98,-66.51
+2003-10-04,Wolves,Man City,1,0,H,1442.24,1528.96,-86.72
+2003-10-05,Aston Villa,Bolton,1,1,D,1477.82,1492.71,-14.89
+2003-10-05,Middlesbrough,Chelsea,1,2,A,1474.38,1635.19,-160.81
+2003-10-14,Birmingham,Chelsea,0,0,D,1555.64,1645.03,-89.39
+2003-10-18,Arsenal,Chelsea,2,1,H,1707.61,1644.33,63.28
+2003-10-18,Fulham,Wolves,0,0,D,1547.32,1456.54,90.78
+2003-10-18,Leeds,Man United,0,1,A,1482.51,1720.31,-237.8
+2003-10-18,Man City,Bolton,6,2,H,1514.65,1494.14,20.51
+2003-10-18,Middlesbrough,Newcastle,0,1,A,1464.54,1560.5,-95.96
+2003-10-18,Portsmouth,Liverpool,1,0,H,1489.13,1582.66,-93.53
+2003-10-19,Birmingham,Aston Villa,0,0,D,1556.34,1476.38,79.96
+2003-10-19,Everton,Southampton,0,0,D,1494.97,1527.14,-32.17
+2003-10-19,Leicester,Tottenham,1,2,A,1418.29,1462.48,-44.19
+2003-10-20,Blackburn,Charlton,0,1,A,1532.13,1501.29,30.84
+2003-10-21,Fulham,Newcastle,2,3,A,1543.12,1572.77,-29.65
+2003-10-25,Aston Villa,Everton,0,0,D,1480.33,1494.03,-13.7
+2003-10-25,Bolton,Birmingham,0,1,A,1480.45,1552.39,-71.94
+2003-10-25,Chelsea,Man City,1,0,H,1635.62,1528.34,107.28
+2003-10-25,Liverpool,Leeds,3,1,H,1568.09,1475.24,92.85
+2003-10-25,Man United,Fulham,1,3,A,1727.58,1528.29,199.29
+2003-10-25,Newcastle,Portsmouth,3,0,H,1587.6,1503.7,83.9
+2003-10-25,Southampton,Blackburn,2,0,H,1528.08,1515.04,13.04
+2003-10-25,Wolves,Leicester,4,3,H,1460.75,1404.02,56.73
+2003-10-26,Charlton,Arsenal,1,1,D,1518.38,1716.32,-197.94
+2003-10-26,Tottenham,Middlesbrough,0,0,D,1476.75,1452.27,24.48
+2003-11-01,Everton,Chelsea,0,1,A,1495.5,1642.91,-147.41
+2003-11-01,Leeds,Arsenal,1,4,A,1466.34,1712.67,-246.33
+2003-11-01,Man United,Portsmouth,3,0,H,1702.15,1493.61,208.54
+2003-11-01,Middlesbrough,Wolves,2,0,H,1454.79,1469.68,-14.89
+2003-11-01,Newcastle,Aston Villa,1,1,D,1597.69,1478.86,118.83
+2003-11-01,Southampton,Man City,0,2,A,1540.15,1521.06,19.09
+2003-11-01,Tottenham,Bolton,0,1,A,1474.23,1467.25,6.98
+2003-11-02,Fulham,Liverpool,1,2,A,1553.72,1576.99,-23.27
+2003-11-02,Leicester,Blackburn,2,0,H,1395.09,1502.97,-107.88
+2003-11-03,Birmingham,Charlton,1,2,A,1565.59,1522.03,43.56
+2003-11-08,Arsenal,Tottenham,2,1,H,1721.49,1458.01,263.48
+2003-11-08,Aston Villa,Middlesbrough,0,2,A,1483.71,1468.06,15.65
+2003-11-08,Bolton,Southampton,0,0,D,1483.47,1520.98,-37.51
+2003-11-08,Charlton,Fulham,3,1,H,1539.57,1538.64,0.93
+2003-11-08,Portsmouth,Leeds,6,1,H,1487.8,1457.52,30.28
+2003-11-08,Wolves,Birmingham,1,1,D,1456.41,1548.05,-91.64
+2003-11-09,Chelsea,Newcastle,5,0,H,1653.24,1592.84,60.4
+2003-11-09,Liverpool,Man United,1,2,A,1592.07,1707.96,-115.89
+2003-11-09,Man City,Leicester,0,3,A,1540.23,1412.49,127.74
+2003-11-10,Blackburn,Everton,2,1,H,1485.57,1485.17,0.4
+2003-11-22,Birmingham,Arsenal,0,3,A,1547.28,1725.02,-177.74
+2003-11-22,Everton,Wolves,2,0,H,1474.21,1457.17,17.04
+2003-11-22,Leeds,Bolton,0,2,A,1443.63,1482.68,-39.05
+2003-11-22,Leicester,Charlton,1,1,D,1437.95,1552.16,-114.21
+2003-11-22,Man United,Blackburn,2,1,H,1719.47,1496.53,222.94
+2003-11-22,Middlesbrough,Liverpool,0,0,D,1487.09,1580.56,-93.47
+2003-11-22,Newcastle,Man City,3,0,H,1580.44,1514.76,65.68
+2003-11-22,Southampton,Chelsea,0,1,A,1521.77,1665.64,-143.87
+2003-11-23,Tottenham,Aston Villa,2,1,H,1454.48,1464.69,-10.21
+2003-11-24,Fulham,Portsmouth,2,0,H,1526.06,1501.69,24.37
+2003-11-29,Aston Villa,Southampton,1,0,H,1453.33,1511.31,-57.98
+2003-11-29,Blackburn,Tottenham,1,0,H,1492.22,1465.84,26.38
+2003-11-29,Bolton,Everton,2,0,H,1499.33,1486.11,13.22
+2003-11-29,Charlton,Leeds,0,1,A,1550.76,1426.99,123.77
+2003-11-29,Portsmouth,Leicester,0,2,A,1490.09,1439.36,50.73
+2003-11-29,Wolves,Newcastle,1,1,D,1445.27,1591.29,-146.02
+2003-11-30,Arsenal,Fulham,0,0,D,1736.64,1537.65,198.99
+2003-11-30,Chelsea,Man United,1,0,H,1676.1,1723.78,-47.68
+2003-11-30,Liverpool,Birmingham,3,1,H,1579.74,1535.66,44.08
+2003-11-30,Man City,Middlesbrough,0,1,A,1503.92,1487.91,16.01
+2003-12-06,Birmingham,Blackburn,0,4,A,1524.88,1502.23,22.65
+2003-12-06,Fulham,Bolton,2,1,H,1544.06,1511.39,32.67
+2003-12-06,Leeds,Chelsea,1,1,D,1447.12,1688.89,-241.77
+2003-12-06,Leicester,Arsenal,1,1,D,1459.83,1730.23,-270.4
+2003-12-06,Man United,Aston Villa,4,0,H,1710.98,1466.52,244.46
+2003-12-06,Middlesbrough,Portsmouth,0,0,D,1504.46,1469.62,34.84
+2003-12-06,Newcastle,Liverpool,1,1,D,1589.0,1590.53,-1.53
+2003-12-06,Tottenham,Wolves,5,2,H,1455.84,1447.56,8.28
+2003-12-07,Everton,Man City,0,0,D,1474.05,1487.37,-13.32
+2003-12-07,Southampton,Charlton,3,2,H,1498.12,1530.62,-32.5
+2003-12-13,Chelsea,Bolton,1,2,A,1684.2,1501.61,182.59
+2003-12-13,Leicester,Birmingham,0,2,A,1465.14,1502.37,-37.23
+2003-12-13,Liverpool,Southampton,1,2,A,1592.33,1510.33,82.0
+2003-12-13,Man United,Man City,3,1,H,1716.19,1488.84,227.35
+2003-12-13,Middlesbrough,Charlton,0,0,D,1501.66,1518.41,-16.75
+2003-12-13,Newcastle,Tottenham,4,0,H,1587.19,1469.25,117.94
+2003-12-13,Portsmouth,Everton,1,2,A,1472.42,1472.57,-0.15
+2003-12-14,Arsenal,Blackburn,1,0,H,1724.93,1524.73,200.2
+2003-12-14,Aston Villa,Wolves,3,2,H,1461.32,1434.15,27.17
+2003-12-14,Leeds,Fulham,3,2,H,1451.81,1553.84,-102.03
+2003-12-20,Blackburn,Aston Villa,0,2,A,1519.92,1471.29,48.63
+2003-12-20,Bolton,Arsenal,1,1,D,1523.32,1729.73,-206.41
+2003-12-20,Charlton,Newcastle,0,0,D,1519.79,1596.53,-76.74
+2003-12-20,Everton,Leicester,3,2,H,1488.52,1448.41,40.11
+2003-12-20,Fulham,Chelsea,0,1,A,1538.94,1662.49,-123.55
+2003-12-21,Southampton,Portsmouth,3,0,H,1529.17,1456.47,72.7
+2003-12-21,Tottenham,Man United,1,2,A,1459.91,1721.04,-261.13
+2003-12-22,Man City,Leeds,1,1,D,1483.99,1466.71,17.28
+2003-12-26,Arsenal,Wolves,3,0,H,1725.87,1424.17,301.7
+2003-12-26,Birmingham,Man City,2,1,H,1519.1,1481.66,37.44
+2003-12-26,Blackburn,Middlesbrough,2,2,D,1499.54,1500.28,-0.74
+2003-12-26,Charlton,Chelsea,4,2,H,1520.13,1673.71,-153.58
+2003-12-26,Fulham,Southampton,2,0,H,1527.72,1539.72,-12.0
+2003-12-26,Leeds,Aston Villa,0,0,D,1469.03,1491.68,-22.65
+2003-12-26,Leicester,Newcastle,1,1,D,1438.9,1596.19,-157.29
+2003-12-26,Liverpool,Bolton,3,1,H,1573.49,1527.18,46.31
+2003-12-26,Man United,Everton,3,2,H,1727.62,1498.03,229.59
+2003-12-26,Portsmouth,Tottenham,2,0,H,1445.92,1453.33,-7.41
+2003-12-28,Aston Villa,Fulham,3,0,H,1492.89,1540.87,-47.98
+2003-12-28,Bolton,Leicester,2,2,D,1516.49,1441.49,75.0
+2003-12-28,Chelsea,Portsmouth,3,0,H,1654.35,1458.87,195.48
+2003-12-28,Everton,Birmingham,1,0,H,1493.86,1528.71,-34.85
+2003-12-28,Man City,Liverpool,2,2,D,1472.05,1584.18,-112.13
+2003-12-28,Middlesbrough,Man United,0,1,A,1502.11,1731.8,-229.69
+2003-12-28,Newcastle,Blackburn,0,1,A,1593.6,1497.71,95.89
+2003-12-28,Tottenham,Charlton,0,1,A,1440.39,1539.48,-99.09
+2003-12-28,Wolves,Leeds,3,1,H,1420.51,1467.82,-47.31
+2003-12-29,Southampton,Arsenal,0,1,A,1526.58,1729.53,-202.95
+2004-01-06,Aston Villa,Portsmouth,2,1,H,1509.0,1452.69,56.31
+2004-01-07,Bolton,Man United,1,2,A,1512.67,1739.32,-226.65
+2004-01-07,Chelsea,Liverpool,0,1,A,1660.53,1582.83,77.7
+2004-01-07,Everton,Arsenal,1,1,D,1506.16,1737.91,-231.75
+2004-01-07,Man City,Charlton,1,1,D,1473.4,1551.63,-78.23
+2004-01-07,Middlesbrough,Fulham,2,1,H,1494.59,1524.77,-30.18
+2004-01-07,Newcastle,Leeds,1,0,H,1574.3,1453.12,121.18
+2004-01-07,Southampton,Leicester,0,0,D,1518.19,1445.32,72.87
+2004-01-07,Tottenham,Birmingham,4,1,H,1428.24,1516.41,-88.17
+2004-01-07,Wolves,Blackburn,2,2,D,1435.22,1517.0,-81.78
+2004-01-10,Arsenal,Middlesbrough,4,1,H,1733.45,1506.71,226.74
+2004-01-10,Birmingham,Southampton,2,1,H,1498.35,1514.42,-16.07
+2004-01-10,Blackburn,Bolton,3,4,A,1516.52,1505.05,11.47
+2004-01-10,Charlton,Wolves,2,0,H,1551.25,1435.7,115.55
+2004-01-10,Fulham,Everton,2,1,H,1512.65,1510.62,2.03
+2004-01-10,Leeds,Tottenham,0,1,A,1446.25,1446.3,-0.05
+2004-01-10,Liverpool,Aston Villa,1,0,H,1601.54,1517.94,83.6
+2004-01-10,Portsmouth,Man City,4,2,H,1443.74,1473.78,-30.04
+2004-01-11,Leicester,Chelsea,0,4,A,1449.09,1641.82,-192.73
+2004-01-11,Man United,Newcastle,0,0,D,1746.93,1581.17,165.76
+2004-01-17,Bolton,Portsmouth,1,0,H,1521.43,1457.68,63.75
+2004-01-17,Everton,Charlton,0,1,A,1499.72,1559.35,-59.63
+2004-01-17,Man City,Blackburn,1,1,D,1459.84,1500.13,-40.29
+2004-01-17,Middlesbrough,Leicester,3,3,D,1501.38,1437.39,63.99
+2004-01-17,Southampton,Leeds,2,1,H,1502.84,1430.29,72.55
+2004-01-17,Tottenham,Liverpool,2,1,H,1462.25,1609.57,-147.32
+2004-01-17,Wolves,Man United,1,0,H,1427.61,1741.12,-313.51
+2004-01-18,Aston Villa,Arsenal,0,2,A,1509.91,1738.78,-228.87
+2004-01-18,Chelsea,Birmingham,0,0,D,1653.52,1509.93,143.59
+2004-01-19,Newcastle,Fulham,3,1,H,1586.99,1523.55,63.44
+2004-01-21,Wolves,Liverpool,1,1,D,1449.34,1592.97,-143.63
+2004-01-31,Birmingham,Newcastle,1,1,D,1515.3,1597.0,-81.7
+2004-01-31,Charlton,Bolton,1,2,A,1573.02,1530.12,42.9
+2004-01-31,Fulham,Tottenham,2,1,H,1513.53,1478.85,34.68
+2004-01-31,Leeds,Middlesbrough,0,3,A,1421.9,1497.83,-75.93
+2004-01-31,Leicester,Aston Villa,0,5,A,1440.95,1501.22,-60.27
+2004-01-31,Liverpool,Everton,0,0,D,1590.75,1486.05,104.7
+2004-01-31,Man United,Southampton,3,2,H,1719.39,1511.24,208.15
+2004-01-31,Portsmouth,Wolves,0,0,D,1448.99,1451.56,-2.57
+2004-02-01,Arsenal,Man City,2,1,H,1747.46,1459.13,288.33
+2004-02-01,Blackburn,Chelsea,2,3,A,1500.84,1648.15,-147.31
+2004-02-07,Aston Villa,Leeds,2,0,H,1520.44,1405.5,114.94
+2004-02-07,Bolton,Liverpool,2,2,D,1547.64,1586.22,-38.58
+2004-02-07,Everton,Man United,3,4,A,1490.58,1724.02,-233.44
+2004-02-07,Middlesbrough,Blackburn,0,1,A,1514.23,1490.51,23.72
+2004-02-07,Newcastle,Leicester,3,1,H,1596.52,1421.73,174.79
+2004-02-07,Southampton,Fulham,0,0,D,1506.61,1523.24,-16.63
+2004-02-07,Tottenham,Portsmouth,4,3,H,1469.14,1447.21,21.93
+2004-02-07,Wolves,Arsenal,1,3,A,1453.34,1750.57,-297.23
+2004-02-08,Chelsea,Charlton,1,0,H,1658.48,1555.5,102.98
+2004-02-08,Man City,Birmingham,0,0,D,1456.02,1515.78,-59.76
+2004-02-10,Arsenal,Southampton,2,0,H,1757.02,1505.22,251.8
+2004-02-10,Leeds,Wolves,4,1,H,1397.38,1446.9,-49.52
+2004-02-10,Leicester,Bolton,1,1,D,1415.5,1546.88,-131.38
+2004-02-11,Birmingham,Everton,3,0,H,1515.93,1483.17,32.76
+2004-02-11,Blackburn,Newcastle,1,1,D,1507.34,1602.75,-95.41
+2004-02-11,Charlton,Tottenham,2,4,A,1548.09,1479.31,68.78
+2004-02-11,Fulham,Aston Villa,1,2,A,1524.62,1528.56,-3.94
+2004-02-11,Liverpool,Man City,2,1,H,1586.98,1455.87,131.11
+2004-02-11,Man United,Middlesbrough,2,3,A,1731.42,1497.4,234.02
+2004-02-11,Portsmouth,Chelsea,0,2,A,1437.04,1665.9,-228.86
+2004-02-21,Bolton,Man City,1,3,A,1545.0,1449.29,95.71
+2004-02-21,Charlton,Blackburn,3,2,H,1526.9,1508.21,18.69
+2004-02-21,Chelsea,Arsenal,1,2,A,1674.58,1761.33,-86.75
+2004-02-21,Man United,Leeds,1,1,D,1708.58,1413.56,295.02
+2004-02-21,Newcastle,Middlesbrough,2,1,H,1601.87,1520.25,81.62
+2004-02-21,Southampton,Everton,3,3,D,1500.92,1470.88,30.04
+2004-02-21,Wolves,Fulham,2,1,H,1430.72,1508.81,-78.09
+2004-02-22,Aston Villa,Birmingham,2,2,D,1544.37,1528.22,16.15
+2004-02-22,Tottenham,Leicester,4,4,D,1500.49,1417.39,83.1
+2004-02-28,Arsenal,Charlton,2,1,H,1773.95,1537.19,236.76
+2004-02-28,Blackburn,Southampton,1,1,D,1497.93,1498.25,-0.32
+2004-02-28,Everton,Aston Villa,2,0,H,1473.55,1542.07,-68.52
+2004-02-28,Fulham,Man United,1,1,D,1494.84,1700.81,-205.97
+2004-02-28,Leicester,Wolves,0,0,D,1421.41,1444.69,-23.28
+2004-02-28,Man City,Chelsea,0,1,A,1471.47,1661.96,-190.49
+2004-02-29,Leeds,Liverpool,2,2,D,1421.32,1593.56,-172.24
+2004-02-29,Portsmouth,Newcastle,1,1,D,1428.36,1609.97,-181.61
+2004-03-03,Birmingham,Middlesbrough,3,1,H,1530.52,1512.15,18.37
+2004-03-06,Birmingham,Bolton,2,0,H,1542.36,1522.81,19.55
+2004-03-09,Middlesbrough,Tottenham,1,0,H,1500.3,1496.47,3.83
+2004-03-13,Birmingham,Leicester,0,1,A,1554.16,1420.22,133.94
+2004-03-13,Blackburn,Arsenal,0,2,A,1496.09,1777.98,-281.89
+2004-03-13,Bolton,Chelsea,0,2,A,1511.01,1670.76,-159.75
+2004-03-13,Charlton,Middlesbrough,1,0,H,1533.16,1511.14,22.02
+2004-03-13,Everton,Portsmouth,1,0,H,1489.2,1431.6,57.6
+2004-03-13,Fulham,Leeds,2,0,H,1498.69,1424.31,74.38
+2004-03-14,Man City,Man United,4,1,H,1462.67,1696.97,-234.3
+2004-03-14,Southampton,Liverpool,2,0,H,1500.09,1590.57,-90.48
+2004-03-14,Tottenham,Newcastle,1,0,H,1485.63,1606.73,-121.1
+2004-03-14,Wolves,Aston Villa,0,4,A,1445.89,1526.42,-80.53
+2004-03-17,Liverpool,Portsmouth,3,0,H,1573.94,1422.69,151.25
+2004-03-20,Arsenal,Bolton,2,1,H,1784.89,1499.64,285.25
+2004-03-20,Aston Villa,Blackburn,0,2,A,1543.66,1489.18,54.48
+2004-03-20,Chelsea,Fulham,2,1,H,1682.13,1508.28,173.85
+2004-03-20,Leicester,Everton,1,1,D,1440.65,1498.1,-57.45
+2004-03-20,Liverpool,Wolves,1,0,H,1581.51,1428.65,152.86
+2004-03-20,Man United,Tottenham,3,0,H,1672.38,1501.26,171.12
+2004-03-20,Middlesbrough,Birmingham,5,3,H,1500.97,1533.73,-32.76
+2004-03-20,Newcastle,Charlton,3,1,H,1591.11,1543.32,47.79
+2004-03-21,Portsmouth,Southampton,1,0,H,1415.12,1516.72,-101.6
+2004-03-22,Leeds,Man City,2,1,H,1414.72,1487.26,-72.54
+2004-03-27,Birmingham,Leeds,4,1,H,1519.67,1428.48,91.19
+2004-03-27,Blackburn,Portsmouth,1,2,A,1509.8,1430.0,79.8
+2004-03-27,Charlton,Aston Villa,1,2,A,1532.69,1523.04,9.65
+2004-03-27,Chelsea,Wolves,5,2,H,1687.57,1422.67,264.9
+2004-03-27,Everton,Middlesbrough,1,1,D,1498.32,1515.03,-16.71
+2004-03-27,Man City,Fulham,0,0,D,1473.5,1502.85,-29.35
+2004-03-27,Southampton,Tottenham,1,0,H,1501.84,1494.34,7.5
+2004-03-28,Arsenal,Man United,1,1,D,1788.06,1679.3,108.76
+2004-03-28,Bolton,Newcastle,1,0,H,1496.48,1601.75,-105.27
+2004-03-28,Leicester,Liverpool,0,0,D,1440.43,1587.49,-147.06
+2004-04-03,Fulham,Birmingham,0,0,D,1503.87,1529.46,-25.59
+2004-04-03,Middlesbrough,Bolton,2,0,H,1516.41,1511.5,4.91
+2004-04-03,Newcastle,Everton,4,2,H,1586.73,1496.94,89.79
+2004-04-03,Tottenham,Chelsea,0,1,A,1483.64,1691.98,-208.34
+2004-04-03,Wolves,Southampton,1,4,A,1418.26,1512.53,-94.27
+2004-04-04,Aston Villa,Man City,1,1,D,1539.36,1472.48,66.88
+2004-04-04,Liverpool,Blackburn,4,0,H,1585.17,1491.03,94.14
+2004-04-05,Leeds,Leicester,3,2,H,1418.69,1442.75,-24.06
+2004-04-09,Arsenal,Liverpool,4,2,H,1783.43,1595.48,187.95
+2004-04-09,Everton,Tottenham,3,1,H,1487.92,1475.43,12.49
+2004-04-10,Birmingham,Man United,1,2,A,1530.59,1683.92,-153.33
+2004-04-10,Blackburn,Leeds,1,2,A,1480.71,1430.57,50.14
+2004-04-10,Bolton,Aston Villa,2,2,D,1499.08,1535.73,-36.65
+2004-04-10,Charlton,Portsmouth,1,1,D,1516.37,1448.78,67.59
+2004-04-10,Chelsea,Middlesbrough,0,0,D,1700.18,1528.83,171.35
+2004-04-10,Leicester,Fulham,0,2,A,1430.86,1502.74,-71.88
+2004-04-10,Man City,Wolves,3,3,D,1476.1,1402.75,73.35
+2004-04-11,Newcastle,Arsenal,0,0,D,1595.74,1789.29,-193.55
+2004-04-12,Aston Villa,Chelsea,3,2,H,1536.55,1694.27,-157.72
+2004-04-12,Fulham,Blackburn,3,4,A,1517.92,1462.94,54.98
+2004-04-12,Liverpool,Charlton,0,1,A,1589.63,1512.73,76.9
+2004-04-12,Middlesbrough,Southampton,3,1,H,1534.75,1528.04,6.71
+2004-04-12,Portsmouth,Birmingham,3,1,H,1452.42,1520.48,-68.06
+2004-04-12,Tottenham,Man City,1,1,D,1463.34,1472.32,-8.98
+2004-04-12,Wolves,Bolton,1,2,A,1406.53,1498.27,-91.74
+2004-04-13,Leeds,Everton,1,1,D,1448.34,1500.02,-51.68
+2004-04-13,Man United,Leicester,1,0,H,1694.04,1415.68,278.36
+2004-04-16,Arsenal,Leeds,5,0,H,1785.75,1447.96,337.79
+2004-04-17,Blackburn,Leicester,1,0,H,1480.88,1412.4,68.48
+2004-04-17,Bolton,Tottenham,2,0,H,1510.7,1461.74,48.96
+2004-04-17,Charlton,Birmingham,1,1,D,1531.41,1504.85,26.56
+2004-04-17,Chelsea,Everton,0,0,D,1677.29,1500.4,176.89
+2004-04-17,Liverpool,Fulham,0,0,D,1570.95,1499.99,70.96
+2004-04-17,Man City,Southampton,1,3,A,1473.91,1515.7,-41.79
+2004-04-17,Portsmouth,Man United,1,0,H,1468.05,1697.31,-229.26
+2004-04-17,Wolves,Middlesbrough,2,0,H,1394.1,1547.09,-152.99
+2004-04-18,Aston Villa,Newcastle,0,0,D,1553.52,1599.28,-45.76
+2004-04-20,Man United,Charlton,2,0,H,1677.92,1528.83,149.09
+2004-04-24,Everton,Blackburn,0,1,A,1506.42,1489.41,17.01
+2004-04-24,Fulham,Charlton,2,0,H,1503.71,1521.84,-18.13
+2004-04-24,Leicester,Man City,1,1,D,1403.87,1457.39,-53.52
+2004-04-24,Man United,Liverpool,0,1,A,1684.91,1567.22,117.69
+2004-04-24,Middlesbrough,Aston Villa,1,2,A,1527.75,1552.97,-25.22
+2004-04-24,Southampton,Bolton,1,2,A,1532.23,1521.28,10.95
+2004-04-25,Birmingham,Wolves,2,2,D,1507.42,1413.44,93.98
+2004-04-25,Leeds,Portsmouth,1,2,A,1444.56,1487.44,-42.88
+2004-04-25,Newcastle,Chelsea,2,1,H,1599.83,1671.27,-71.44
+2004-04-25,Tottenham,Arsenal,2,2,D,1451.16,1789.15,-337.99
+2004-05-01,Arsenal,Birmingham,0,0,D,1782.59,1503.14,279.45
+2004-05-01,Blackburn,Man United,1,0,H,1506.0,1664.95,-158.95
+2004-05-01,Charlton,Leicester,2,2,D,1508.42,1403.54,104.88
+2004-05-01,Chelsea,Southampton,4,0,H,1657.56,1515.86,141.7
+2004-05-01,Man City,Newcastle,1,0,H,1457.72,1613.55,-155.83
+2004-05-01,Portsmouth,Fulham,1,1,D,1501.76,1517.13,-15.37
+2004-05-01,Wolves,Everton,2,1,H,1417.72,1489.84,-72.12
+2004-05-02,Aston Villa,Tottenham,1,0,H,1567.97,1457.72,110.25
+2004-05-02,Bolton,Leeds,4,1,H,1537.65,1430.24,107.41
+2004-05-02,Liverpool,Middlesbrough,2,0,H,1587.18,1512.75,74.43
+2004-05-04,Portsmouth,Arsenal,1,1,D,1500.35,1775.01,-274.66
+2004-05-08,Birmingham,Liverpool,0,3,A,1510.72,1596.77,-86.05
+2004-05-08,Everton,Bolton,1,2,A,1476.09,1546.8,-70.71
+2004-05-08,Leeds,Charlton,3,3,D,1421.08,1503.89,-82.81
+2004-05-08,Leicester,Portsmouth,3,1,H,1408.07,1505.74,-97.67
+2004-05-08,Man United,Chelsea,1,1,D,1647.93,1665.98,-18.05
+2004-05-08,Middlesbrough,Man City,2,1,H,1503.16,1474.63,28.53
+2004-05-08,Southampton,Aston Villa,1,1,D,1507.44,1575.17,-67.73
+2004-05-08,Tottenham,Blackburn,1,0,H,1450.52,1523.02,-72.5
+2004-05-09,Fulham,Arsenal,0,1,A,1518.54,1769.61,-251.07
+2004-05-09,Newcastle,Wolves,1,1,D,1596.64,1431.46,165.18
+2004-05-12,Southampton,Newcastle,3,3,D,1507.52,1590.84,-83.32
+2004-05-15,Arsenal,Leicester,2,1,H,1776.49,1425.02,351.47
+2004-05-15,Aston Villa,Man United,0,2,A,1575.09,1646.59,-71.5
+2004-05-15,Blackburn,Birmingham,1,1,D,1509.27,1494.81,14.46
+2004-05-15,Bolton,Fulham,0,2,A,1560.05,1511.67,48.38
+2004-05-15,Charlton,Southampton,2,1,H,1503.38,1508.05,-4.67
+2004-05-15,Chelsea,Leeds,1,0,H,1667.32,1421.6,245.72
+2004-05-15,Liverpool,Newcastle,1,1,D,1612.68,1590.31,22.37
+2004-05-15,Man City,Everton,5,1,H,1464.7,1462.85,1.85
+2004-05-15,Portsmouth,Middlesbrough,5,1,H,1488.8,1513.09,-24.29
+2004-05-15,Wolves,Tottenham,0,2,A,1437.26,1464.28,-27.02
