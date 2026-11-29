@@ -28,3 +28,23 @@ ipykernel
 
 # Testing
 pytest
+
+# Machine Learning & Visualization
+scikit-learn
+xgboost
+scipy
+joblib
+plotly
+matplotlib
+seaborn
+
+# Web & API Serving
+Flask
+gunicorn
+
+# Web Scraping
+selenium
+webdriver-manager
+
+# Utilities
+pickleshare

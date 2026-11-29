@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Billion Dollar XI — Python Edition</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="peerjs.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">⚽ Billion Dollar XI <span class="tag" style="margin-left:8px">Python</span></div>
+    <div id="season-info" class="season-info"></div>
+    <button id="btn-new" class="btn ghost" onclick="sendAction('playAgain', '')" hidden>New game</button>
+  </header>
+  <nav id="timeline" class="timeline"></nav>
+
+  <main class="layout">
+    <section id="panel-you" class="team-panel you"></section>
+    <section id="stage" class="stage" aria-live="polite"></section>
+    <section id="panel-bot" class="team-panel bot"></section>
+  </main>
+
+  <section class="bottom">
+    <div class="card">
+      <h3>Portfolio history</h3>
+      <div id="history"></div>
+    </div>
+    <div class="card">
+      <h3>Transfer log</h3>
+      <ul id="log" class="log"></ul>
+    </div>
+  </section>
+
+  <script>
+    const PEER_PREFIX = "bdxi-room-v2-";
+    const PASSKEY_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+    // Network & Session State
+    let net = {
+      role: "local", // "local", "host", "guest"
+      peer: null,
+      code: "",
+      conn: null,
+      guestConns: [], // list of { seat: int, name: string, conn: DataConnection }
+      mySeat: 0,
+      gameStarted: false
+    };
+
+    let selectedTab = "local"; // "local", "host", "join"
+    let selectedMode = "timer"; // "timer", "scout"
+
+    function escapeHtml(s) {
+      return String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function generatePassKey() {
+      let code = "";
+      for (let i = 0; i < 5; i++) {
+        code += PASSKEY_CHARS.charAt(Math.floor(Math.random() * PASSKEY_CHARS.length));
+      }
+      return code;
+    }
+
+    // ================= PEER-TO-PEER (HOST & GUEST) =================
+    function startHostRoom() {
+      const hostName = (document.getElementById("host-name")?.value.trim() || "Host").slice(0, 20);
+      const passKey = generatePassKey();
+      net.code = passKey;
+      net.role = "host";
+      net.mySeat = 0;
+      net.guestConns = [];
+
+      if (net.peer && !net.peer.destroyed) {
+        try { net.peer.destroy(); } catch (e) {}
+      }
+
+      try {
+        net.peer = new Peer(PEER_PREFIX + passKey);
+      } catch (e) {
+        alert("Failed to initialize online connection: " + e.message);
+        return;
+      }
+
+      net.peer.on("open", () => {
+        renderPreGame();
+      });
+
+      net.peer.on("connection", conn => {
+        conn.on("open", () => {
+          conn.on("data", msg => handleHostMessage(conn, msg));
+        });
+        conn.on("close", () => {
+          net.guestConns = net.guestConns.filter(g => g.conn !== conn);
+          if (!net.gameStarted) {
+            renderPreGame();
+          }
+        });
+      });
+
+      net.peer.on("error", err => {
+        console.error("Peer error:", err);
+        if (err.type === "unavailable-id") {
+          startHostRoom(); // retry with another code
+        } else {
+          alert("Online connection notice: " + (err.message || err.type));
+        }
+      });
+
+      renderPreGame();
+    }
+
+    function handleHostMessage(conn, msg) {
+      if (!msg || typeof msg !== "object") return;
+
+      if (msg.t === "hello") {
+        if (net.gameStarted) {
+          conn.send({ t: "error", msg: "Game is already in progress." });
+          conn.close();
+          return;
+        }
+        if (String(msg.passkey || "").toUpperCase() !== net.code) {
+          conn.send({ t: "error", msg: "Invalid pass key." });
+          conn.close();
+          return;
+        }
+        if (net.guestConns.length >= 3) {
+          conn.send({ t: "error", msg: "Room is full (max 4 players)." });
+          conn.close();
+          return;
+        }
+        const seat = net.guestConns.length + 1;
+        const guestName = (String(msg.name || "Friend")).slice(0, 20);
+        net.guestConns.push({ seat, name: guestName, conn });
+        const hostName = (document.getElementById("host-name")?.value.trim() || "Host").slice(0, 20);
+        conn.send({ t: "joined", seat, hostName, code: net.code });
+        renderPreGame();
+        return;
+      }
+
+      if (msg.t === "act") {
+        const allowedActs = ["invest", "pass", "scout", "dealContinue", "sell", "doneSelling", "reportContinue"];
+        if (!allowedActs.includes(msg.act)) {
+          return; // Drop unauthorized actions like playAgain or new_game
+        }
+        const guest = net.guestConns.find(g => g.conn === conn);
+        if (!guest) return; // Drop unverified peer actions
+        dispatchActionToPython(msg.act, msg.arg, guest.seat);
+      }
+    }
+
+    function startGuestJoin() {
+      const guestName = (document.getElementById("guest-name")?.value.trim() || "Friend").slice(0, 20);
+      const code = (document.getElementById("join-passkey")?.value.trim() || "").toUpperCase();
+
+      if (code.length !== 5) {
+        alert("Please enter a valid 5-character pass key.");
+        return;
+      }
+
+      net.role = "guest";
+      net.code = code;
+
+      if (net.peer && !net.peer.destroyed) {
+        try { net.peer.destroy(); } catch (e) {}
+      }
+
+      try {
+        net.peer = new Peer();
+      } catch (e) {
+        alert("Failed to initialize connection: " + e.message);
+        return;
+      }
+
+      const statusEl = document.getElementById("join-status");
+      if (statusEl) statusEl.textContent = `Connecting to room ${code}…`;
+
+      net.peer.on("open", () => {
+        const conn = net.peer.connect(PEER_PREFIX + code, { reliable: true });
+        net.conn = conn;
+
+        conn.on("open", () => {
+          conn.send({ t: "hello", name: guestName, passkey: code });
+        });
+
+        conn.on("data", msg => {
+          if (msg.t === "joined") {
+            net.mySeat = msg.seat;
+            renderGuestWaitingLobby(msg);
+          } else if (msg.t === "seat_update") {
+            net.mySeat = msg.seat;
+            const mySeatEl = document.getElementById("guest-seat-display");
+            if (mySeatEl) mySeatEl.textContent = msg.seat;
+          } else if (msg.t === "view") {
+            applyState(msg.state);
+          } else if (msg.t === "error") {
+            alert(msg.msg);
+          }
+        });
+
+        conn.on("close", () => {
+          alert("Disconnected from host room.");
+          location.reload();
+        });
+      });
+
+      net.peer.on("error", err => {
+        alert("Could not connect to room " + code + ". Make sure the host has the room open.");
+        if (statusEl) statusEl.textContent = "Connection failed. Please check the pass key.";
+      });
+    }
+
+    function broadcastStatesToGuests(allStates) {
+      if (net.role !== "host" || !allStates) return;
+      net.guestConns.forEach(g => {
+        const guestState = allStates[g.seat];
+        if (guestState && g.conn && g.conn.open) {
+          g.conn.send({ t: "view", state: guestState });
+        }
+      });
+    }
+
+    // ================= ACTIONS =================
+    async function sendAction(act, arg) {
+      if (net.role === "guest") {
+        if (net.conn && net.conn.open) {
+          net.conn.send({ t: "act", act, arg });
+        }
+        return;
+      }
+      dispatchActionToPython(act, arg, 0);
+    }
+
+    async function dispatchActionToPython(act, arg, seat = 0) {
+      try {
+        const res = await fetch("/api/action", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ act, arg, seat })
+        });
+        const data = await res.json();
+        if (data.state) {
+          applyState(data.state);
+        }
+        if (data.states) {
+          broadcastStatesToGuests(data.states);
+        }
+      } catch (e) {
+        console.error("Action error:", e);
+      }
+    }
+
+    let isStartingGame = false;
+
+    function startOnlineGameAsHost() {
+      if (isStartingGame) return;
+      isStartingGame = true;
+
+      const hostName = (document.getElementById("host-name")?.value.trim() || "Host").slice(0, 20);
+      const rows = [{ name: hostName, type: "human", diff: "normal" }];
+      net.guestConns.forEach((g, idx) => {
+        g.seat = idx + 1;
+        if (g.conn && g.conn.open) {
+          g.conn.send({ t: "seat_update", seat: g.seat });
+        }
+        rows.push({ name: g.name, type: "human", diff: "normal" });
+      });
+
+      // Include extra bots if configured
+      const botSelect = document.getElementById("host-extra-bot");
+      if (botSelect && botSelect.value !== "none" && rows.length < 4) {
+        rows.push({ name: "Robo Capital", type: "bot", diff: botSelect.value });
+      }
+
+      net.gameStarted = true;
+      fetch("/api/new_game", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ mode: selectedMode, rows })
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.state) applyState(data.state);
+        if (data.states) broadcastStatesToGuests(data.states);
+      })
+      .finally(() => {
+        isStartingGame = false;
+      });
+    }
+
+    function startLocalGame() {
+      if (isStartingGame) return;
+      isStartingGame = true;
+
+      const p1Name = document.getElementById("p1-name")?.value.trim() || "Player 1";
+      const p2Name = document.getElementById("p2-name")?.value.trim() || "Robo Capital";
+      const p2Diff = document.getElementById("p2-type")?.value || "normal";
+
+      const rows = [
+        { name: p1Name, type: "human", diff: "normal" },
+        { name: p2Name, type: "bot", diff: p2Diff }
+      ];
+
+      net.gameStarted = true;
+      fetch("/api/new_game", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ mode: selectedMode, rows })
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.state) applyState(data.state);
+      })
+      .finally(() => {
+        isStartingGame = false;
+      });
+    }
+
+    let pickTimerInterval = null;
+
+    // ================= RENDERING =================
+    function applyState(state) {
+      if (!state) return;
+      net.gameStarted = !!state.started;
+      if (!state.started) {
+        if (pickTimerInterval) {
+          clearInterval(pickTimerInterval);
+          pickTimerInterval = null;
+        }
+        document.getElementById("season-info").innerHTML = "";
+        document.getElementById("timeline").innerHTML = "";
+        document.getElementById("panel-you").innerHTML = state.left || "";
+        document.getElementById("panel-bot").innerHTML = state.right || "";
+        document.getElementById("history").innerHTML = state.history || "";
+        document.getElementById("log").innerHTML = "";
+        document.getElementById("btn-new").hidden = true;
+        if (net.role === "guest") {
+          renderGuestWaitingLobby({ code: net.code, hostName: "Host", seat: net.mySeat });
+        } else {
+          renderPreGame();
+        }
+        return;
+      }
+      document.getElementById("season-info").innerHTML = state.info || "";
+      document.getElementById("timeline").innerHTML = state.timeline || "";
+      document.getElementById("panel-you").innerHTML = state.left || "";
+      document.getElementById("panel-bot").innerHTML = state.right || "";
+      document.getElementById("history").innerHTML = state.history || "";
+      document.getElementById("log").innerHTML = state.log || "";
+      document.getElementById("stage").innerHTML = state.stage || "";
+      document.getElementById("btn-new").hidden = !state.started || net.role === "guest";
+
+      // Turn countdown timer for Timer mode
+      if (pickTimerInterval) {
+        clearInterval(pickTimerInterval);
+        pickTimerInterval = null;
+      }
+      const timerEl = document.getElementById("pick-timer");
+      if (timerEl) {
+        let timeLeft = 30;
+        timerEl.textContent = timeLeft;
+        pickTimerInterval = setInterval(() => {
+          timeLeft--;
+          if (timeLeft >= 0) {
+            timerEl.textContent = timeLeft;
+            if (timeLeft <= 5) {
+              timerEl.parentElement.classList.add("urgent");
+            }
+          }
+          if (timeLeft <= 0) {
+            clearInterval(pickTimerInterval);
+            pickTimerInterval = null;
+            sendAction("pass", "");
+          }
+        }, 1000);
+      }
+    }
+
+    function renderGuestWaitingLobby(msg) {
+      const stage = document.getElementById("stage");
+      if (!stage) return;
+      stage.innerHTML = `
+        <div class="setup" style="text-align:center;padding:24px 10px;">
+          <div class="big-emoji">⚽</div>
+          <h2>Connected to Room: <span class="roomcode" style="font-size:32px;">${escapeHtml(msg.code)}</span></h2>
+          <p class="sub">Host: <b>${escapeHtml(msg.hostName)}</b></p>
+          <p class="up"><b>✓ You are joined as Player <span id="guest-seat-display">${escapeHtml(msg.seat)}</span>!</b></p>
+          <p class="note">Waiting for the host to start the game…</p>
+          <div class="actions" style="justify-content:center;margin-top:20px;">
+            <button class="btn ghost small" onclick="location.reload()">Leave Room</button>
+          </div>
+        </div>`;
+    }
+
+    function renderPreGame() {
+      const stage = document.getElementById("stage");
+      if (!stage) return;
+
+      if (net.role === "host") {
+        const hostName = (document.getElementById("host-name")?.value.trim() || "Host").slice(0, 20);
+        const guestListHtml = net.guestConns.map((g, i) => `
+          <div class="prow" style="background:var(--panel-2);padding:8px 12px;border-radius:8px;border:1px solid var(--line);">
+            <span><b>${i + 2}. ${escapeHtml(g.name)}</b> <span class="tag">Online Friend</span></span>
+          </div>
+        `).join("");
+
+        stage.innerHTML = `
+          <div class="setup">
+            <h2>🌐 Online Room Created</h2>
+            <p class="sub">Share this Pass Key with your friend so they can join:</p>
+            <div style="display:flex;align-items:center;gap:12px;margin:8px 0 16px;">
+              <span class="roomcode" id="passkey-display">${escapeHtml(net.code)}</span>
+              <button class="btn ghost small" onclick="copyPassKey()">📋 Copy</button>
+            </div>
+            <h3>Players (${1 + net.guestConns.length}/4)</h3>
+            <div class="plist" style="margin-bottom:14px;">
+              <div class="prow" style="background:var(--panel-2);padding:8px 12px;border-radius:8px;border:1px solid var(--line);">
+                <span><b>1. ${escapeHtml(hostName)}</b> <span class="tag">Host (You)</span></span>
+              </div>
+              ${guestListHtml || '<p class="note">⏳ Waiting for your friend to enter the Pass Key…</p>'}
+            </div>
+            <h3>Game Options</h3>
+            <div class="modes">
+              <button class="tab ${selectedMode==='timer'?'on':''}" onclick="setMode('timer')">⏱ Timer mode</button>
+              <button class="tab ${selectedMode==='scout'?'on':''}" onclick="setMode('scout')">🔭 Scout mode</button>
+            </div>
+            <label style="margin-top:10px;">Extra Bot (Optional):</label>
+            <select id="host-extra-bot" style="max-width:200px;">
+              <option value="none">No extra bot</option>
+              <option value="easy">Add Bot (Easy)</option>
+              <option value="normal">Add Bot (Normal)</option>
+              <option value="hard">Add Bot (Hard)</option>
+            </select>
+            <div class="actions" style="margin-top:20px;">
+              <button class="btn" onclick="startOnlineGameAsHost()" ${net.guestConns.length === 0 ? "disabled" : ""}>
+                ${net.guestConns.length === 0 ? "Waiting for friend to join…" : "Start Game against Friend!"}
+              </button>
+              <button class="btn ghost" onclick="location.reload()">Cancel Room</button>
+            </div>
+          </div>`;
+        return;
+      }
+
+      // Default Setup Tabs
+      const tabsHtml = `
+        <div class="tabs">
+          <button class="tab ${selectedTab==='local'?'on':''}" onclick="switchTab('local')">📱 Play Locally</button>
+          <button class="tab ${selectedTab==='host'?'on':''}" onclick="switchTab('host')">🌐 Host an Online Game</button>
+          <button class="tab ${selectedTab==='join'?'on':''}" onclick="switchTab('join')">🔗 Join with Pass Key</button>
+        </div>`;
+
+      let bodyHtml = "";
+
+      if (selectedTab === "local") {
+        bodyHtml = `
+          <p class="sub">Play on this device against the bot AI.</p>
+          <h3>Participants</h3>
+          <div class="plist">
+            <div class="prow">
+              <input id="p1-name" value="Player 1" placeholder="Your name">
+              <select disabled><option selected>Human</option></select>
+            </div>
+            <div class="prow">
+              <input id="p2-name" value="Robo Capital" placeholder="Bot name">
+              <select id="p2-type">
+                <option value="easy">Bot: easy</option>
+                <option value="normal" selected>Bot: normal</option>
+                <option value="hard">Bot: hard</option>
+              </select>
+            </div>
+          </div>
+          <div class="actions" style="margin-top:16px">
+            <button class="btn" onclick="startLocalGame()">Start Game</button>
+          </div>`;
+      } else if (selectedTab === "host") {
+        bodyHtml = `
+          <p class="sub">Create a room and get a 5-character pass key to share with your friend.</p>
+          <label for="host-name">Your Name:</label>
+          <input id="host-name" value="Player 1" maxlength="20" placeholder="e.g. Alex" style="margin-bottom:14px;">
+          <div class="actions">
+            <button class="btn" onclick="startHostRoom()">Create Room & Get Pass Key</button>
+          </div>`;
+      } else if (selectedTab === "join") {
+        bodyHtml = `
+          <p class="sub">Enter the 5-character Pass Key given by your friend:</p>
+          <label for="guest-name">Your Name:</label>
+          <input id="guest-name" value="Friend" maxlength="20" placeholder="e.g. Sam" style="margin-bottom:10px;">
+          <label for="join-passkey">Pass Key (5 letters):</label>
+          <input id="join-passkey" maxlength="5" placeholder="e.g. KX7P2" style="text-transform:uppercase;letter-spacing:4px;font-weight:bold;margin-bottom:14px;">
+          <p id="join-status" class="note"></p>
+          <div class="actions">
+            <button class="btn" onclick="startGuestJoin()">Join Room</button>
+          </div>`;
+      }
+
+      stage.innerHTML = `
+        <div class="setup">
+          <h2>Invest $500m in footballers (Python Edition)</h2>
+          <p class="sub">Build an 11-player portfolio (4-3-3) over ten seasons. Compete against bots or your friends!</p>
+          ${tabsHtml}
+          ${bodyHtml}
+        </div>`;
+    }
+
+    function switchTab(tab) {
+      selectedTab = tab;
+      renderPreGame();
+    }
+
+    function setMode(mode) {
+      selectedMode = mode;
+      renderPreGame();
+    }
+
+    function copyPassKey() {
+      navigator.clipboard.writeText(net.code).then(() => {
+        alert("Pass Key copied to clipboard: " + net.code);
+      }).catch(() => {
+        prompt("Copy this Pass Key:", net.code);
+      });
+    }
+
+    // Initial load
+    fetch("/api/state")
+      .then(res => res.json())
+      .then(data => {
+        if (data.state && data.state.started) {
+          applyState(data.state);
+        } else {
+          renderPreGame();
+        }
+      })
+      .catch(() => renderPreGame());
+
+    // Local host auto-shutdown heartbeat & unload signals
+    setInterval(() => {
+      fetch("/api/ping").catch(() => {});
+    }, 2000);
+
+    function notifyShutdown() {
+      if (pickTimerInterval) {
+        clearInterval(pickTimerInterval);
+        pickTimerInterval = null;
+      }
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon("/api/shutdown");
+      } else {
+        fetch("/api/shutdown", { method: "POST", keepalive: true }).catch(() => {});
+      }
+    }
+    window.addEventListener("pagehide", notifyShutdown);
+    window.addEventListener("beforeunload", notifyShutdown);
+  </script>
+</body>
+</html>
