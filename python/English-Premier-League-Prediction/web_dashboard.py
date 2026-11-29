@@ -225,8 +225,15 @@ def index():
                         const key = `${m.Date}|${m.HomeTeam}|${m.AwayTeam}`;
                         gameweekMap[key] = Math.floor(idx / 10) + 1;
                     });
+                    if (activeTab === 'predictions') {
+                        cachedData = pred;
+                        updateGameweekDropdown();
+                        renderCurrent();
+                        return true;
+                    }
                     updateGameweekDropdown();
                 } catch (err) {}
+                return false;
             }
 
             function getGameweek(row) {
@@ -433,7 +440,9 @@ def index():
 
             loadSummary();
             loadClubs();
-            loadGameweeks().then(() => loadTab('predictions', document.querySelector('.tab-btn.active')));
+            loadGameweeks().then(loaded => {
+                if (!loaded) loadTab('predictions', document.querySelector('.tab-btn.active'));
+            });
         </script>
     </body>
     </html>

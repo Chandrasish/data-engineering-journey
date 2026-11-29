@@ -1,7 +1,6 @@
 from elo_ratings import add_elo_ratings_all
 from config import (
     CURRENT_YEAR,
-    CURRENT_FILE,
     DATA_PATH,
     RAW_DATA_FILE_PATH,
     STANDINGS_PATH,

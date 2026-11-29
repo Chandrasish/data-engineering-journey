@@ -5,7 +5,6 @@ Handles state, rules, bot AI, multi-human turn progression,
 transfer windows, scouting mode, and per-player private HTML rendering.
 """
 
-import math
 import random
 import html
 from data import PLAYERS, LEAGUES
