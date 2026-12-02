@@ -87,6 +87,7 @@ DASHBOARD_HTML = """<!doctype html>
 
     /* Header & Control Dock */
     header {
+      position: relative; z-index: 50;
       display: flex; flex-direction: column; gap: 18px;
       margin-bottom: 24px; padding: 20px 24px;
       background: linear-gradient(145deg, rgba(17, 25, 45, 0.88), rgba(10, 15, 29, 0.92));
@@ -129,12 +130,23 @@ DASHBOARD_HTML = """<!doctype html>
       display: inline-flex; align-items: center; gap: 5px;
     }
     .info-tip {
-      display: inline-grid; place-items: center; width: 14px; height: 14px;
-      border-radius: 999px; font-size: 0.62rem; font-weight: 800;
-      background: rgba(148, 163, 184, 0.18); color: var(--text);
-      cursor: help; text-transform: none;
+      display: inline-grid; place-items: center; width: 15px; height: 15px;
+      border-radius: 999px; font-size: 0.64rem; font-weight: 800; border: none; padding: 0;
+      background: rgba(148, 163, 184, 0.2); color: var(--text);
+      cursor: pointer; text-transform: none; font-family: inherit;
     }
-    .info-tip:hover { background: var(--accent-soft); color: var(--accent); }
+    .info-tip:hover, .info-tip.active { background: var(--accent-soft); color: var(--accent); }
+    .ctrl-group { position: relative; }
+    .info-popover {
+      display: none; position: absolute; top: 24px; left: 0; z-index: 999;
+      width: 310px; padding: 12px 14px; border-radius: 12px;
+      background: #0f172a; border: 1px solid var(--border-strong);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65);
+      font-size: 0.78rem; line-height: 1.45; color: var(--text);
+      text-transform: none; letter-spacing: normal; font-weight: 400;
+    }
+    .info-popover.open { display: block; }
+    .info-popover strong { color: var(--accent); }
     select, input[type="text"], input[type="number"] {
       background: rgba(6, 9, 19, 0.75); color: var(--text);
       border: 1px solid var(--border-strong); border-radius: 11px;
@@ -256,6 +268,7 @@ DASHBOARD_HTML = """<!doctype html>
       display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; position: relative; z-index: 1;
     }
     .player-tile {
+      position: relative;
       width: 136px; background: rgba(9, 14, 28, 0.9);
       backdrop-filter: blur(8px);
       border: 1px solid rgba(255, 255, 255, 0.14);
@@ -414,6 +427,51 @@ DASHBOARD_HTML = """<!doctype html>
       transition: background 0.15s ease, border-color 0.15s ease;
     }
     .btn-ghost:hover { background: var(--accent-soft); border-color: rgba(0, 255, 135, 0.55); }
+    .pitch-actions {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px;
+    }
+    .btn-edit {
+      background: rgba(56, 189, 248, 0.1); color: var(--def);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 10px; padding: 8px 14px; font-size: 0.84rem; font-weight: 700;
+      cursor: pointer; font-family: inherit; transition: all 0.15s ease;
+    }
+    .btn-edit:hover, .btn-edit.active {
+      background: rgba(56, 189, 248, 0.22); border-color: var(--def);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
+    }
+    .btn-danger-ghost {
+      background: rgba(251, 113, 133, 0.08); color: var(--danger);
+      border: 1px solid rgba(251, 113, 133, 0.32);
+      border-radius: 10px; padding: 8px 14px; font-size: 0.84rem; font-weight: 700;
+      cursor: pointer; text-decoration: none; display: inline-block; transition: all 0.15s ease;
+    }
+    .btn-danger-ghost:hover { background: rgba(251, 113, 133, 0.18); border-color: var(--danger); }
+    .tile-edit-bar {
+      display: none; justify-content: center; gap: 5px;
+      position: absolute; top: -11px; left: 50%; transform: translateX(-50%); z-index: 10;
+      background: rgba(9, 14, 28, 0.96); padding: 2px 6px; border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.28); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+    }
+    #pitchCard.edit-mode .tile-edit-bar,
+    .player-tile:hover .tile-edit-bar,
+    .player-tile.swap-selected .tile-edit-bar { display: flex; }
+    .tile-act-btn {
+      width: 20px; height: 20px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(15, 23, 42, 0.95); color: var(--text); font-size: 0.65rem; font-weight: 900;
+      cursor: pointer; display: grid; place-items: center; padding: 0; transition: all 0.12s ease;
+    }
+    .tile-act-btn:hover { border-color: var(--accent); color: var(--accent); transform: scale(1.1); }
+    .tile-act-btn.act-del:hover { border-color: var(--danger); color: var(--danger); }
+    .player-tile.swap-selected {
+      border-color: var(--def) !important;
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.45), 0 10px 24px rgba(56, 189, 248, 0.25) !important;
+    }
+    .edit-hint {
+      display: none; text-align: center; font-size: 0.78rem; color: var(--def);
+      margin-top: 8px; font-weight: 600;
+    }
+    #pitchCard.edit-mode .edit-hint { display: block; }
     #loadingOverlay {
       display: none; position: fixed; inset: 0; background: rgba(6, 9, 19, 0.78);
       backdrop-filter: blur(8px); z-index: 9999; place-items: center;
@@ -462,8 +520,12 @@ DASHBOARD_HTML = """<!doctype html>
         <div class="ctrl-group">
           <label>
             <span>Model</span>
-            <span class="info-tip" title="AI Predictor (ML): Trained on 10 seasons of xG, xA, minutes, odds &amp; fixture data (recommended).&#10;Form &amp; Fixture Formula: Simple rule-based average of recent 5-GW form, season PPG &amp; fixture difficulty.">?</span>
+            <button type="button" class="info-tip" id="modelInfoBtn" onclick="toggleModelInfo(event)" aria-expanded="false" title="Click for model details">?</button>
           </label>
+          <div class="info-popover" id="modelInfoPopover">
+            <div style="margin-bottom:6px;"><strong>AI Predictor (ML):</strong> Trained on 10 seasons of xG, xA, minutes, odds &amp; fixture data (recommended).</div>
+            <div><strong style="color:var(--def);">Form &amp; Fixture Formula:</strong> Simple rule-based average of recent 5-GW form, season PPG &amp; fixture difficulty.</div>
+          </div>
           <select name="model" {% if has_data %}onchange="showLoading(); this.form.submit()"{% endif %}>
             <option value="ml" {% if model == 'ml' %}selected{% endif %}>AI Predictor (ML &middot; Recommended)</option>
             <option value="baseline" {% if model == 'baseline' %}selected{% endif %}>Form &amp; Fixture Formula (Simple)</option>
@@ -575,7 +637,7 @@ DASHBOARD_HTML = """<!doctype html>
     <!-- TAB 1: PITCH & TRANSFERS -->
     <div id="tab-squad" class="tab-panel active">
       <div class="grid-main">
-        <div class="card">
+        <div class="card" id="pitchCard">
           <h2>
             <span>Recommended Starting XI <span class="subtitle">Formation {{ formation }}</span></span>
             <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
@@ -599,7 +661,12 @@ DASHBOARD_HTML = """<!doctype html>
             {% for pos_group in ['GKP', 'DEF', 'MID', 'FWD'] %}
               <div class="pitch-row">
                 {% for p in pitch_by_pos[pos_group] %}
-                  <div class="player-tile {% if p.role == 'C' %}captain{% endif %}">
+                  <div class="player-tile {% if p.role == 'C' %}captain{% endif %}" data-pid="{{ p.player_id }}" data-pos="{{ p.position }}" data-starter="1">
+                    <div class="tile-edit-bar">
+                      <button type="button" class="tile-act-btn" title="Make Captain" onclick="setCaptainDirect({{ p.player_id }})">C</button>
+                      <button type="button" class="tile-act-btn" title="Substitute with bench player" onclick="startSwap({{ p.player_id }}, this)">&#8645;</button>
+                      {% if not wildcard %}<button type="button" class="tile-act-btn act-del" title="Transfer out in What-If" onclick="quickTransferOut({{ p.player_id }})">&times;</button>{% endif %}
+                    </div>
                     <div class="tile-top">
                       <span class="pos pos-{{ p.position }}">{{ p.position }}</span>
                       {% if p.role == 'C' %}<span class="cap-badge">C</span>
@@ -653,7 +720,11 @@ DASHBOARD_HTML = """<!doctype html>
           <div class="bench-strip">
             <div class="bench-label">Bench (Auto-Sub Order)</div>
             {% for b in bench_rows %}
-              <div class="player-tile" style="width: 136px;">
+              <div class="player-tile" style="width: 136px;" data-pid="{{ b.player_id }}" data-pos="{{ b.position }}" data-starter="0">
+                <div class="tile-edit-bar">
+                  <button type="button" class="tile-act-btn" title="Substitute into Starting XI" onclick="startSwap({{ b.player_id }}, this)">&#8645;</button>
+                  {% if not wildcard %}<button type="button" class="tile-act-btn act-del" title="Transfer out in What-If" onclick="quickTransferOut({{ b.player_id }})">&times;</button>{% endif %}
+                </div>
                 <div class="tile-top">
                   <span class="pos pos-{{ b.position }}">{{ b.position }}</span>
                   <span style="color:var(--muted);">#{{ loop.index }}</span>
@@ -690,6 +761,20 @@ DASHBOARD_HTML = """<!doctype html>
               </div>
             {% endfor %}
           </div>
+
+          <div class="pitch-actions">
+            <a class="btn-ghost" onclick="showLoading()"
+              href="/?team_id={{ team_id_str }}&model={{ model }}&horizon={{ horizon }}&ft={{ ft }}&risk={{ risk_mode }}&opt_lineup=1{% if active_chip %}&chip={{ active_chip }}{% endif %}{% if wildcard %}&wildcard=1{% endif %}{% if custom_out %}&custom_out={{ custom_out }}{% endif %}{% if custom_in %}&custom_in={{ custom_in }}{% endif %}">
+              &#9889; Optimize Lineup
+            </a>
+            <button type="button" class="btn-edit" id="editTeamBtn" onclick="toggleEditMode()">&#9998; Edit Team</button>
+            <button type="button" class="btn-primary" id="applySwapsBtn" style="display:none;" onclick="applyPendingSwaps()">&#10003; Apply Swaps (<span id="swapCount">0</span>)</button>
+            <a class="btn-danger-ghost" onclick="showLoading()"
+              href="/?team_id={{ team_id_str }}&model={{ model }}&horizon={{ horizon }}&ft={{ ft }}&risk={{ risk_mode }}{% if active_chip %}&chip={{ active_chip }}{% endif %}{% if wildcard %}&wildcard=1{% endif %}">
+              &#128465; Reset Team
+            </a>
+          </div>
+          <div class="edit-hint" id="editHint">Edit Mode: Click <strong>&#8645;</strong> on pairs of players to swap them (multiple swaps allowed), <strong>C</strong> for Captain, or <strong>&times;</strong> to Transfer Out.</div>
 
           <details class="ux-drawer" {% if custom_active %}open{% endif %}>
             <summary>
@@ -792,22 +877,24 @@ DASHBOARD_HTML = """<!doctype html>
             {% endif %}
 
             {% if not wildcard and current_squad_options %}
-            <details class="ux-drawer" {% if custom_active %}open{% endif %}>
+            <details class="ux-drawer" id="whatIfDrawer" {% if custom_active %}open{% endif %}>
               <summary>
                 <span>&#128260; What-If: Test Your Own Transfer</span>
                 <span class="subtitle">Bank: &pound;{{ "%.1f"|format(base_bank_tenths / 10) }}m</span>
               </summary>
-              <form method="get" action="/" style="display:flex; flex-direction:column; gap:10px;" onsubmit="showLoading()">
+              <form method="get" action="/" id="whatIfForm" style="display:flex; flex-direction:column; gap:10px;" onsubmit="return submitWhatIfTransfer(this)">
                 <input type="hidden" name="team_id" value="{{ team_id_str }}" />
                 <input type="hidden" name="model" value="{{ model }}" />
                 <input type="hidden" name="horizon" value="{{ horizon }}" />
                 <input type="hidden" name="ft" value="{{ ft }}" />
+                <input type="hidden" id="existingCustomOut" value="{{ custom_out or '' }}" />
+                <input type="hidden" id="existingCustomIn" value="{{ custom_in or '' }}" />
                 <div class="ctrl-group">
                   <label>Sell from Your Squad</label>
                   <select name="custom_out" id="customOutSelect" required onchange="filterBuyOptions()">
                     <option value="">-- Select player to sell --</option>
                     {% for p in current_squad_options %}
-                      <option value="{{ p.player_id }}" data-pos="{{ p.position }}" data-sell="{{ p.sell_price }}" {% if custom_out == p.player_id %}selected{% endif %}>
+                      <option value="{{ p.player_id }}" data-pos="{{ p.position }}" data-sell="{{ p.sell_price }}">
                         {{ p.web_name }} ({{ p.position }}, {{ p.short_name }}, Sell &pound;{{ "%.1f"|format(p.sell_price / 10) }}m, GW: {{ "%.2f"|format(p.xpts) }})
                       </option>
                     {% endfor %}
@@ -818,13 +905,13 @@ DASHBOARD_HTML = """<!doctype html>
                   <select name="custom_in" id="customInSelect" required>
                     <option value="">-- Select player to buy --</option>
                     {% for p in buy_options %}
-                      <option value="{{ p.player_id }}" data-pos="{{ p.position }}" data-price="{{ p.now_cost_tenths }}" {% if custom_in == p.player_id %}selected{% endif %}>
+                      <option value="{{ p.player_id }}" data-pos="{{ p.position }}" data-price="{{ p.now_cost_tenths }}">
                         {{ p.web_name }} ({{ p.position }}, {{ p.short_name }}, &pound;{{ "%.1f"|format(p.now_cost_tenths / 10) }}m, GW: {{ "%.2f"|format(p.xpts) }}, {{ horizon }}GW: {{ "%.2f"|format(p.horizon_xpts) }})
                       </option>
                     {% endfor %}
                   </select>
                 </div>
-                <button class="btn-primary" type="submit">Recalculate With My Transfer</button>
+                <button class="btn-primary" type="submit">Transfer Player</button>
               </form>
             </details>
             {% endif %}
@@ -1053,6 +1140,155 @@ DASHBOARD_HTML = """<!doctype html>
       if (btn) { btn.disabled = !valid; btn.style.opacity = valid ? '1' : '0.45'; }
     }
 
+    let swapSourcePid = null;
+    let swapCount = 0;
+    function toggleEditMode() {
+      const card = document.getElementById('pitchCard');
+      const btn = document.getElementById('editTeamBtn');
+      if (!card || !btn) return;
+      const active = card.classList.toggle('edit-mode');
+      btn.classList.toggle('active', active);
+      btn.innerHTML = active ? '&#10003; Done Editing' : '&#9998; Edit Team';
+      if (!active) {
+        swapSourcePid = null;
+        document.querySelectorAll('.player-tile.swap-selected').forEach(t => t.classList.remove('swap-selected'));
+      }
+    }
+
+    function setCaptainDirect(pid) {
+      const form = document.getElementById('lineupForm');
+      if (!form) return;
+      const rad = form.querySelector(`input[name="custom_cap"][value="${pid}"]`);
+      if (rad) {
+        rad.checked = true;
+        showLoading();
+        form.submit();
+      }
+    }
+
+    function applyPendingSwaps() {
+      const form = document.getElementById('lineupForm');
+      if (!form) return;
+      showLoading();
+      form.submit();
+    }
+
+    function startSwap(pid, btn) {
+      const tile = btn.closest('.player-tile');
+      const hint = document.getElementById('editHint');
+      if (swapSourcePid === null) {
+        swapSourcePid = pid;
+        if (tile) tile.classList.add('swap-selected');
+        if (hint) {
+          hint.style.color = 'var(--def)';
+          hint.textContent = 'Now click ⇅ on a second player (starter ↔ bench) to swap them.';
+        }
+        return;
+      }
+      if (swapSourcePid === pid) {
+        swapSourcePid = null;
+        if (tile) tile.classList.remove('swap-selected');
+        if (hint) {
+          hint.style.color = 'var(--def)';
+          hint.innerHTML = 'Edit Mode: Click <strong>&#8645;</strong> on pairs of players to swap them (multiple swaps allowed), <strong>C</strong> for Captain, or <strong>&times;</strong> to Transfer Out.';
+        }
+        return;
+      }
+      const form = document.getElementById('lineupForm');
+      const tileA = document.querySelector(`.player-tile[data-pid="${swapSourcePid}"]`);
+      const tileB = tile;
+      const chkA = form ? form.querySelector(`.xi-chk[value="${swapSourcePid}"]`) : null;
+      const chkB = form ? form.querySelector(`.xi-chk[value="${pid}"]`) : null;
+      if (!tileA || !tileB || !chkA || !chkB || chkA.checked === chkB.checked) {
+        document.querySelectorAll('.player-tile.swap-selected').forEach(t => t.classList.remove('swap-selected'));
+        swapSourcePid = null;
+        if (hint) {
+          hint.textContent = 'Select one Starting XI player and one Bench player to substitute.';
+          hint.style.color = 'var(--danger)';
+        }
+        return;
+      }
+
+      chkA.checked = !chkA.checked;
+      chkB.checked = !chkB.checked;
+      const chks = Array.from(form.querySelectorAll('.xi-chk:checked'));
+      const counts = {GKP: 0, DEF: 0, MID: 0, FWD: 0};
+      chks.forEach(c => { counts[c.dataset.pos] = (counts[c.dataset.pos] || 0) + 1; });
+      const valid = chks.length === 11 && counts.GKP === 1 && counts.DEF >= 3 && counts.MID >= 2 && counts.FWD >= 1;
+      if (!valid) {
+        chkA.checked = !chkA.checked;
+        chkB.checked = !chkB.checked;
+        document.querySelectorAll('.player-tile.swap-selected').forEach(t => t.classList.remove('swap-selected'));
+        swapSourcePid = null;
+        if (hint) {
+          hint.textContent = 'Invalid FPL formation (must keep 1 GKP, ≥3 DEF, ≥2 MID, ≥1 FWD).';
+          hint.style.color = 'var(--danger)';
+        }
+        return;
+      }
+
+      // Visually swap tileA and tileB in the DOM without reloading the page!
+      const parentA = tileA.parentNode;
+      const nextA = tileA.nextSibling;
+      const parentB = tileB.parentNode;
+      const nextB = tileB.nextSibling;
+      if (parentA && parentB) {
+        parentB.insertBefore(tileA, nextB);
+        parentA.insertBefore(tileB, nextA);
+        const sA = tileA.dataset.starter;
+        tileA.dataset.starter = tileB.dataset.starter;
+        tileB.dataset.starter = sA;
+      }
+      document.querySelectorAll('.player-tile.swap-selected').forEach(t => t.classList.remove('swap-selected'));
+      swapSourcePid = null;
+      swapCount += 1;
+      updateLineupStatus();
+
+      const applyBtn = document.getElementById('applySwapsBtn');
+      const countEl = document.getElementById('swapCount');
+      if (applyBtn && countEl) {
+        countEl.textContent = String(swapCount);
+        applyBtn.style.display = 'inline-block';
+      }
+      if (hint) {
+        hint.style.color = 'var(--accent)';
+        hint.textContent = `${swapCount} swap(s) staged on pitch — keep swapping, click ✓ Apply Swaps to recalculate, or ⚡ Optimize Lineup.`;
+      }
+    }
+
+    function submitWhatIfTransfer(form) {
+      const prevOut = document.getElementById('existingCustomOut')?.value || '';
+      const prevIn = document.getElementById('existingCustomIn')?.value || '';
+      const outSel = document.getElementById('customOutSelect');
+      const inSel = document.getElementById('customInSelect');
+      if (outSel && inSel && outSel.value && inSel.value && prevOut && prevIn) {
+        const outHidden = document.createElement('input');
+        outHidden.type = 'hidden';
+        outHidden.name = 'custom_out';
+        outHidden.value = prevOut + ',' + outSel.value;
+        const inHidden = document.createElement('input');
+        inHidden.type = 'hidden';
+        inHidden.name = 'custom_in';
+        inHidden.value = prevIn + ',' + inSel.value;
+        outSel.disabled = true;
+        inSel.disabled = true;
+        form.appendChild(outHidden);
+        form.appendChild(inHidden);
+      }
+      showLoading();
+      return true;
+    }
+
+    function quickTransferOut(pid) {
+      const drawer = document.getElementById('whatIfDrawer');
+      const outSel = document.getElementById('customOutSelect');
+      if (!drawer || !outSel) return;
+      drawer.open = true;
+      outSel.value = String(pid);
+      filterBuyOptions();
+      drawer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
     const scatterData = {{ scatter_json | safe }};
     Plotly.newPlot("scatter-chart", scatterData.data, scatterData.layout, {responsive: true});
 
@@ -1060,6 +1296,25 @@ DASHBOARD_HTML = """<!doctype html>
     Plotly.newPlot("bar-chart", barData.data, barData.layout, {responsive: true});
   </script>
   {% endif %}
+  <script>
+    function toggleModelInfo(e) {
+      if (e) e.stopPropagation();
+      const pop = document.getElementById('modelInfoPopover');
+      const btn = document.getElementById('modelInfoBtn');
+      if (!pop || !btn) return;
+      const isOpen = pop.classList.toggle('open');
+      btn.classList.toggle('active', isOpen);
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    }
+    document.addEventListener('click', function(e) {
+      const pop = document.getElementById('modelInfoPopover');
+      const btn = document.getElementById('modelInfoBtn');
+      if (pop && pop.classList.contains('open') && !pop.contains(e.target) && e.target !== btn) {
+        pop.classList.remove('open');
+        if (btn) { btn.classList.remove('active'); btn.setAttribute('aria-expanded', 'false'); }
+      }
+    });
+  </script>
 </body>
 </html>
 """
@@ -1518,56 +1773,70 @@ def create_app(
 
         raw_custom_out = request.args.get("custom_out", "").strip()
         raw_custom_in = request.args.get("custom_in", "").strip()
-        custom_out = int(raw_custom_out) if raw_custom_out.isdigit() else None
-        custom_in = int(raw_custom_in) if raw_custom_in.isdigit() else None
+        custom_out_ids = [int(v) for v in raw_custom_out.split(",") if v.strip().isdigit()]
+        custom_in_ids = [int(v) for v in raw_custom_in.split(",") if v.strip().isdigit()]
+        custom_out = ",".join(str(x) for x in custom_out_ids) if custom_out_ids else None
+        custom_in = ",".join(str(x) for x in custom_in_ids) if custom_in_ids else None
 
         res = ai_res
         custom_active = False
         ai_net_xpts: float | None = None
         custom_transfers_list: list[dict] = []
+        active_bank_tenths = bank_tenths
 
         if (
             current_squad_ids is not None
-            and custom_out is not None
-            and custom_in is not None
+            and custom_out_ids
+            and len(custom_out_ids) == len(custom_in_ids)
         ):
-            p_out_rows = proj_df[proj_df["player_id"] == custom_out]
-            p_in_rows = proj_df[proj_df["player_id"] == custom_in]
-            if p_out_rows.empty or p_in_rows.empty:
-                error_msg = "Selected player for custom transfer was not found."
-            elif custom_out not in current_squad_ids:
-                error_msg = "Player to sell must be in your current 15-man squad."
-            elif custom_in in current_squad_ids:
-                error_msg = "Player to buy is already in your squad."
-            else:
+            new_squad_ids = set(current_squad_ids)
+            new_sell_prices = dict(selling_prices or {})
+            new_bank = bank_tenths
+            pair_rows_out = []
+            pair_rows_in = []
+            swap_err: str | None = None
+
+            for out_id, in_id in zip(custom_out_ids, custom_in_ids, strict=False):
+                p_out_rows = proj_df[proj_df["player_id"] == out_id]
+                p_in_rows = proj_df[proj_df["player_id"] == in_id]
+                if p_out_rows.empty or p_in_rows.empty:
+                    swap_err = "Selected player for custom transfer was not found."
+                    break
+                if out_id not in new_squad_ids:
+                    swap_err = "Player to sell must be in your current 15-man squad."
+                    break
+                if in_id in new_squad_ids:
+                    swap_err = "Player to buy is already in your squad."
+                    break
                 p_out = p_out_rows.iloc[0]
                 p_in = p_in_rows.iloc[0]
-                sell_val = (selling_prices or {}).get(custom_out, int(p_out["now_cost_tenths"]))
-                buy_val = int(p_in["now_cost_tenths"])
-                new_bank = bank_tenths + sell_val - buy_val
-                new_squad_ids = (current_squad_ids - {custom_out}) | {custom_in}
-                club_counts = proj_df[proj_df["player_id"].isin(new_squad_ids)]["team_id"].value_counts()
-
                 if str(p_out["position"]) != str(p_in["position"]):
-                    error_msg = (
+                    swap_err = (
                         f"Invalid swap: cannot replace {p_out['web_name']} ({p_out['position']}) "
                         f"with {p_in['web_name']} ({p_in['position']}). Positions must match."
                     )
-                elif new_bank < 0:
-                    error_msg = (
-                        f"Insufficient funds for {p_out['web_name']} -> {p_in['web_name']}: "
-                        f"short by £{abs(new_bank) / 10:.1f}m."
-                    )
-                elif (club_counts > MAX_PLAYERS_PER_CLUB).any():
-                    error_msg = (
-                        f"Club limit exceeded: buying {p_in['web_name']} ({p_in['short_name']}) "
-                        f"would put more than {MAX_PLAYERS_PER_CLUB} players from that club."
-                    )
-                else:
-                    new_sell_prices = dict(selling_prices or {})
-                    new_sell_prices.pop(custom_out, None)
-                    new_sell_prices[custom_in] = buy_val
+                    break
+                sell_val = new_sell_prices.pop(out_id, int(p_out["now_cost_tenths"]))
+                buy_val = int(p_in["now_cost_tenths"])
+                new_bank = new_bank + sell_val - buy_val
+                new_sell_prices[in_id] = buy_val
+                new_squad_ids = (new_squad_ids - {out_id}) | {in_id}
+                pair_rows_out.append(p_out)
+                pair_rows_in.append(p_in)
 
+            club_counts = proj_df[proj_df["player_id"].isin(new_squad_ids)]["team_id"].value_counts()
+            if swap_err:
+                error_msg = swap_err
+            elif new_bank < 0:
+                error_msg = f"Insufficient funds for custom transfers: short by £{abs(new_bank) / 10:.1f}m."
+            elif (club_counts > MAX_PLAYERS_PER_CLUB).any():
+                error_msg = f"Club limit exceeded: max {MAX_PLAYERS_PER_CLUB} players allowed per club."
+            else:
+                hits_for_custom = max(0, len(custom_out_ids) - ft)
+                out_df_custom = pd.DataFrame(pair_rows_out)
+                in_df_custom = pd.DataFrame(pair_rows_in)
+
+                if request.args.get("opt_lineup") == "1":
                     locked_res = solve_fpl_squad(
                         proj_df,
                         current_squad_ids=new_squad_ids,
@@ -1575,41 +1844,118 @@ def create_app(
                         bank_tenths=new_bank,
                         free_transfers=0,
                         max_transfers=0,
+                        risk_mode=risk_mode,
                     )
-                    # Note: 1 custom transfer uses 1 FT; if ft == 0 (not possible via UI 1..5), 1 hit
-                    hits_for_custom = max(0, 1 - ft)
-                    custom_net = round(locked_res.starting_xi_xpts - 4.0 * hits_for_custom, 2)
-                    res = OptimizationResult(
-                        squad=locked_res.squad,
-                        starting_xi=locked_res.starting_xi,
-                        bench=locked_res.bench,
-                        captain_id=locked_res.captain_id,
-                        vice_captain_id=locked_res.vice_captain_id,
-                        transfers_in=p_in_rows,
-                        transfers_out=p_out_rows,
+                else:
+                    base_res = solve_fpl_squad(
+                        proj_df,
+                        current_squad_ids=current_squad_ids,
+                        selling_prices_tenths=selling_prices,
+                        bank_tenths=bank_tenths,
+                        free_transfers=0,
+                        max_transfers=0,
+                        risk_mode=risk_mode,
+                    )
+                    swapped_xi_ids = set(base_res.starting_xi["player_id"].astype(int).tolist())
+                    swapped_cap = base_res.captain_id
+                    swapped_vc = base_res.vice_captain_id
+                    for out_id, in_id in zip(custom_out_ids, custom_in_ids, strict=False):
+                        if out_id in swapped_xi_ids:
+                            swapped_xi_ids = (swapped_xi_ids - {out_id}) | {in_id}
+                        if swapped_cap == out_id:
+                            swapped_cap = in_id
+                        if swapped_vc == out_id:
+                            swapped_vc = in_id
+
+                    swapped_squad = proj_df[proj_df["player_id"].isin(new_squad_ids)].copy()
+                    swapped_squad["in_xi"] = swapped_squad["player_id"].astype(int).isin(swapped_xi_ids)
+                    swapped_squad["is_captain"] = swapped_squad["player_id"].astype(int) == swapped_cap
+                    swapped_xi = swapped_squad[swapped_squad["in_xi"]].sort_values(
+                        ["is_captain", "xpts"], ascending=[False, False]
+                    )
+                    swapped_bench_raw = swapped_squad[~swapped_squad["in_xi"]]
+                    swapped_bench = pd.concat(
+                        [
+                            swapped_bench_raw[swapped_bench_raw["position"] == "GKP"],
+                            swapped_bench_raw[swapped_bench_raw["position"] != "GKP"].sort_values(
+                                "xpts", ascending=False
+                            ),
+                        ],
+                        ignore_index=True,
+                    )
+                    swapped_xi_xpts = float(
+                        swapped_xi["xpts"].sum()
+                        + swapped_xi.loc[swapped_xi["is_captain"], "xpts"].sum()
+                    )
+                    swapped_hxpts = (
+                        float(swapped_squad["horizon_xpts"].sum())
+                        if "horizon_xpts" in swapped_squad.columns
+                        else float(swapped_squad["xpts"].sum())
+                    )
+                    locked_res = OptimizationResult(
+                        squad=swapped_squad.reset_index(drop=True),
+                        starting_xi=swapped_xi.reset_index(drop=True),
+                        bench=swapped_bench,
+                        captain_id=swapped_cap,
+                        vice_captain_id=swapped_vc,
+                        transfers_in=in_df_custom,
+                        transfers_out=out_df_custom,
                         hits_taken=hits_for_custom,
-                        net_xpts=custom_net,
-                        starting_xi_xpts=locked_res.starting_xi_xpts,
-                        horizon_squad_xpts=locked_res.horizon_squad_xpts,
+                        net_xpts=round(swapped_xi_xpts - 4.0 * hits_for_custom, 2),
+                        starting_xi_xpts=round(swapped_xi_xpts, 2),
+                        horizon_squad_xpts=round(swapped_hxpts, 2),
                         remaining_bank_tenths=new_bank,
                     )
-                    custom_active = True
-                    ai_net_xpts = ai_res.net_xpts
-                    custom_transfers_list = [
-                        {
-                            "position": str(p_out["position"]),
-                            "out_name": p_out["web_name"],
-                            "out_team": p_out["short_name"],
-                            "out_price": p_out["now_cost_tenths"] / 10.0,
-                            "out_xpts": p_out["xpts"],
-                            "out_hxpts": p_out["horizon_xpts"],
-                            "in_name": p_in["web_name"],
-                            "in_team": p_in["short_name"],
-                            "in_price": p_in["now_cost_tenths"] / 10.0,
-                            "in_xpts": p_in["xpts"],
-                            "in_hxpts": p_in["horizon_xpts"],
-                        }
-                    ]
+
+                custom_net = round(locked_res.starting_xi_xpts - 4.0 * hits_for_custom, 2)
+                res = OptimizationResult(
+                    squad=locked_res.squad,
+                    starting_xi=locked_res.starting_xi,
+                    bench=locked_res.bench,
+                    captain_id=locked_res.captain_id,
+                    vice_captain_id=locked_res.vice_captain_id,
+                    transfers_in=in_df_custom,
+                    transfers_out=out_df_custom,
+                    hits_taken=hits_for_custom,
+                    net_xpts=custom_net,
+                    starting_xi_xpts=locked_res.starting_xi_xpts,
+                    horizon_squad_xpts=locked_res.horizon_squad_xpts,
+                    remaining_bank_tenths=new_bank,
+                )
+                custom_active = True
+                ai_net_xpts = ai_res.net_xpts
+                active_bank_tenths = new_bank
+                custom_transfers_list = [
+                    {
+                        "position": str(p_out["position"]),
+                        "out_name": p_out["web_name"],
+                        "out_team": p_out["short_name"],
+                        "out_price": p_out["now_cost_tenths"] / 10.0,
+                        "out_xpts": p_out["xpts"],
+                        "out_hxpts": p_out["horizon_xpts"],
+                        "in_name": p_in["web_name"],
+                        "in_team": p_in["short_name"],
+                        "in_price": p_in["now_cost_tenths"] / 10.0,
+                        "in_xpts": p_in["xpts"],
+                        "in_hxpts": p_in["horizon_xpts"],
+                    }
+                    for p_out, p_in in zip(pair_rows_out, pair_rows_in, strict=False)
+                ]
+                # Refresh What-If dropdown options for subsequent transfers
+                current_squad_options = []
+                for d in (
+                    proj_df[proj_df["player_id"].isin(new_squad_ids)]
+                    .sort_values(["position", "xpts"], ascending=[True, False])
+                    .to_dict(orient="records")
+                ):
+                    d["sell_price"] = new_sell_prices.get(int(d["player_id"]), int(d["now_cost_tenths"]))
+                    current_squad_options.append(d)
+                buy_options = (
+                    proj_df[~proj_df["player_id"].isin(new_squad_ids)]
+                    .sort_values("horizon_xpts", ascending=False)
+                    .head(150)
+                    .to_dict(orient="records")
+                )
 
         # Optional custom lineup / formation / captain override
         raw_xi_ids = [int(v) for v in request.args.getlist("xi") if v.isdigit()]
@@ -1906,7 +2252,7 @@ def create_app(
             ),
             team_id_str=team_id_str,
             error_msg=error_msg,
-            base_bank_tenths=bank_tenths,
+            base_bank_tenths=active_bank_tenths,
             custom_active=custom_active,
             manual_xi_active=manual_xi_active,
             ai_net_xpts=ai_net_xpts,
