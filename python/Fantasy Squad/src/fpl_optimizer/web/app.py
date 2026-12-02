@@ -126,7 +126,15 @@ DASHBOARD_HTML = """<!doctype html>
     .ctrl-group label {
       font-size: 0.68rem; font-weight: 700; text-transform: uppercase;
       color: var(--muted); letter-spacing: 0.06em; padding-left: 2px;
+      display: inline-flex; align-items: center; gap: 5px;
     }
+    .info-tip {
+      display: inline-grid; place-items: center; width: 14px; height: 14px;
+      border-radius: 999px; font-size: 0.62rem; font-weight: 800;
+      background: rgba(148, 163, 184, 0.18); color: var(--text);
+      cursor: help; text-transform: none;
+    }
+    .info-tip:hover { background: var(--accent-soft); color: var(--accent); }
     select, input[type="text"], input[type="number"] {
       background: rgba(6, 9, 19, 0.75); color: var(--text);
       border: 1px solid var(--border-strong); border-radius: 11px;
@@ -452,10 +460,13 @@ DASHBOARD_HTML = """<!doctype html>
           <input type="text" name="team_id" value="{{ team_id_str }}" placeholder="Enter FPL ID" style="width: 140px;" />
         </div>
         <div class="ctrl-group">
-          <label>Model</label>
+          <label>
+            <span>Model</span>
+            <span class="info-tip" title="AI Predictor (ML): Trained on 10 seasons of xG, xA, minutes, odds &amp; fixture data (recommended).&#10;Form &amp; Fixture Formula: Simple rule-based average of recent 5-GW form, season PPG &amp; fixture difficulty.">?</span>
+          </label>
           <select name="model" {% if has_data %}onchange="showLoading(); this.form.submit()"{% endif %}>
-            <option value="ml" {% if model == 'ml' %}selected{% endif %}>Two-Stage XGBoost</option>
-            <option value="baseline" {% if model == 'baseline' %}selected{% endif %}>Baseline Heuristic</option>
+            <option value="ml" {% if model == 'ml' %}selected{% endif %}>AI Predictor (ML &middot; Recommended)</option>
+            <option value="baseline" {% if model == 'baseline' %}selected{% endif %}>Form &amp; Fixture Formula (Simple)</option>
           </select>
         </div>
         <div class="ctrl-group">
@@ -1234,7 +1245,7 @@ def create_app(
         use_ml = selected_model == "ml" and model_path.exists() and gold_db.exists()
         resolved_model = "ml" if use_ml else "baseline"
         resolved_label = (
-            "Hybrid ML Ensemble (XGB + HGB + Poisson)" if use_ml else "Baseline Heuristic"
+            "AI Predictor (XGB + HGB + Poisson)" if use_ml else "Form & Fixture Formula"
         )
         s_mtime = silver_db.stat().st_mtime if silver_db.exists() else 0.0
         g_mtime = gold_db.stat().st_mtime if (use_ml and gold_db.exists()) else 0.0
@@ -1272,9 +1283,9 @@ def create_app(
             wildcard = True
         use_ml_default = model == "ml" and model_path.exists() and gold_db.exists()
         model_label = (
-            "Hybrid ML Ensemble (XGB + HGB + Poisson)"
+            "AI Predictor (XGB + HGB + Poisson)"
             if use_ml_default
-            else "Baseline Heuristic"
+            else "Form & Fixture Formula"
         )
 
         # If neither a Team ID nor Wildcard mode was submitted, show the blank prompt
