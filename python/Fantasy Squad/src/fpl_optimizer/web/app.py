@@ -248,10 +248,10 @@ DASHBOARD_HTML = """<!doctype html>
       display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; position: relative; z-index: 1;
     }
     .player-tile {
-      width: 116px; background: rgba(9, 14, 28, 0.88);
+      width: 136px; background: rgba(9, 14, 28, 0.9);
       backdrop-filter: blur(8px);
       border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 13px; padding: 10px 9px; text-align: center;
+      border-radius: 13px; padding: 8px 8px; text-align: center;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
       transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
@@ -263,12 +263,12 @@ DASHBOARD_HTML = """<!doctype html>
       border-color: var(--accent);
       box-shadow: 0 0 0 2px rgba(0, 255, 135, 0.28), 0 10px 24px rgba(0, 255, 135, 0.18);
     }
-    .tile-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.7rem; margin-bottom: 4px; }
-    .kit-wrap { position: relative; display: inline-flex; align-items: center; justify-content: center; margin: 2px 0 3px; }
-    .kit-svg { width: 32px; height: 26px; filter: drop-shadow(0 3px 6px rgba(0,0,0,0.45)); }
+    .tile-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.68rem; margin-bottom: 3px; }
+    .kit-wrap { position: relative; display: inline-flex; align-items: center; justify-content: center; margin: 1px 0 2px; }
+    .kit-svg { width: 28px; height: 22px; filter: drop-shadow(0 3px 6px rgba(0,0,0,0.45)); }
     .inj-badge {
-      position: absolute; bottom: -2px; right: -8px;
-      font-size: 0.6rem; font-weight: 900; padding: 1px 4px; border-radius: 999px;
+      position: absolute; top: -2px; right: -12px;
+      font-size: 0.58rem; font-weight: 900; padding: 1px 4px; border-radius: 999px;
       border: 1px solid rgba(6, 9, 19, 0.9); line-height: 1.1;
     }
     .inj-0 { background: #ef4444; color: #fff; }
@@ -292,11 +292,11 @@ DASHBOARD_HTML = """<!doctype html>
     .hz-pill:hover { color: var(--text); background: rgba(255,255,255,0.05); }
     .hz-pill.active { background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(0,255,135,0.3); }
     .fdr-strip {
-      display: flex; justify-content: center; flex-wrap: wrap; gap: 3px; margin-top: 5px;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; margin-top: 5px;
     }
     .fdr-mini {
-      padding: 2px 4px; border-radius: 5px; font-size: 0.61rem; font-weight: 800;
-      letter-spacing: -0.01em; line-height: 1.15;
+      padding: 2px 2px; border-radius: 4px; font-size: 0.56rem; font-weight: 800;
+      letter-spacing: -0.02em; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .chk-pill {
       display: inline-flex; align-items: center; gap: 7px; cursor: pointer;
@@ -539,6 +539,11 @@ DASHBOARD_HTML = """<!doctype html>
         <div class="kpi-sub">After transfer hit penalties</div>
       </div>
       <div class="kpi-card">
+        <div class="kpi-label">Squad Rating</div>
+        <div class="kpi-val" style="color: {% if squad_rating_pct >= 90 %}var(--accent){% elif squad_rating_pct >= 75 %}var(--def){% else %}var(--gkp){% endif %};">{{ squad_rating_pct }}%</div>
+        <div class="kpi-sub">vs. Optimal AI Squad ({{ horizon }}GW)</div>
+      </div>
+      <div class="kpi-card">
         <div class="kpi-label">Captain &rarr; Vice</div>
         <div class="kpi-val" style="font-size: 1.2rem;">{{ captain_name }} &rarr; {{ vice_name }}</div>
         <div class="kpi-sub">Top projected starters</div>
@@ -592,10 +597,23 @@ DASHBOARD_HTML = """<!doctype html>
                     </div>
                     <div class="kit-wrap">
                       <svg class="kit-svg" viewBox="0 0 36 32" aria-hidden="true">
-                        <path d="M11 3 L14 6 L22 6 L25 3 L33 7 L30 14 L26 12 L26 29 L10 29 L10 12 L6 14 L3 7 Z" fill="{{ p.kit_primary }}" stroke="{{ p.kit_secondary }}" stroke-width="1.6" stroke-linejoin="round"/>
+                        <path d="M11 3 L14 6 L22 6 L25 3 L33 7 L30 14 L26 12 L26 29 L10 29 L10 12 L6 14 L3 7 Z" fill="{{ p.kit_primary }}" stroke="{{ p.kit_border }}" stroke-width="1.5" stroke-linejoin="round"/>
+                        {% if p.kit_style == 'stripes' %}
+                          <rect x="12.2" y="6.5" width="2.6" height="21.8" fill="{{ p.kit_secondary }}"/>
+                          <rect x="16.7" y="6.5" width="2.6" height="21.8" fill="{{ p.kit_secondary }}"/>
+                          <rect x="21.2" y="6.5" width="2.6" height="21.8" fill="{{ p.kit_secondary }}"/>
+                        {% elif p.kit_style == 'sleeves' %}
+                          <path d="M11 3 L10 12 L6 14 L3 7 Z" fill="{{ p.kit_secondary }}"/>
+                          <path d="M25 3 L26 12 L30 14 L33 7 Z" fill="{{ p.kit_secondary }}"/>
+                        {% elif p.kit_style == 'pinstripe' %}
+                          <rect x="14.2" y="6.8" width="1" height="21.2" fill="{{ p.kit_secondary }}" opacity="0.75"/>
+                          <rect x="20.8" y="6.8" width="1" height="21.2" fill="{{ p.kit_secondary }}" opacity="0.75"/>
+                        {% elif p.kit_style == 'collar' %}
+                          <path d="M13 4 L18 9.5 L23 4" fill="none" stroke="{{ p.kit_secondary }}" stroke-width="2" stroke-linecap="round"/>
+                        {% endif %}
                       </svg>
-                      {% if p.avail_pct is not none %}
-                        <span class="inj-badge {% if p.avail_pct == 0 %}inj-0{% else %}inj-warn{% endif %}" title="{{ p.news|default('Fitness doubt') }}">{{ p.avail_pct }}%</span>
+                      {% if p.avail_badge %}
+                        <span class="inj-badge {% if p.avail_badge == '0%' %}inj-0{% else %}inj-warn{% endif %}" title="{{ p.news|default('Fitness doubt') }}">{{ p.avail_badge }}</span>
                       {% endif %}
                     </div>
                     <div class="tile-name" title="{{ p.web_name }}">{{ p.web_name }}</div>
@@ -624,17 +642,30 @@ DASHBOARD_HTML = """<!doctype html>
           <div class="bench-strip">
             <div class="bench-label">Bench (Auto-Sub Order)</div>
             {% for b in bench_rows %}
-              <div class="player-tile" style="width: 124px;">
+              <div class="player-tile" style="width: 136px;">
                 <div class="tile-top">
                   <span class="pos pos-{{ b.position }}">{{ b.position }}</span>
                   <span style="color:var(--muted);">#{{ loop.index }}</span>
                 </div>
                 <div class="kit-wrap">
                   <svg class="kit-svg" viewBox="0 0 36 32" aria-hidden="true">
-                    <path d="M11 3 L14 6 L22 6 L25 3 L33 7 L30 14 L26 12 L26 29 L10 29 L10 12 L6 14 L3 7 Z" fill="{{ b.kit_primary }}" stroke="{{ b.kit_secondary }}" stroke-width="1.6" stroke-linejoin="round"/>
+                    <path d="M11 3 L14 6 L22 6 L25 3 L33 7 L30 14 L26 12 L26 29 L10 29 L10 12 L6 14 L3 7 Z" fill="{{ b.kit_primary }}" stroke="{{ b.kit_border }}" stroke-width="1.5" stroke-linejoin="round"/>
+                    {% if b.kit_style == 'stripes' %}
+                      <rect x="12.2" y="6.5" width="2.6" height="21.8" fill="{{ b.kit_secondary }}"/>
+                      <rect x="16.7" y="6.5" width="2.6" height="21.8" fill="{{ b.kit_secondary }}"/>
+                      <rect x="21.2" y="6.5" width="2.6" height="21.8" fill="{{ b.kit_secondary }}"/>
+                    {% elif b.kit_style == 'sleeves' %}
+                      <path d="M11 3 L10 12 L6 14 L3 7 Z" fill="{{ b.kit_secondary }}"/>
+                      <path d="M25 3 L26 12 L30 14 L33 7 Z" fill="{{ b.kit_secondary }}"/>
+                    {% elif b.kit_style == 'pinstripe' %}
+                      <rect x="14.2" y="6.8" width="1" height="21.2" fill="{{ b.kit_secondary }}" opacity="0.75"/>
+                      <rect x="20.8" y="6.8" width="1" height="21.2" fill="{{ b.kit_secondary }}" opacity="0.75"/>
+                    {% elif b.kit_style == 'collar' %}
+                      <path d="M13 4 L18 9.5 L23 4" fill="none" stroke="{{ b.kit_secondary }}" stroke-width="2" stroke-linecap="round"/>
+                    {% endif %}
                   </svg>
-                  {% if b.avail_pct is not none %}
-                    <span class="inj-badge {% if b.avail_pct == 0 %}inj-0{% else %}inj-warn{% endif %}" title="{{ b.news|default('Fitness doubt') }}">{{ b.avail_pct }}%</span>
+                  {% if b.avail_badge %}
+                    <span class="inj-badge {% if b.avail_badge == '0%' %}inj-0{% else %}inj-warn{% endif %}" title="{{ b.news|default('Fitness doubt') }}">{{ b.avail_badge }}</span>
                   {% endif %}
                 </div>
                 <div class="tile-name">{{ b.web_name }}</div>
@@ -831,8 +862,8 @@ DASHBOARD_HTML = """<!doctype html>
               <td>{{ loop.index }}</td>
               <td>
                 <strong>{{ row.web_name }}</strong>
-                {% if row.avail_pct is not none %}
-                  <span class="inj-inline {% if row.avail_pct == 0 %}inj-0{% else %}inj-warn{% endif %}" title="{{ row.news|default('Fitness doubt') }}">{{ row.avail_pct }}%</span>
+                {% if row.avail_badge %}
+                  <span class="inj-inline {% if row.avail_badge == '0%' %}inj-0{% else %}inj-warn{% endif %}" title="{{ row.news|default('Fitness doubt') }}">{{ row.avail_badge }}</span>
                 {% endif %}
               </td>
               <td>{{ row.short_name }}</td>
@@ -1122,57 +1153,60 @@ def _fetch_live_manager_context(
     return squad_ids, selling_prices, bank_tenths, total_budget_tenths, team_name, chips_played
 
 
-TEAM_KIT_COLORS: dict[str, tuple[str, str]] = {
-    "ARS": ("#ef0107", "#ffffff"),
-    "AVL": ("#670e36", "#95bfe5"),
-    "BHA": ("#0057b8", "#ffffff"),
-    "BOU": ("#da291c", "#111111"),
-    "BRE": ("#e30613", "#ffffff"),
-    "BUR": ("#6c1d45", "#99d6ea"),
-    "CHE": ("#034694", "#ffffff"),
-    "COV": ("#4aa6e8", "#ffffff"),
-    "CRY": ("#1b458f", "#c4122e"),
-    "EVE": ("#003399", "#ffffff"),
-    "FUL": ("#ffffff", "#111111"),
-    "HUL": ("#f59e0b", "#111111"),
-    "IPS": ("#0057b8", "#ffffff"),
-    "LEE": ("#ffffff", "#ffcd00"),
-    "LEI": ("#003090", "#fdbe11"),
-    "LIV": ("#c8102e", "#ffffff"),
-    "MCI": ("#6cabdd", "#ffffff"),
-    "MUN": ("#da291c", "#111111"),
-    "NEW": ("#241f20", "#ffffff"),
-    "NFO": ("#dd0000", "#ffffff"),
-    "SOU": ("#d71920", "#ffffff"),
-    "SUN": ("#eb172b", "#ffffff"),
-    "TOT": ("#ffffff", "#132257"),
-    "WHU": ("#7a263a", "#1bb1e7"),
-    "WOL": ("#fdb913", "#231f20"),
+# (primary_hex, secondary_hex, border_hex, style: solid|stripes|sleeves|pinstripe|collar)
+TEAM_KITS: dict[str, tuple[str, str, str, str]] = {
+    "ARS": ("#ef0107", "#ffffff", "#ffffff", "sleeves"),     # Red body, white sleeves
+    "AVL": ("#670e36", "#95bfe5", "#95bfe5", "sleeves"),     # Claret body, sky-blue sleeves
+    "BHA": ("#0057b8", "#ffffff", "#ffffff", "stripes"),     # Blue & white stripes
+    "BOU": ("#da291c", "#111827", "#111827", "stripes"),     # Red & black stripes
+    "BRE": ("#e30613", "#ffffff", "#111827", "stripes"),     # Red & white stripes, black trim
+    "BUR": ("#6c1d45", "#99d6ea", "#99d6ea", "sleeves"),     # Claret & sky-blue sleeves
+    "CHE": ("#034694", "#ffffff", "#dba111", "collar"),      # Royal blue, gold/white trim
+    "COV": ("#38bdf8", "#0f172a", "#ffffff", "stripes"),     # Sky blue & navy stripes
+    "CRY": ("#1b458f", "#c4122e", "#ffffff", "stripes"),     # Blue & red stripes
+    "EVE": ("#003399", "#ffffff", "#ffffff", "collar"),      # Everton blue, white collar
+    "FUL": ("#ffffff", "#111827", "#cc0000", "sleeves"),     # White body, black sleeves
+    "HUL": ("#f59e0b", "#111827", "#111827", "stripes"),     # Amber & black stripes
+    "IPS": ("#1d4ed8", "#ffffff", "#ffffff", "pinstripe"),   # Royal blue, white pinstripes
+    "LEE": ("#f8fafc", "#facc15", "#1d4ed8", "collar"),      # White, yellow/blue collar
+    "LIV": ("#c8102e", "#f6eb61", "#ffffff", "collar"),      # Liverpool red, gold/white trim
+    "MCI": ("#6cabdd", "#ffffff", "#1c2c5b", "collar"),      # Sky blue, white/navy trim
+    "MUN": ("#da291c", "#111827", "#ffffff", "collar"),      # Man Utd red, black collar
+    "NEW": ("#111827", "#ffffff", "#ffffff", "stripes"),     # Black & white stripes
+    "NFO": ("#dd0000", "#ffffff", "#ffffff", "pinstripe"),   # Garibaldi red, white pinstripe
+    "SOU": ("#d71920", "#ffffff", "#111827", "stripes"),     # Red & white stripes
+    "SUN": ("#dc2626", "#ffffff", "#111827", "stripes"),     # Red & white stripes, black trim
+    "TOT": ("#f8fafc", "#132257", "#132257", "sleeves"),     # Lilywhite, navy sleeves
+    "WHU": ("#7a263a", "#1bb1e7", "#1bb1e7", "sleeves"),     # Claret, sky-blue sleeves
+    "WOL": ("#fdb913", "#111827", "#111827", "collar"),      # Old gold, black collar
 }
 
 
-def _kit_colors(short_name: object, position: object) -> tuple[str, str]:
-    """Return (primary_hex, secondary_hex) for a club's jersey icon."""
+def _kit_design(short_name: object, position: object) -> tuple[str, str, str, str]:
+    """Return (primary_hex, secondary_hex, border_hex, style) for a club's jersey."""
     if str(position) == "GKP":
-        return ("#10b981", "#fef08a")
-    return TEAM_KIT_COLORS.get(str(short_name or "").upper(), ("#334155", "#94a3b8"))
+        return ("#10b981", "#064e3b", "#fef08a", "collar")
+    return TEAM_KITS.get(
+        str(short_name or "").upper(),
+        ("#334155", "#94a3b8", "#94a3b8", "solid"),
+    )
 
 
-def _avail_pct(status: object, chance: object) -> int | None:
-    """Return injury/doubt percentage (< 100) for badge display, or None if fully fit."""
+def _avail_badge(status: object, chance: object) -> str:
+    """Return injury/doubt badge string (e.g. '0%', '75%') or '' if fully fit."""
     st = str(status or "a").lower()
     if st in ("i", "s", "u", "n"):
-        return 0
+        return "0%"
     if chance is not None and pd.notna(chance):
         try:
             c_int = int(float(chance))
             if 0 <= c_int < 100:
-                return c_int
+                return f"{c_int}%"
         except (TypeError, ValueError):
             pass
     if st == "d":
-        return 75
-    return None
+        return "75%"
+    return ""
 
 
 def _safe_int(raw: str | None, default: int, lo: int, hi: int) -> int:
@@ -1194,6 +1228,7 @@ def create_app(
     app = Flask(__name__)
     proj_cache: dict[tuple[str, int, float, float, float], tuple[int, pd.DataFrame]] = {}
     chip_cache: dict[tuple, object] = {}
+    opt_bench_cache: dict[tuple, OptimizationResult] = {}
 
     def _get_projections(selected_model: str, horizon: int) -> tuple[str, str, int, pd.DataFrame]:
         use_ml = selected_model == "ml" and model_path.exists() and gold_db.exists()
@@ -1414,14 +1449,16 @@ def create_app(
         proj_df["next3_fx"] = proj_df["team_id"].map(
             lambda tid: team_next3_fx.get(int(tid), [("BGW", 0), ("BGW", 0), ("BGW", 0)])
         )
-        kit_pairs = [
-            _kit_colors(sn, pos)
+        kit_specs = [
+            _kit_design(sn, pos)
             for sn, pos in zip(proj_df["short_name"], proj_df["position"], strict=False)
         ]
-        proj_df["kit_primary"] = [kp[0] for kp in kit_pairs]
-        proj_df["kit_secondary"] = [kp[1] for kp in kit_pairs]
-        proj_df["avail_pct"] = [
-            _avail_pct(st, ch)
+        proj_df["kit_primary"] = [ks[0] for ks in kit_specs]
+        proj_df["kit_secondary"] = [ks[1] for ks in kit_specs]
+        proj_df["kit_border"] = [ks[2] for ks in kit_specs]
+        proj_df["kit_style"] = [ks[3] for ks in kit_specs]
+        proj_df["avail_badge"] = [
+            _avail_badge(st, ch)
             for st, ch in zip(
                 proj_df.get("status", pd.Series("a", index=proj_df.index)),
                 proj_df.get("chance_of_playing_next_round", pd.Series(None, index=proj_df.index)),
@@ -1796,6 +1833,36 @@ def create_app(
             )
         chip_plan = chip_cache[chip_key]
 
+        if current_squad_ids is not None:
+            hold_res = solve_fpl_squad(
+                proj_df,
+                current_squad_ids=current_squad_ids,
+                free_transfers=0,
+                max_transfers=0,
+                risk_mode=risk_mode,
+            )
+            bench_key = (model, target_gw, horizon, total_budget_tenths, risk_mode, s_mtime, g_mtime, m_mtime)
+            if bench_key not in opt_bench_cache:
+                if len(opt_bench_cache) > 16:
+                    opt_bench_cache.clear()
+                opt_bench_cache[bench_key] = solve_fpl_squad(
+                    proj_df,
+                    total_budget_tenths=total_budget_tenths,
+                    risk_mode=risk_mode,
+                )
+            opt_res = opt_bench_cache[bench_key]
+            if horizon == 1:
+                cur_val, opt_val = hold_res.starting_xi_xpts, opt_res.starting_xi_xpts
+            else:
+                cur_val, opt_val = hold_res.horizon_squad_xpts, opt_res.horizon_squad_xpts
+            squad_rating_pct = (
+                int(round(max(0.0, min(100.0, (cur_val / opt_val) * 100.0))))
+                if opt_val > 0
+                else 100
+            )
+        else:
+            squad_rating_pct = 100
+
         max_affordable_tenths = (
             bank_tenths
             + max((d["sell_price"] for d in current_squad_options), default=0)
@@ -1806,6 +1873,7 @@ def create_app(
         return render_template_string(
             DASHBOARD_HTML,
             has_data=True,
+            squad_rating_pct=squad_rating_pct,
             max_affordable_tenths=max_affordable_tenths,
             target_gw=target_gw,
             current_gw_num=current_gw_num,
