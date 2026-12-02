@@ -1047,6 +1047,7 @@ def create_app(
     """Create the Flask web application."""
     app = Flask(__name__)
     proj_cache: dict[tuple[str, int, float, float, float], tuple[int, pd.DataFrame]] = {}
+    chip_cache: dict[tuple, object] = {}
 
     def _get_projections(selected_model: str, horizon: int) -> tuple[str, str, int, pd.DataFrame]:
         use_ml = selected_model == "ml" and model_path.exists() and gold_db.exists()
@@ -1586,17 +1587,34 @@ def create_app(
         explorer_df = proj_df.head(100).copy()
         explorer_df["val_per_m"] = explorer_df["xpts"] / (explorer_df["now_cost_tenths"] / 10.0)
 
-        chip_plan = analyze_chip_timing(
-            silver_db=silver_db,
-            gold_db=gold_db,
-            model_path=model_path,
-            current_squad_ids=current_squad_ids,
-            total_budget_tenths=total_budget_tenths,
-            start_gw=target_gw,
-            lookahead_gws=6,
-            use_ml=(model == "ml"),
-            used_chips=used_chips,
+        s_mtime = silver_db.stat().st_mtime if silver_db.exists() else 0.0
+        g_mtime = gold_db.stat().st_mtime if (model == "ml" and gold_db.exists()) else 0.0
+        m_mtime = model_path.stat().st_mtime if (model == "ml" and model_path.exists()) else 0.0
+        chip_key = (
+            model,
+            target_gw,
+            frozenset(current_squad_ids) if current_squad_ids else None,
+            total_budget_tenths,
+            tuple(sorted(used_chips.items())),
+            s_mtime,
+            g_mtime,
+            m_mtime,
         )
+        if chip_key not in chip_cache:
+            if len(chip_cache) > 16:
+                chip_cache.clear()
+            chip_cache[chip_key] = analyze_chip_timing(
+                silver_db=silver_db,
+                gold_db=gold_db,
+                model_path=model_path,
+                current_squad_ids=current_squad_ids,
+                total_budget_tenths=total_budget_tenths,
+                start_gw=target_gw,
+                lookahead_gws=6,
+                use_ml=(model == "ml"),
+                used_chips=used_chips,
+            )
+        chip_plan = chip_cache[chip_key]
 
         return render_template_string(
             DASHBOARD_HTML,

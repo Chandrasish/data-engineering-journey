@@ -19,10 +19,11 @@ from fpl_optimizer.config import (
     GOLD_DIR,
     MODELS_DIR,
     POSITION_MAP,
+    REPO_ROOT,
     SILVER_DIR,
     get_settings,
 )
-from fpl_optimizer.features.build_gold import build_gold_features
+from fpl_optimizer.features.build_gold import build_gold_features, export_current_season_gold
 from fpl_optimizer.ingestion.bronze import find_latest_snapshot, ingest_fpl_snapshot
 from fpl_optimizer.ingestion.fpl_api import FPLClient
 from fpl_optimizer.ingestion.historical import (
@@ -295,8 +296,12 @@ def _cmd_optimize(args: argparse.Namespace) -> int:
     return 0
 
 
-def _cmd_build_gold(_args: argparse.Namespace) -> int:
-    gold_db = build_gold_features(silver_db=SILVER_DIR / "fpl.db", gold_root=GOLD_DIR)
+def _cmd_build_gold(args: argparse.Namespace) -> int:
+    gold_db = build_gold_features(
+        silver_db=SILVER_DIR / "fpl.db",
+        gold_root=GOLD_DIR,
+        incremental=bool(getattr(args, "current_only", False)),
+    )
     with sqlite3.connect(gold_db) as conn:
         count = conn.execute("SELECT COUNT(*) FROM gold_player_features").fetchone()[0]
         seasons = [
@@ -307,6 +312,10 @@ def _cmd_build_gold(_args: argparse.Namespace) -> int:
         ]
     print(f"Gold feature store built: {gold_db}")
     print(f"Rows: {count:,} | Seasons: {', '.join(seasons)}")
+    release_dir = REPO_ROOT / "dist" / "fpl-ml-assets"
+    if release_dir.exists():
+        export_current_season_gold(gold_db, release_dir / "gold.db")
+        print(f"Synced current-season release asset: {release_dir / 'gold.db'}")
     return 0
 
 
@@ -314,6 +323,10 @@ def _cmd_train(_args: argparse.Namespace) -> int:
     model_path, importances = train_and_save_model(
         gold_db=GOLD_DIR / "gold.db", models_root=MODELS_DIR
     )
+    release_dir = REPO_ROOT / "dist" / "fpl-ml-assets"
+    if release_dir.exists():
+        import shutil
+        shutil.copy2(model_path, release_dir / model_path.name)
     print(f"Trained Two-Stage XGBoost bundle saved to: {model_path}\n")
     print("Top 10 Features (Stage-2 Points Regressor Importance):")
     print(f"{'Feature':<24} {'Play Clf':>10} {'Pts Reg':>10}")
@@ -427,10 +440,16 @@ def _cmd_run_weekly(args: argparse.Namespace) -> int:
         ingest_live_epl_odds(settings.odds_api_key, bronze_root=BRONZE_DIR)
 
     build_silver_warehouse(bronze_root=BRONZE_DIR, silver_root=SILVER_DIR)
-    build_gold_features(silver_db=SILVER_DIR / "fpl.db", gold_root=GOLD_DIR)
+    gold_db = build_gold_features(silver_db=SILVER_DIR / "fpl.db", gold_root=GOLD_DIR, incremental=True)
+    release_dir = REPO_ROOT / "dist" / "fpl-ml-assets"
+    if release_dir.exists():
+        export_current_season_gold(gold_db, release_dir / "gold.db")
 
     if not args.skip_train:
-        train_and_save_model(gold_db=GOLD_DIR / "gold.db", models_root=MODELS_DIR)
+        model_path, _ = train_and_save_model(gold_db=GOLD_DIR / "gold.db", models_root=MODELS_DIR)
+        if release_dir.exists():
+            import shutil
+            shutil.copy2(model_path, release_dir / model_path.name)
 
     opt_args = argparse.Namespace(
         gw=args.gw,
@@ -577,6 +596,11 @@ def build_parser() -> argparse.ArgumentParser:
     gold_parser = subparsers.add_parser(
         "build-gold",
         help="Build leak-free Gold feature store (data/gold/gold.db).",
+    )
+    gold_parser.add_argument(
+        "--current-only",
+        action="store_true",
+        help="Keep static historical seasons in gold.db and recompute only the current season.",
     )
     gold_parser.set_defaults(func=_cmd_build_gold)
 

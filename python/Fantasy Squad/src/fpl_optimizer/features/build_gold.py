@@ -366,24 +366,60 @@ def compute_player_features(
 def build_gold_features(
     silver_db: Path = SILVER_DIR / "fpl.db",
     gold_root: Path = GOLD_DIR,
+    incremental: bool = False,
 ) -> Path:
-    """Materialize `gold_player_features` into data/gold/gold.db."""
+    """Materialize `gold_player_features` into data/gold/gold.db.
+
+    When `incremental=True` and `gold.db` already exists, static historical seasons
+    are preserved and only the latest season is recomputed (using the prior season
+    for `prev_season_ppg` and `prev_us_*` carryover).
+    """
     if not silver_db.exists():
         raise FileNotFoundError(f"Silver DB not found at {silver_db}. Run `build-silver` first.")
 
+    gold_root.mkdir(parents=True, exist_ok=True)
+    gold_db = gold_root / "gold.db"
+
     with sqlite3.connect(silver_db) as conn:
-        pgw = pd.read_sql("SELECT * FROM player_gw_stats", conn)
         tables = {
             r[0]
             for r in conn.execute(
                 "SELECT name FROM sqlite_master WHERE type='table'"
             ).fetchall()
         }
-        match_odds = (
-            pd.read_sql("SELECT * FROM match_odds", conn)
-            if "match_odds" in tables
-            else pd.DataFrame()
-        )
+        seasons = [
+            str(r[0])
+            for r in conn.execute(
+                "SELECT DISTINCT season FROM player_gw_stats ORDER BY season"
+            ).fetchall()
+        ]
+        use_incremental = incremental and gold_db.exists() and len(seasons) >= 2
+        if use_incremental:
+            target_seasons = seasons[-2:]
+            current_season = seasons[-1]
+            placeholders = ",".join("?" for _ in target_seasons)
+            pgw = pd.read_sql(
+                f"SELECT * FROM player_gw_stats WHERE season IN ({placeholders})",
+                conn,
+                params=target_seasons,
+            )
+            match_odds = (
+                pd.read_sql(
+                    f"SELECT * FROM match_odds WHERE season IN ({placeholders})",
+                    conn,
+                    params=target_seasons,
+                )
+                if "match_odds" in tables
+                else pd.DataFrame()
+            )
+        else:
+            current_season = None
+            pgw = pd.read_sql("SELECT * FROM player_gw_stats", conn)
+            match_odds = (
+                pd.read_sql("SELECT * FROM match_odds", conn)
+                if "match_odds" in tables
+                else pd.DataFrame()
+            )
         understat_df = (
             pd.read_sql("SELECT * FROM understat_player_season", conn)
             if "understat_player_season" in tables
@@ -392,19 +428,49 @@ def build_gold_features(
 
     gold_df = compute_player_features(pgw, match_odds=match_odds, understat_df=understat_df)
 
-    gold_root.mkdir(parents=True, exist_ok=True)
-    gold_db = gold_root / "gold.db"
     with sqlite3.connect(gold_db) as conn:
-        gold_df.to_sql("gold_player_features", conn, if_exists="replace", index=False)
+        if use_incremental and current_season is not None:
+            cur_df = gold_df[gold_df["season"] == current_season]
+            conn.execute("DELETE FROM gold_player_features WHERE season = ?", (current_season,))
+            cur_df.to_sql("gold_player_features", conn, if_exists="append", index=False)
+            written_rows = len(cur_df)
+        else:
+            gold_df.to_sql("gold_player_features", conn, if_exists="replace", index=False)
+            written_rows = len(gold_df)
         conn.execute(
             "CREATE INDEX IF NOT EXISTS idx_gold_season_gw "
             "ON gold_player_features (season, gameweek)"
         )
 
     logger.info(
-        "Built Gold feature store at %s (%d rows, %d columns)",
+        "Built Gold feature store at %s (%d rows written, %d columns, incremental=%s)",
         gold_db,
-        len(gold_df),
+        written_rows,
         len(gold_df.columns),
+        use_incremental,
     )
     return gold_db
+
+
+def export_current_season_gold(gold_db: Path, out_path: Path) -> Path:
+    """Export only the latest season from `gold.db` into `out_path` for lightweight deploy."""
+    with sqlite3.connect(gold_db) as src:
+        row = src.execute("SELECT MAX(season) FROM gold_player_features").fetchone()
+        latest_season = str(row[0]) if row and row[0] else ""
+        df = pd.read_sql(
+            "SELECT * FROM gold_player_features WHERE season = ?",
+            src,
+            params=(latest_season,),
+        )
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    if out_path.exists():
+        out_path.unlink()
+    with sqlite3.connect(out_path) as dst:
+        df.to_sql("gold_player_features", dst, if_exists="replace", index=False)
+        dst.execute(
+            "CREATE INDEX IF NOT EXISTS idx_gold_season_gw "
+            "ON gold_player_features (season, gameweek)"
+        )
+    logger.info("Exported current-season (%s, %d rows) Gold DB to %s", latest_season, len(df), out_path)
+    return out_path

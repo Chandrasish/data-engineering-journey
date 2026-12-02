@@ -110,9 +110,8 @@ def project_baseline_xpts(
     # Fallback to players.total_points / completed_gws if player_gw_stats lacks current season
     if season_pgw.empty:
         completed_gws = max(1, target_gw - 1)
-        approx_games = np.maximum(1.0, np.minimum(completed_gws, df["minutes"] / 70.0))
         df["season_ppg"] = np.where(
-            df["minutes"] > 0, df["total_points"] / approx_games, 0.0
+            df["minutes"] > 0, df["total_points"] / float(completed_gws), 0.0
         )
     df["recent_ppg"] = df["recent_ppg"].fillna(df["season_ppg"])
     df["base_ppg"] = 0.65 * df["recent_ppg"] + 0.35 * df["season_ppg"]
