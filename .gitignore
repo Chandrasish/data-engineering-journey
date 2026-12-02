@@ -217,6 +217,6 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-# FPL Squad Studio generated data & models
+# FPL Squad Studio generated data & models (built on Render during deploy)
 python/Fantasy Squad/data/
 python/Fantasy Squad/models/

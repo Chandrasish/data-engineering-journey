@@ -13,7 +13,14 @@ services:
     name: fpl-squad-studio
     runtime: python
     plan: free
-    buildCommand: pip install -r "python/Fantasy Squad/requirements.txt"
+    buildCommand: |
+      pip install -r "python/Fantasy Squad/requirements.txt"
+      mkdir -p "python/Fantasy Squad/data/gold" "python/Fantasy Squad/models"
+      curl -fSL "https://github.com/Chandrasish/data-engineering-journey/releases/download/fpl-ml-assets/gold.db" -o "python/Fantasy Squad/data/gold/gold.db"
+      curl -fSL "https://github.com/Chandrasish/data-engineering-journey/releases/download/fpl-ml-assets/fpl_xgb_bundle.joblib" -o "python/Fantasy Squad/models/fpl_xgb_bundle.joblib"
+      PYTHONPATH="python/Fantasy Squad/src" python -m fpl_optimizer.cli ingest
+      PYTHONPATH="python/Fantasy Squad/src" python -m fpl_optimizer.cli ingest-odds --seasons 2026-27
+      PYTHONPATH="python/Fantasy Squad/src" python -m fpl_optimizer.cli build-silver
     startCommand: gunicorn --chdir "python/Fantasy Squad" wsgi:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120
     envVars:
       - key: PYTHON_VERSION

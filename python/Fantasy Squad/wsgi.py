@@ -21,7 +21,7 @@ logger = logging.getLogger(__name__)
 
 
 def _ensure_silver_ready() -> None:
-    """Bootstrap live FPL Silver SQLite DB on ephemeral hosts (e.g. Render)."""
+    """Bootstrap live FPL Silver SQLite DB if missing on ephemeral hosts."""
     silver_db = SILVER_DIR / "fpl.db"
     if silver_db.exists():
         return
