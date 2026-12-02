@@ -1,0 +1,34 @@
+[project]
+name = "fpl-optimizer"
+version = "0.1.0"
+description = "Fantasy Premier League (FPL) data engineering, ML forecasting, and MILP squad optimization."
+readme = "README.md"
+authors = [
+    { name = "Chandrasish", email = "chandrasish.chakraborty@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "httpx>=0.28",
+    "pandas>=2.2",
+    "numpy>=2.0",
+    "scipy>=1.14",
+    "scikit-learn>=1.5",
+    "xgboost>=2.1",
+    "python-dotenv>=1.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+fpl-optimizer = "fpl_optimizer.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.12.11,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
