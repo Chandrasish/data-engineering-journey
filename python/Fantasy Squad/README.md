@@ -10,9 +10,10 @@ End-to-end Fantasy Premier League (FPL) data engineering, hybrid machine learnin
 3. **Gold (`data/gold/gold.db`)**: Strictly causal (`.shift(1)`) rolling player form, xG/xA overperformance, opponent strength, and implied odds features.
 4. **ML Engine (`models/fpl_xgb_bundle.joblib`)**: Position-specific Hybrid ML Ensemble (Two-Stage XGBoost + HistGradientBoosting + Dixon-Coles Poisson clean-sheet calibration) with walk-forward temporal backtesting.
 5. **MILP Optimizer (`scipy.optimize.milp`)**: Sparse MILP solver for exact 15-man squad selection, Starting XI, Captain/VC, Bench auto-sub order, transfer/hit optimization, chips (`bboost`, `3xc`, `freehit`, `wildcard`), and risk profiles (`balanced`, `safe`, `differential`).
-6. **Web Dashboard (`Flask + Plotly`)**: Dark-glass interactive studio at `http://127.0.0.1:5050` featuring:
-   - **Pitch & Transfers**: Tactical pitch with FDR pills, position-matched `SELL -> BUY` recommendations, custom lineup/captain override, and What-If transfer simulator.
-   - **Player Explorer & Value**: Interactive Price-vs-xPts scatter, top projected players chart, and searchable/filterable projections table.
+6. **Web Dashboard (`Flask + Plotly`)**: Dark-glass interactive studio at `http://127.0.0.1:5050` (with in-memory projection, chip-plan, and benchmark caching) featuring:
+   - **KPIs & Squad Rating %**: Projected Starting XI xPts, Net xPts, **Squad Rating %** vs. optimal AI squad, Captain/Vice, and Hits/Bank Left.
+   - **Pitch & Transfers**: Tactical pitch with distinct 20-club SVG jersey kits, 3-GW FDR fixture strips, injury/availability badges, quick `1 / 3 / 5 GW` horizon switcher, position-matched `SELL -> BUY` recommendations, custom lineup/captain override, and What-If transfer simulator.
+   - **Player Explorer & Value**: Interactive Price-vs-xPts scatter, top projected players chart, **Next 3 GWs** FDR strip, **Affordable only** filter, and searchable projections table.
    - **Chip Timing Planner**: 6-GW lookahead for Bench Boost, Triple Captain, Free Hit, and Wildcard, automatically respecting chips already played in the active half-season.
 
 ---
@@ -87,15 +88,24 @@ python -m fpl_optimizer.cli serve
 3. Adjust **Model** (`Hybrid ML` vs `Baseline Heuristic`), **Horizon** (`1`, `3`, or `5` GWs), **Free Transfers** (`1`–`5`), **Risk Profile**, **Chip**, or **Strategy**, and the dashboard recalculates automatically.
 
 ### Weekly Refresh (New Gameweek)
-When a new gameweek begins or you make transfers in FPL:
+When a new gameweek finishes, keep your 10 historical seasons intact and refresh only the current season:
 ```powershell
 python -m fpl_optimizer.cli ingest --team-id YOUR_TEAM_ID
+python -m fpl_optimizer.cli ingest-history --min-minutes 1
 python -m fpl_optimizer.cli build-silver
-python -m fpl_optimizer.cli build-gold
-python -m fpl_optimizer.cli train
+python -m fpl_optimizer.cli build-gold --current-only
 python -m fpl_optimizer.cli serve
 ```
+*(Or run `python -m fpl_optimizer.cli run-weekly --team-id YOUR_TEAM_ID --skip-train` in one command. Re-run `train` only every ~4–5 GWs or when adding new features.)*
+
 *(The web app also checks the current GW and fetches your latest live squad from the FPL API automatically if your local Silver cache is from an earlier gameweek.)*
+
+---
+
+## Deploying on Render
+The repository root `render.yaml` and `wsgi.py` deploy **FPL Squad Studio** on Render without committing large `data/` or `models/` binaries to Git:
+- During `buildCommand`, Render downloads `gold.db` (current season) and `fpl_xgb_bundle.joblib` from the `fpl-ml-assets` GitHub Release, then ingests live `2026-27` fixtures/player histories/odds and builds `fpl.db`.
+- Locally running `build-gold`, `train`, or `run-weekly` automatically syncs `dist/fpl-ml-assets/` when that folder exists, ready to upload to the `fpl-ml-assets` GitHub Release.
 
 ---
 
