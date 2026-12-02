@@ -3,7 +3,7 @@
 from http import HTTPStatus
 import json
 
-from dashboard import MAX_REQUEST_BYTES, handle_predict_request, prepare_dashboard_html
+from dashboard import DashboardState, MAX_REQUEST_BYTES
 from pl_match_predictor import PLPredictor
 
 _predictor = PLPredictor()
@@ -12,22 +12,38 @@ if not _predictor.get_football_data():
 if not _predictor.train_model():
     raise RuntimeError("Failed to train Premier League prediction model on startup.")
 
-_html_bytes = prepare_dashboard_html(_predictor).encode("utf-8")
+_state = DashboardState(_predictor)
+
+
+def _json_response(start_response, status, payload):
+    body = json.dumps(payload).encode("utf-8")
+    headers = [
+        ("Content-Type", "application/json; charset=utf-8"),
+        ("Content-Length", str(len(body))),
+        ("X-Content-Type-Options", "nosniff"),
+    ]
+    start_response(f"{status.value} {status.phrase}", headers)
+    return [body]
 
 
 def app(environ, start_response):
-    """Minimal WSGI application serving the dashboard and /api/predict."""
+    """Minimal WSGI application serving the dashboard, /api/predict, and /api/retrain."""
     method = environ.get("REQUEST_METHOD", "GET").upper()
     path = environ.get("PATH_INFO", "/")
 
     if method == "GET" and path in ("/", "/index.html"):
+        html_bytes = _state.get_html_bytes()
         headers = [
             ("Content-Type", "text/html; charset=utf-8"),
-            ("Content-Length", str(len(_html_bytes))),
+            ("Content-Length", str(len(html_bytes))),
             ("X-Content-Type-Options", "nosniff"),
         ]
         start_response("200 OK", headers)
-        return [_html_bytes]
+        return [html_bytes]
+
+    if method == "POST" and path == "/api/retrain":
+        status, payload = _state.refresh_and_retrain()
+        return _json_response(start_response, status, payload)
 
     if method == "POST" and path == "/api/predict":
         try:
@@ -36,27 +52,15 @@ def app(environ, start_response):
             length = -1
 
         if length < 0 or length > MAX_REQUEST_BYTES:
-            err = json.dumps({"error": "Invalid or oversized request body."}).encode("utf-8")
-            start_response(
-                f"{HTTPStatus.BAD_REQUEST.value} {HTTPStatus.BAD_REQUEST.phrase}",
-                [
-                    ("Content-Type", "application/json; charset=utf-8"),
-                    ("Content-Length", str(len(err))),
-                    ("X-Content-Type-Options", "nosniff"),
-                ],
+            return _json_response(
+                start_response,
+                HTTPStatus.BAD_REQUEST,
+                {"error": "Invalid or oversized request body."},
             )
-            return [err]
 
         raw_body = environ["wsgi.input"].read(length)
-        status, payload = handle_predict_request(_predictor, raw_body)
-        body = json.dumps(payload).encode("utf-8")
-        headers = [
-            ("Content-Type", "application/json; charset=utf-8"),
-            ("Content-Length", str(len(body))),
-            ("X-Content-Type-Options", "nosniff"),
-        ]
-        start_response(f"{status.value} {status.phrase}", headers)
-        return [body]
+        status, payload = _state.predict(raw_body)
+        return _json_response(start_response, status, payload)
 
     not_found = b"Not Found"
     start_response(

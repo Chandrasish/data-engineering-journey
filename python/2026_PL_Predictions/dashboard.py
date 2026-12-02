@@ -123,13 +123,14 @@ def get_club_info(team_key):
     }
 
 
-def build_dashboard_html(clubs, model_name, model_accuracy, season):
+def build_dashboard_html(clubs, model_name, model_accuracy, season, matches_count=0):
     """Build the self-contained modern HTML/CSS/JS dashboard."""
     clubs_json = json.dumps(clubs).replace("<", "\\u003c")
     meta_json = json.dumps({
         "model_name": model_name or "Model",
         "model_accuracy": round((model_accuracy or 0.0) * 100, 1),
         "season": season,
+        "matches_count": matches_count,
     }).replace("<", "\\u003c")
 
     return f"""<!DOCTYPE html>
@@ -203,6 +204,13 @@ def build_dashboard_html(clubs, model_name, model_accuracy, season):
       margin-top: 4px;
     }}
 
+    .header-right {{
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }}
+
     .model-pill {{
       display: inline-flex;
       align-items: center;
@@ -214,6 +222,38 @@ def build_dashboard_html(clubs, model_name, model_accuracy, season):
       color: var(--accent);
       font-size: 0.82rem;
       font-weight: 600;
+    }}
+
+    .retrain-btn {{
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--accent-2);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+    }}
+
+    .retrain-btn:hover:not(:disabled) {{
+      background: rgba(56, 189, 248, 0.18);
+      border-color: rgba(56, 189, 248, 0.5);
+    }}
+
+    .retrain-btn:disabled {{
+      opacity: 0.55;
+      cursor: not-allowed;
+    }}
+
+    .status-msg {{
+      color: var(--accent);
+      font-size: 0.84rem;
+      font-weight: 600;
+      min-height: 18px;
     }}
 
     .dot {{
@@ -542,9 +582,14 @@ def build_dashboard_html(clubs, model_name, model_accuracy, season):
         <h1>Premier League Match Predictor</h1>
         <p id="seasonSubtitle">Season {season} &middot; Select Home &amp; Away clubs to forecast match outcome</p>
       </div>
-      <div class="model-pill">
-        <span class="dot"></span>
-        <span id="modelMeta">{model_name or 'Model'} &middot; {round((model_accuracy or 0.0) * 100, 1)}% test accuracy</span>
+      <div class="header-right">
+        <div class="model-pill">
+          <span class="dot"></span>
+          <span id="modelMeta">{model_name or 'Model'} &middot; {round((model_accuracy or 0.0) * 100, 1)}% accuracy &middot; {matches_count:,} matches</span>
+        </div>
+        <button class="retrain-btn" id="retrainBtn" type="button" title="Fetch latest matches from football-data.co.uk and retrain the model">
+          &#x21bb; Refresh &amp; Retrain
+        </button>
       </div>
     </header>
 
@@ -587,6 +632,7 @@ def build_dashboard_html(clubs, model_name, model_accuracy, season):
     <div class="actions">
       <button class="predict-btn" id="predictBtn" type="button">Predict</button>
       <div class="error-msg" id="errorMsg"></div>
+      <div class="status-msg" id="statusMsg"></div>
     </div>
 
     <section class="result-card" id="resultCard">
@@ -644,14 +690,16 @@ def build_dashboard_html(clubs, model_name, model_accuracy, season):
   </div>
 
   <script>
-    const CLUBS = {clubs_json};
-    const META = {meta_json};
+    let clubsList = {clubs_json};
+    let metaInfo = {meta_json};
 
-    const clubMap = Object.fromEntries(CLUBS.map(c => [c.key, c]));
+    let clubMap = Object.fromEntries(clubsList.map(c => [c.key, c]));
     const homeSelect = document.getElementById("homeSelect");
     const awaySelect = document.getElementById("awaySelect");
     const predictBtn = document.getElementById("predictBtn");
+    const retrainBtn = document.getElementById("retrainBtn");
     const errorMsg = document.getElementById("errorMsg");
+    const statusMsg = document.getElementById("statusMsg");
     const resultCard = document.getElementById("resultCard");
 
     let crestSeq = 0;
@@ -689,8 +737,13 @@ def build_dashboard_html(clubs, model_name, model_accuracy, season):
       `;
     }}
 
-    function populateDropdowns() {{
-      CLUBS.forEach(club => {{
+    function populateDropdowns(preserveSelection = false) {{
+      const prevHome = preserveSelection ? homeSelect.value : null;
+      const prevAway = preserveSelection ? awaySelect.value : null;
+      homeSelect.innerHTML = "";
+      awaySelect.innerHTML = "";
+
+      clubsList.forEach(club => {{
         const opt1 = document.createElement("option");
         opt1.value = club.key;
         opt1.textContent = club.name;
@@ -702,9 +755,58 @@ def build_dashboard_html(clubs, model_name, model_accuracy, season):
         awaySelect.appendChild(opt2);
       }});
 
-      if (CLUBS.length >= 2) {{
-        homeSelect.value = CLUBS[0].key;
-        awaySelect.value = CLUBS[1].key;
+      if (preserveSelection && prevHome && clubMap[prevHome]) {{
+        homeSelect.value = prevHome;
+      }} else if (clubsList.length >= 1) {{
+        homeSelect.value = clubsList[0].key;
+      }}
+
+      if (preserveSelection && prevAway && clubMap[prevAway]) {{
+        awaySelect.value = prevAway;
+      }} else if (clubsList.length >= 2) {{
+        awaySelect.value = clubsList[1].key;
+      }}
+    }}
+
+    async function runRetrain() {{
+      retrainBtn.disabled = true;
+      retrainBtn.textContent = "Refreshing & Retraining...";
+      predictBtn.disabled = true;
+      errorMsg.textContent = "";
+      statusMsg.textContent = "Downloading latest matches and retraining model...";
+
+      try {{
+        const res = await fetch("/api/retrain", {{ method: "POST" }});
+        const data = await res.json();
+        if (!res.ok) {{
+          throw new Error(data.error || "Retrain failed");
+        }}
+
+        clubsList = data.clubs;
+        clubMap = Object.fromEntries(clubsList.map(c => [c.key, c]));
+        metaInfo = data;
+
+        document.getElementById("modelMeta").textContent =
+          `${{data.model_name}} · ${{data.model_accuracy.toFixed(1)}}% accuracy · ${{data.matches_count.toLocaleString()}} matches`;
+        document.getElementById("seasonSubtitle").textContent =
+          `Season ${{data.season}} · Select Home & Away clubs to forecast match outcome`;
+
+        populateDropdowns(true);
+        renderSelectedTeams();
+
+        const nowLabel = new Date().toLocaleTimeString([], {{ hour: "2-digit", minute: "2-digit" }});
+        statusMsg.textContent = `Model retrained with ${{data.matches_count.toLocaleString()}} matches at ${{nowLabel}}.`;
+
+        if (resultCard.classList.contains("visible") && homeSelect.value !== awaySelect.value) {{
+          await runPrediction();
+        }}
+      }} catch (err) {{
+        statusMsg.textContent = "";
+        errorMsg.textContent = err.message;
+      }} finally {{
+        retrainBtn.disabled = false;
+        retrainBtn.innerHTML = "&#x21bb; Refresh &amp; Retrain";
+        predictBtn.disabled = homeSelect.value === awaySelect.value;
       }}
     }}
 
@@ -798,6 +900,7 @@ def build_dashboard_html(clubs, model_name, model_accuracy, season):
     homeSelect.addEventListener("change", renderSelectedTeams);
     awaySelect.addEventListener("change", renderSelectedTeams);
     predictBtn.addEventListener("click", runPrediction);
+    retrainBtn.addEventListener("click", runRetrain);
 
     populateDropdowns();
     renderSelectedTeams();
@@ -807,8 +910,8 @@ def build_dashboard_html(clubs, model_name, model_accuracy, season):
 """
 
 
-def prepare_dashboard_html(predictor):
-    """Build the rendered HTML page for a trained PLPredictor instance."""
+def _build_clubs_and_html(predictor):
+    """Build club metadata list and rendered HTML page for a trained predictor."""
     latest_season = predictor.match_data["season"].iloc[-1]
     latest_df = predictor.match_data[predictor.match_data["season"] == latest_season]
     team_keys = sorted(
@@ -826,13 +929,74 @@ def prepare_dashboard_html(predictor):
         clubs.append(info)
 
     clubs.sort(key=lambda c: c["name"])
+    matches_count = int(len(predictor.match_data))
 
-    return build_dashboard_html(
+    html_page = build_dashboard_html(
         clubs=clubs,
         model_name=predictor.model_name,
         model_accuracy=predictor.model_accuracy,
         season=latest_season,
+        matches_count=matches_count,
     )
+    return clubs, latest_season, matches_count, html_page
+
+
+def prepare_dashboard_html(predictor):
+    """Build the rendered HTML page for a trained PLPredictor instance."""
+    _, _, _, html_page = _build_clubs_and_html(predictor)
+    return html_page
+
+
+class DashboardState:
+    """Thread-safe holder for the active predictor, clubs metadata, and HTML page."""
+
+    def __init__(self, predictor):
+        self._lock = threading.RLock()
+        self._retrain_lock = threading.Lock()
+        clubs, season, matches_count, html_page = _build_clubs_and_html(predictor)
+        self.predictor = predictor
+        self.clubs = clubs
+        self.season = season
+        self.matches_count = matches_count
+        self.html_bytes = html_page.encode("utf-8")
+
+    def get_html_bytes(self):
+        with self._lock:
+            return self.html_bytes
+
+    def predict(self, raw_body):
+        with self._lock:
+            predictor = self.predictor
+        return handle_predict_request(predictor, raw_body)
+
+    def refresh_and_retrain(self):
+        """Fetch latest match data, retrain a fresh predictor, and swap state atomically."""
+        from pl_match_predictor import PLPredictor
+
+        with self._retrain_lock:
+            fresh = PLPredictor()
+            if not fresh.get_football_data():
+                return HTTPStatus.BAD_GATEWAY, {"error": "Failed to fetch latest match data."}
+            if not fresh.train_model():
+                return HTTPStatus.INTERNAL_SERVER_ERROR, {"error": "Failed to retrain model."}
+
+            clubs, season, matches_count, html_page = _build_clubs_and_html(fresh)
+            html_bytes = html_page.encode("utf-8")
+
+            with self._lock:
+                self.predictor = fresh
+                self.clubs = clubs
+                self.season = season
+                self.matches_count = matches_count
+                self.html_bytes = html_bytes
+
+            return HTTPStatus.OK, {
+                "model_name": fresh.model_name,
+                "model_accuracy": round((fresh.model_accuracy or 0.0) * 100, 1),
+                "season": season,
+                "matches_count": matches_count,
+                "clubs": clubs,
+            }
 
 
 MAX_REQUEST_BYTES = 65536
@@ -878,11 +1042,10 @@ def handle_predict_request(predictor, raw_body):
 
 
 class DashboardHandler(BaseHTTPRequestHandler):
-    """HTTP handler serving the dashboard UI and /api/predict endpoint."""
+    """HTTP handler serving the dashboard UI, /api/predict, and /api/retrain."""
 
-    def __init__(self, *args, predictor=None, html_page="", **kwargs):
-        self.predictor = predictor
-        self.html_page = html_page
+    def __init__(self, *args, state=None, **kwargs):
+        self.state = state
         super().__init__(*args, **kwargs)
 
     def log_message(self, format, *args):
@@ -905,9 +1068,14 @@ class DashboardHandler(BaseHTTPRequestHandler):
             self.send_error(HTTPStatus.NOT_FOUND, "Not Found")
             return
 
-        self._send_bytes(HTTPStatus.OK, "text/html; charset=utf-8", self.html_page.encode("utf-8"))
+        self._send_bytes(HTTPStatus.OK, "text/html; charset=utf-8", self.state.get_html_bytes())
 
     def do_POST(self):
+        if self.path == "/api/retrain":
+            status, payload = self.state.refresh_and_retrain()
+            self._send_json(status, payload)
+            return
+
         if self.path != "/api/predict":
             self.send_error(HTTPStatus.NOT_FOUND, "Not Found")
             return
@@ -923,14 +1091,14 @@ class DashboardHandler(BaseHTTPRequestHandler):
             return
 
         raw = self.rfile.read(length)
-        status, payload = handle_predict_request(self.predictor, raw)
+        status, payload = self.state.predict(raw)
         self._send_json(status, payload)
 
 
 def launch_dashboard(predictor, open_browser=True):
     """Start the local dashboard server and open it in the default browser tab."""
-    html_page = prepare_dashboard_html(predictor)
-    handler = partial(DashboardHandler, predictor=predictor, html_page=html_page)
+    state = DashboardState(predictor)
+    handler = partial(DashboardHandler, state=state)
     port = int(os.getenv("PORT") or "0")
     host = "0.0.0.0" if port else "127.0.0.1"
     server = ThreadingHTTPServer((host, port), handler)
