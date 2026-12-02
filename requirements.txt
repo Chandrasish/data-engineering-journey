@@ -48,3 +48,4 @@ webdriver-manager
 
 # Utilities
 pickleshare
+imageio-ffmpeg
