@@ -263,7 +263,47 @@ DASHBOARD_HTML = """<!doctype html>
       border-color: var(--accent);
       box-shadow: 0 0 0 2px rgba(0, 255, 135, 0.28), 0 10px 24px rgba(0, 255, 135, 0.18);
     }
-    .tile-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.7rem; margin-bottom: 5px; }
+    .tile-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.7rem; margin-bottom: 4px; }
+    .kit-wrap { position: relative; display: inline-flex; align-items: center; justify-content: center; margin: 2px 0 3px; }
+    .kit-svg { width: 32px; height: 26px; filter: drop-shadow(0 3px 6px rgba(0,0,0,0.45)); }
+    .inj-badge {
+      position: absolute; bottom: -2px; right: -8px;
+      font-size: 0.6rem; font-weight: 900; padding: 1px 4px; border-radius: 999px;
+      border: 1px solid rgba(6, 9, 19, 0.9); line-height: 1.1;
+    }
+    .inj-0 { background: #ef4444; color: #fff; }
+    .inj-warn { background: #f59e0b; color: #032414; }
+    .inj-inline {
+      display: inline-block; margin-left: 5px; font-size: 0.65rem; font-weight: 800;
+      padding: 1px 5px; border-radius: 999px; vertical-align: middle;
+    }
+    .pitch-toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 12px;
+    }
+    .hz-group {
+      display: inline-flex; gap: 4px; padding: 3px; border-radius: 10px;
+      background: rgba(6, 9, 19, 0.6); border: 1px solid var(--border);
+    }
+    .hz-pill {
+      text-decoration: none; color: var(--muted); font-size: 0.76rem; font-weight: 700;
+      padding: 5px 10px; border-radius: 7px; transition: all 0.15s ease;
+    }
+    .hz-pill:hover { color: var(--text); background: rgba(255,255,255,0.05); }
+    .hz-pill.active { background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(0,255,135,0.3); }
+    .fdr-strip {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 3px; margin-top: 5px;
+    }
+    .fdr-mini {
+      padding: 2px 4px; border-radius: 5px; font-size: 0.61rem; font-weight: 800;
+      letter-spacing: -0.01em; line-height: 1.15;
+    }
+    .chk-pill {
+      display: inline-flex; align-items: center; gap: 7px; cursor: pointer;
+      background: rgba(6, 9, 19, 0.65); border: 1px solid var(--border-strong);
+      border-radius: 11px; padding: 8px 12px; font-size: 0.83rem; font-weight: 600; color: var(--text);
+    }
+    .chk-pill input { accent-color: var(--accent); cursor: pointer; }
     .tile-name { font-weight: 700; font-size: 0.86rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -0.01em; }
     .tile-meta { color: var(--muted); font-size: 0.72rem; margin-top: 2px; font-weight: 500; }
     .tile-xpts {
@@ -522,12 +562,22 @@ DASHBOARD_HTML = """<!doctype html>
         <div class="card">
           <h2>
             <span>Recommended Starting XI <span class="subtitle">Formation {{ formation }}</span></span>
-            {% if manual_xi_active %}
-              <a class="btn-ghost" style="padding: 4px 10px; font-size: 0.78rem;" onclick="showLoading()"
-                href="/?team_id={{ team_id_str }}&model={{ model }}&horizon={{ horizon }}&ft={{ ft }}{% if wildcard %}&wildcard=1{% endif %}{% if custom_out %}&custom_out={{ custom_out }}{% endif %}{% if custom_in %}&custom_in={{ custom_in }}{% endif %}">
-                &#9889; Optimize Best XI &amp; Bench
-              </a>
-            {% endif %}
+            <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+              <div class="hz-group" title="Quick Horizon Switcher">
+                {% for h in [1, 3, 5] %}
+                  <a class="hz-pill {% if horizon == h %}active{% endif %}" onclick="showLoading()"
+                    href="/?team_id={{ team_id_str }}&model={{ model }}&horizon={{ h }}&ft={{ ft }}&risk={{ risk_mode }}{% if active_chip %}&chip={{ active_chip }}{% endif %}{% if wildcard %}&wildcard=1{% endif %}{% if custom_out %}&custom_out={{ custom_out }}{% endif %}{% if custom_in %}&custom_in={{ custom_in }}{% endif %}">
+                    {{ h }} GW{% if h > 1 %}s{% endif %}
+                  </a>
+                {% endfor %}
+              </div>
+              {% if manual_xi_active %}
+                <a class="btn-ghost" style="padding: 5px 10px; font-size: 0.78rem;" onclick="showLoading()"
+                  href="/?team_id={{ team_id_str }}&model={{ model }}&horizon={{ horizon }}&ft={{ ft }}&risk={{ risk_mode }}{% if active_chip %}&chip={{ active_chip }}{% endif %}{% if wildcard %}&wildcard=1{% endif %}{% if custom_out %}&custom_out={{ custom_out }}{% endif %}{% if custom_in %}&custom_in={{ custom_in }}{% endif %}">
+                  &#9889; Optimize Best XI
+                </a>
+              {% endif %}
+            </div>
           </h2>
           <div class="pitch">
             {% for pos_group in ['GKP', 'DEF', 'MID', 'FWD'] %}
@@ -540,9 +590,21 @@ DASHBOARD_HTML = """<!doctype html>
                       {% elif p.role == 'VC' %}<span class="vc-badge">VC</span>
                       {% else %}<span style="color:var(--muted);">{{ p.short_name }}</span>{% endif %}
                     </div>
+                    <div class="kit-wrap">
+                      <svg class="kit-svg" viewBox="0 0 36 32" aria-hidden="true">
+                        <path d="M11 3 L14 6 L22 6 L25 3 L33 7 L30 14 L26 12 L26 29 L10 29 L10 12 L6 14 L3 7 Z" fill="{{ p.kit_primary }}" stroke="{{ p.kit_secondary }}" stroke-width="1.6" stroke-linejoin="round"/>
+                      </svg>
+                      {% if p.avail_pct is not none %}
+                        <span class="inj-badge {% if p.avail_pct == 0 %}inj-0{% else %}inj-warn{% endif %}" title="{{ p.news|default('Fitness doubt') }}">{{ p.avail_pct }}%</span>
+                      {% endif %}
+                    </div>
                     <div class="tile-name" title="{{ p.web_name }}">{{ p.web_name }}</div>
-                    <div class="tile-meta">{{ p.short_name }} &bull; &pound;{{ "%.1f"|format(p.now_cost_tenths / 10) }}m</div>
-                    <div><span class="fdr-pill fdr-{{ p.fdr }}" title="FDR {{ p.fdr }}">{{ p.opp_label }}</span></div>
+                    <div class="tile-meta">&pound;{{ "%.1f"|format(p.now_cost_tenths / 10) }}m</div>
+                    <div class="fdr-strip">
+                      {% for fx_lbl, fx_fdr in p.next3_fx %}
+                        <span class="fdr-mini fdr-{{ fx_fdr }}" title="GW+{{ loop.index0 }} FDR {{ fx_fdr }}">{{ fx_lbl }}</span>
+                      {% endfor %}
+                    </div>
                     <div class="tile-xpts">{{ "%.2f"|format(p.xpts) }} xPts</div>
                   </div>
                 {% endfor %}
@@ -562,15 +624,27 @@ DASHBOARD_HTML = """<!doctype html>
           <div class="bench-strip">
             <div class="bench-label">Bench (Auto-Sub Order)</div>
             {% for b in bench_rows %}
-              <div class="player-tile" style="width: 120px;">
+              <div class="player-tile" style="width: 124px;">
                 <div class="tile-top">
                   <span class="pos pos-{{ b.position }}">{{ b.position }}</span>
                   <span style="color:var(--muted);">#{{ loop.index }}</span>
                 </div>
+                <div class="kit-wrap">
+                  <svg class="kit-svg" viewBox="0 0 36 32" aria-hidden="true">
+                    <path d="M11 3 L14 6 L22 6 L25 3 L33 7 L30 14 L26 12 L26 29 L10 29 L10 12 L6 14 L3 7 Z" fill="{{ b.kit_primary }}" stroke="{{ b.kit_secondary }}" stroke-width="1.6" stroke-linejoin="round"/>
+                  </svg>
+                  {% if b.avail_pct is not none %}
+                    <span class="inj-badge {% if b.avail_pct == 0 %}inj-0{% else %}inj-warn{% endif %}" title="{{ b.news|default('Fitness doubt') }}">{{ b.avail_pct }}%</span>
+                  {% endif %}
+                </div>
                 <div class="tile-name">{{ b.web_name }}</div>
                 <div class="tile-meta">{{ b.short_name }} &bull; &pound;{{ "%.1f"|format(b.now_cost_tenths / 10) }}m</div>
-                <div><span class="fdr-pill fdr-{{ b.fdr }}" title="FDR {{ b.fdr }}">{{ b.opp_label }}</span></div>
-                <div class="tile-xpts" style="background: rgba(148,163,184,0.14); color: var(--text);">{{ "%.2f"|format(b.xpts) }} xPts</div>
+                <div class="fdr-strip">
+                  {% for fx_lbl, fx_fdr in b.next3_fx %}
+                    <span class="fdr-mini fdr-{{ fx_fdr }}" title="FDR {{ fx_fdr }}">{{ fx_lbl }}</span>
+                  {% endfor %}
+                </div>
+                <div class="tile-xpts" style="background: rgba(148,163,184,0.14); color: var(--text); border-color: rgba(148,163,184,0.2);">{{ "%.2f"|format(b.xpts) }} xPts</div>
               </div>
             {% endfor %}
           </div>
@@ -742,19 +816,34 @@ DASHBOARD_HTML = """<!doctype html>
             <option value="FWD">FWD</option>
           </select>
           <input type="number" id="maxPriceFilter" step="0.5" placeholder="Max Price (£m)" oninput="filterTable()" style="width: 140px;" />
+          <label class="chk-pill">
+            <input type="checkbox" id="affordableOnlyFilter" data-max-affordable="{{ '%.1f'|format(max_affordable_tenths / 10) }}" onchange="filterTable()" />
+            Affordable only (&le; &pound;{{ "%.1f"|format(max_affordable_tenths / 10) }}m)
+          </label>
         </div>
         <table id="playersTable">
           <thead>
-            <tr><th>#</th><th>Player</th><th>Team</th><th>Pos</th><th>Next Opp</th><th>Price</th><th>GW{{ target_gw }} xPts</th><th>P80 Ceiling</th><th>{{ horizon }}GW xPts</th><th>Own %</th><th>xPts / &pound;m</th></tr>
+            <tr><th>#</th><th>Player</th><th>Team</th><th>Pos</th><th>Next 3 GWs</th><th>Price</th><th>GW{{ target_gw }} xPts</th><th>P80 Ceiling</th><th>{{ horizon }}GW xPts</th><th>Own %</th><th>xPts / &pound;m</th></tr>
           </thead>
           <tbody>
             {% for row in explorer_rows %}
             <tr data-name="{{ row.web_name|lower }} {{ row.short_name|lower }}" data-pos="{{ row.position }}" data-price="{{ '%.1f'|format(row.now_cost_tenths / 10) }}">
               <td>{{ loop.index }}</td>
-              <td><strong>{{ row.web_name }}</strong></td>
+              <td>
+                <strong>{{ row.web_name }}</strong>
+                {% if row.avail_pct is not none %}
+                  <span class="inj-inline {% if row.avail_pct == 0 %}inj-0{% else %}inj-warn{% endif %}" title="{{ row.news|default('Fitness doubt') }}">{{ row.avail_pct }}%</span>
+                {% endif %}
+              </td>
               <td>{{ row.short_name }}</td>
               <td><span class="pos pos-{{ row.position }}">{{ row.position }}</span></td>
-              <td><span class="fdr-pill fdr-{{ row.fdr }}" style="margin-top:0;">{{ row.opp_label }}</span></td>
+              <td>
+                <div class="fdr-strip" style="justify-content:flex-start; margin-top:0;">
+                  {% for fx_lbl, fx_fdr in row.next3_fx %}
+                    <span class="fdr-mini fdr-{{ fx_fdr }}">{{ fx_lbl }}</span>
+                  {% endfor %}
+                </div>
+              </td>
               <td>&pound;{{ "%.1f"|format(row.now_cost_tenths / 10) }}m</td>
               <td><strong>{{ "%.2f"|format(row.xpts) }}</strong></td>
               <td style="color:var(--accent);">{{ "%.2f"|format(row.xpts_p80|default(row.xpts)) }}</td>
@@ -860,6 +949,9 @@ DASHBOARD_HTML = """<!doctype html>
       const q = document.getElementById('searchInput').value.toLowerCase().trim();
       const pos = document.getElementById('posFilter').value;
       const maxP = parseFloat(document.getElementById('maxPriceFilter').value);
+      const affChk = document.getElementById('affordableOnlyFilter');
+      const affOnly = affChk && affChk.checked;
+      const affMax = affChk ? parseFloat(affChk.dataset.maxAffordable || '999') : 999;
       const rows = document.querySelectorAll('#playersTable tbody tr');
       rows.forEach(tr => {
         const name = tr.dataset.name || '';
@@ -868,7 +960,8 @@ DASHBOARD_HTML = """<!doctype html>
         const matchQ = !q || name.includes(q);
         const matchPos = !pos || rPos === pos;
         const matchPrice = isNaN(maxP) || rPrice <= maxP;
-        tr.style.display = (matchQ && matchPos && matchPrice) ? '' : 'none';
+        const matchAff = !affOnly || rPrice <= affMax;
+        tr.style.display = (matchQ && matchPos && matchPrice && matchAff) ? '' : 'none';
       });
     }
 
@@ -1029,6 +1122,59 @@ def _fetch_live_manager_context(
     return squad_ids, selling_prices, bank_tenths, total_budget_tenths, team_name, chips_played
 
 
+TEAM_KIT_COLORS: dict[str, tuple[str, str]] = {
+    "ARS": ("#ef0107", "#ffffff"),
+    "AVL": ("#670e36", "#95bfe5"),
+    "BHA": ("#0057b8", "#ffffff"),
+    "BOU": ("#da291c", "#111111"),
+    "BRE": ("#e30613", "#ffffff"),
+    "BUR": ("#6c1d45", "#99d6ea"),
+    "CHE": ("#034694", "#ffffff"),
+    "COV": ("#4aa6e8", "#ffffff"),
+    "CRY": ("#1b458f", "#c4122e"),
+    "EVE": ("#003399", "#ffffff"),
+    "FUL": ("#ffffff", "#111111"),
+    "HUL": ("#f59e0b", "#111111"),
+    "IPS": ("#0057b8", "#ffffff"),
+    "LEE": ("#ffffff", "#ffcd00"),
+    "LEI": ("#003090", "#fdbe11"),
+    "LIV": ("#c8102e", "#ffffff"),
+    "MCI": ("#6cabdd", "#ffffff"),
+    "MUN": ("#da291c", "#111111"),
+    "NEW": ("#241f20", "#ffffff"),
+    "NFO": ("#dd0000", "#ffffff"),
+    "SOU": ("#d71920", "#ffffff"),
+    "SUN": ("#eb172b", "#ffffff"),
+    "TOT": ("#ffffff", "#132257"),
+    "WHU": ("#7a263a", "#1bb1e7"),
+    "WOL": ("#fdb913", "#231f20"),
+}
+
+
+def _kit_colors(short_name: object, position: object) -> tuple[str, str]:
+    """Return (primary_hex, secondary_hex) for a club's jersey icon."""
+    if str(position) == "GKP":
+        return ("#10b981", "#fef08a")
+    return TEAM_KIT_COLORS.get(str(short_name or "").upper(), ("#334155", "#94a3b8"))
+
+
+def _avail_pct(status: object, chance: object) -> int | None:
+    """Return injury/doubt percentage (< 100) for badge display, or None if fully fit."""
+    st = str(status or "a").lower()
+    if st in ("i", "s", "u", "n"):
+        return 0
+    if chance is not None and pd.notna(chance):
+        try:
+            c_int = int(float(chance))
+            if 0 <= c_int < 100:
+                return c_int
+        except (TypeError, ValueError):
+            pass
+    if st == "d":
+        return 75
+    return None
+
+
 def _safe_int(raw: str | None, default: int, lo: int, hi: int) -> int:
     """Parse an integer query parameter safely, clamping to [lo, hi]."""
     if not raw:
@@ -1146,10 +1292,10 @@ def create_app(
                 zip(teams_df["team_id"].astype(int), teams_df["short_name"], strict=False)
             )
             gw_fx = pd.read_sql(
-                "SELECT home_team_id, away_team_id, home_difficulty, away_difficulty "
-                "FROM fixtures WHERE gameweek = ?",
+                "SELECT gameweek, home_team_id, away_team_id, home_difficulty, away_difficulty "
+                "FROM fixtures WHERE gameweek IN (?, ?, ?)",
                 conn,
-                params=(target_gw,),
+                params=(target_gw, target_gw + 1, target_gw + 2),
             )
             if "manager_state" in tables:
                 state_df = pd.read_sql("SELECT * FROM manager_state", conn)
@@ -1223,24 +1369,41 @@ def create_app(
                                 chips_played = []
 
         # Map team_id -> next opponent label (e.g. "ARS (H)") and FDR (1..5)
+        # and next 3 GWs fixture strip [(opp_label, fdr), ...]
         team_opp_info: dict[int, tuple[str, int]] = {}
+        team_fx_by_gw: dict[tuple[int, int], list[tuple[str, int]]] = {}
         for _, fx in gw_fx.iterrows():
+            fx_gw = int(fx["gameweek"])
             h_id = int(fx["home_team_id"])
             a_id = int(fx["away_team_id"])
             h_short = team_short_map.get(a_id, "?")
             a_short = team_short_map.get(h_id, "?")
             h_fdr = int(fx["home_difficulty"] or 3)
             a_fdr = int(fx["away_difficulty"] or 3)
-            if h_id in team_opp_info:
-                prev_lbl, prev_fdr = team_opp_info[h_id]
-                team_opp_info[h_id] = (f"{prev_lbl}, {h_short} (H)", round((prev_fdr + h_fdr) / 2))
-            else:
-                team_opp_info[h_id] = (f"{h_short} (H)", h_fdr)
-            if a_id in team_opp_info:
-                prev_lbl, prev_fdr = team_opp_info[a_id]
-                team_opp_info[a_id] = (f"{prev_lbl}, {a_short} (A)", round((prev_fdr + a_fdr) / 2))
-            else:
-                team_opp_info[a_id] = (f"{a_short} (A)", a_fdr)
+            team_fx_by_gw.setdefault((h_id, fx_gw), []).append((f"{h_short}(H)", h_fdr))
+            team_fx_by_gw.setdefault((a_id, fx_gw), []).append((f"{a_short}(A)", a_fdr))
+            if fx_gw == target_gw:
+                if h_id in team_opp_info:
+                    prev_lbl, prev_fdr = team_opp_info[h_id]
+                    team_opp_info[h_id] = (f"{prev_lbl}, {h_short} (H)", round((prev_fdr + h_fdr) / 2))
+                else:
+                    team_opp_info[h_id] = (f"{h_short} (H)", h_fdr)
+                if a_id in team_opp_info:
+                    prev_lbl, prev_fdr = team_opp_info[a_id]
+                    team_opp_info[a_id] = (f"{prev_lbl}, {a_short} (A)", round((prev_fdr + a_fdr) / 2))
+                else:
+                    team_opp_info[a_id] = (f"{a_short} (A)", a_fdr)
+
+        team_next3_fx: dict[int, list[tuple[str, int]]] = {}
+        for tid in team_short_map:
+            strip: list[tuple[str, int]] = []
+            for g in (target_gw, target_gw + 1, target_gw + 2):
+                items = team_fx_by_gw.get((tid, g))
+                if items:
+                    strip.extend(items[:2])
+                else:
+                    strip.append(("BGW", 0))
+            team_next3_fx[tid] = strip[:3]
 
         proj_df["opp_label"] = proj_df["team_id"].map(
             lambda tid: team_opp_info.get(int(tid), ("BLANK", 0))[0]
@@ -1248,6 +1411,23 @@ def create_app(
         proj_df["fdr"] = proj_df["team_id"].map(
             lambda tid: team_opp_info.get(int(tid), ("BLANK", 0))[1]
         )
+        proj_df["next3_fx"] = proj_df["team_id"].map(
+            lambda tid: team_next3_fx.get(int(tid), [("BGW", 0), ("BGW", 0), ("BGW", 0)])
+        )
+        kit_pairs = [
+            _kit_colors(sn, pos)
+            for sn, pos in zip(proj_df["short_name"], proj_df["position"], strict=False)
+        ]
+        proj_df["kit_primary"] = [kp[0] for kp in kit_pairs]
+        proj_df["kit_secondary"] = [kp[1] for kp in kit_pairs]
+        proj_df["avail_pct"] = [
+            _avail_pct(st, ch)
+            for st, ch in zip(
+                proj_df.get("status", pd.Series("a", index=proj_df.index)),
+                proj_df.get("chance_of_playing_next_round", pd.Series(None, index=proj_df.index)),
+                strict=False,
+            )
+        ]
 
         team_id_str = raw_team_id
         used_chips = get_used_chips_in_half(chips_played, target_gw)
@@ -1616,9 +1796,17 @@ def create_app(
             )
         chip_plan = chip_cache[chip_key]
 
+        max_affordable_tenths = (
+            bank_tenths
+            + max((d["sell_price"] for d in current_squad_options), default=0)
+            if current_squad_options
+            else int(proj_df["now_cost_tenths"].max()) if not proj_df.empty else 150
+        )
+
         return render_template_string(
             DASHBOARD_HTML,
             has_data=True,
+            max_affordable_tenths=max_affordable_tenths,
             target_gw=target_gw,
             current_gw_num=current_gw_num,
             deadline_countdown=deadline_countdown,
