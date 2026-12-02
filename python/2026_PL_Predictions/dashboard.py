@@ -52,6 +52,7 @@ def fetch_official_crests(season_year=2026):
     load_dotenv(repo_root / ".env")
     api_key = os.getenv("FOOTBALL_DATA_API_KEY")
     if not api_key:
+        print("FOOTBALL_DATA_API_KEY not set; using fallback SVG club crests.")
         return {}
 
     url = "https://api.football-data.org/v4/competitions/PL/teams"
@@ -64,7 +65,8 @@ def fetch_official_crests(season_year=2026):
         )
         resp.raise_for_status()
         teams = resp.json().get("teams", [])
-    except Exception:
+    except Exception as exc:
+        print(f"Could not fetch official crests from football-data.org: {exc}")
         return {}
 
     crests = {}
@@ -708,7 +710,7 @@ def build_dashboard_html(clubs, model_name, model_accuracy, season):
 
     function renderClubLogo(club) {{
       if (club.crest) {{
-        return `<img src="${{club.crest}}" alt="${{club.name}} logo" style="width:58px;height:58px;object-fit:contain;" data-key="${{club.key}}" onerror="this.parentElement.innerHTML = createCrestSvg(clubMap[this.dataset.key])" />`;
+        return `<img src="${{club.crest}}" alt="${{club.name}} logo" referrerpolicy="no-referrer" style="width:58px;height:58px;object-fit:contain;" data-key="${{club.key}}" onerror="this.parentElement.innerHTML = createCrestSvg(clubMap[this.dataset.key])" />`;
       }}
       return createCrestSvg(club);
     }}

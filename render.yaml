@@ -36,3 +36,5 @@ services:
     envVars:
       - key: PYTHON_VERSION
         value: 3.13.2
+      - key: FOOTBALL_DATA_API_KEY
+        sync: false
