@@ -1,4 +1,5 @@
 from collections import defaultdict, deque
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from io import BytesIO
 
 import numpy as np
@@ -50,6 +51,7 @@ class PLPredictor:
         self.window = window
         self.model = None
         self.model_name = None
+        self.model_accuracy = None
         self.match_data = None
         self.latest_elo = None
         self.latest_all_history = None
@@ -70,20 +72,30 @@ class PLPredictor:
             '2026-27': 'https://www.football-data.co.uk/mmz4281/2627/E0.csv',
         }
 
-        all_matches = []
+        def fetch_season(season, url):
+            try:
+                response = requests.get(
+                    url,
+                    headers={'User-Agent': 'PLPredictor/1.0'},
+                    timeout=10,
+                )
+                response.raise_for_status()
+                season_data = pd.read_csv(BytesIO(response.content), encoding_errors='replace')
+                return self.clean_season_data(season_data, season)
+            except (requests.RequestException, pd.errors.ParserError, UnicodeDecodeError) as e:
+                print(f"Couldn't get {season} data: {e}")
+                return pd.DataFrame()
 
-        with requests.Session() as session:
-            session.headers.update({'User-Agent': 'PLPredictor/1.0'})
-            for season, url in season_urls.items():
-                try:
-                    response = session.get(url, timeout=10)
-                    response.raise_for_status()
-                    season_data = pd.read_csv(BytesIO(response.content), encoding_errors='replace')
-                    clean_data = self.clean_season_data(season_data, season)
-                    if not clean_data.empty:
-                        all_matches.append(clean_data)
-                except (requests.RequestException, pd.errors.ParserError, UnicodeDecodeError) as e:
-                    print(f"Couldn't get {season} data: {e}")
+        all_matches = []
+        with ThreadPoolExecutor(max_workers=5) as executor:
+            futures = {
+                executor.submit(fetch_season, season, url): season
+                for season, url in season_urls.items()
+            }
+            for future in as_completed(futures):
+                clean_data = future.result()
+                if not clean_data.empty:
+                    all_matches.append(clean_data)
 
         if not all_matches:
             print("No data could be loaded")
@@ -314,6 +326,7 @@ class PLPredictor:
                 self.model = candidate
                 self.model_name = name
 
+        self.model_accuracy = best_acc
         print(f"\nSelected best model: {self.model_name} ({best_acc:.1%} accuracy)")
 
         # Refit selected model on all available training data before live prediction
@@ -321,13 +334,10 @@ class PLPredictor:
 
         return True
 
-    def predict_match(self, home_team, away_team):
-        """Predict match outcome and probabilities for home_team vs away_team."""
+    def predict_match_details(self, home_team, away_team):
+        """Return structured prediction results and probabilities for home_team vs away_team."""
         if self.model is None or self.latest_elo is None:
-            raise RuntimeError("Model is not trained. Call train_model() before predict_match().")
-
-        print(f"PREDICTING: {home_team} vs {away_team}")
-        print("=" * 50)
+            raise RuntimeError("Model is not trained. Call train_model() before predicting.")
 
         home_elo = self.latest_elo.get(home_team, self.BASE_ELO)
         away_elo = self.latest_elo.get(away_team, self.BASE_ELO)
@@ -343,92 +353,64 @@ class PLPredictor:
 
         prediction = self.model.predict(match_features)[0]
         probabilities = self.model.predict_proba(match_features)[0]
+        prob_by_class = dict(zip(self.model.classes_, probabilities))
 
-        results = {'H': f'{home_team} Win', 'D': 'Draw', 'A': f'{away_team} Win'}
-        classes = self.model.classes_
+        home_pct = round(float(prob_by_class.get('H', 0.0)) * 100, 1)
+        draw_pct = round(float(prob_by_class.get('D', 0.0)) * 100, 1)
+        away_pct = round(float(prob_by_class.get('A', 0.0)) * 100, 1)
 
-        print(f"Elo Ratings: {home_team} ({home_elo:.0f}) vs {away_team} ({away_elo:.0f})")
-        print(f"PREDICTION: {results[prediction]}")
+        winner_pct = {'H': home_pct, 'D': draw_pct, 'A': away_pct}.get(prediction, 0.0)
+
+        return {
+            'winner': prediction,
+            'winner_probability': winner_pct,
+            'probabilities': {
+                'home_win': home_pct,
+                'draw': draw_pct,
+                'away_win': away_pct,
+            },
+            'home_elo': round(float(home_elo)),
+            'away_elo': round(float(away_elo)),
+            'home_form': int(home_stats[1]),
+            'away_form': int(away_stats[1]),
+        }
+
+    def predict_match(self, home_team, away_team):
+        """Predict match outcome and probabilities for home_team vs away_team."""
+        details = self.predict_match_details(home_team, away_team)
+        probs = details['probabilities']
+
+        print(f"PREDICTING: {home_team} vs {away_team}")
+        print("=" * 50)
+        print(f"Elo Ratings: {home_team} ({details['home_elo']}) vs {away_team} ({details['away_elo']})")
+        winner_label = {
+            'H': f'{home_team} Win',
+            'D': 'Draw',
+            'A': f'{away_team} Win',
+        }[details['winner']]
+        print(f"PREDICTION: {winner_label}")
         print("Probabilities:")
-        for outcome, prob in zip(classes, probabilities):
-            print(f"  {results[outcome]}: {prob:.1%}")
+        print(f"  {home_team} Win: {probs['home_win']:.1f}%")
+        print(f"  Draw: {probs['draw']:.1f}%")
+        print(f"  {away_team} Win: {probs['away_win']:.1f}%")
 
-        return prediction, probabilities
-
-
-def select_teams(match_data):
-    """Display clubs from the latest season with serial numbers and prompt for Home/Away."""
-    if match_data is None or match_data.empty:
-        return None, None
-
-    latest_season = match_data['season'].iloc[-1]
-    latest_df = match_data[match_data['season'] == latest_season]
-    teams = sorted(
-        pd.unique(latest_df[['home_team', 'away_team']].values.ravel())
-    )
-    if len(teams) < 2:
-        print("Not enough teams found in the latest season to select a match.")
-        return None, None
-
-    print(f"\nPremier League Clubs ({latest_season}):")
-    print("-" * 40)
-    for idx, team in enumerate(teams, start=1):
-        print(f"  {idx:2d}. {team}")
-
-    def prompt_team(role, exclude=None):
-        while True:
-            try:
-                raw = input(f"\nEnter the number for the {role} team (1-{len(teams)}): ").strip()
-            except (EOFError, KeyboardInterrupt):
-                print("\nSelection cancelled.")
-                return None
-
-            if not raw.isdigit():
-                print(f"Invalid input. Please enter a number between 1 and {len(teams)}.")
-                continue
-            choice = int(raw)
-            if not (1 <= choice <= len(teams)):
-                print(f"Out of range. Please enter a number between 1 and {len(teams)}.")
-                continue
-            selected = teams[choice - 1]
-            if selected == exclude:
-                print(f"{selected} is already selected as the Home team. Pick a different Away team.")
-                continue
-            return selected
-
-    home_team = prompt_team("Home")
-    if home_team is None:
-        return None, None
-    away_team = prompt_team("Away", exclude=home_team)
-    if away_team is None:
-        return None, None
-    return home_team, away_team
+        return details['winner'], (probs['home_win'] / 100.0, probs['draw'] / 100.0, probs['away_win'] / 100.0)
 
 
 def main():
+    from dashboard import launch_dashboard
+
     predictor = PLPredictor()
 
     if not predictor.get_football_data():
         print("Couldn't get data. Stopping here.")
         return
 
-    home_team, away_team = select_teams(predictor.match_data)
-    if home_team is None or away_team is None:
-        return
-
     if not predictor.train_model():
         print("Couldn't train model. Stopping here.")
         return
 
-    print("\nMATCH PREDICTION FOR TODAY")
-    print(f"Match: {home_team} (Home) vs {away_team} (Away)")
-    print("-" * 60)
-
-    predictor.predict_match(
-        home_team=home_team,
-        away_team=away_team,
-    )
-
+    launch_dashboard(predictor, open_browser=True)
     return predictor
 
 

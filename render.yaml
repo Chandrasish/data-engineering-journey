@@ -26,3 +26,13 @@ services:
     envVars:
       - key: PYTHON_VERSION
         value: 3.13.2
+
+  - type: web
+    name: pl-match-predictor
+    runtime: python
+    plan: free
+    buildCommand: pip install -r python/2026_PL_Predictions/requirements.txt
+    startCommand: gunicorn --chdir python/2026_PL_Predictions wsgi:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.2
