@@ -8,3 +8,13 @@ services:
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.8
+
+  - type: web
+    name: fpl-squad-studio
+    runtime: python
+    plan: free
+    buildCommand: pip install -r "python/Fantasy Squad/requirements.txt"
+    startCommand: gunicorn --chdir "python/Fantasy Squad" wsgi:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.2
