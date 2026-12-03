@@ -26,3 +26,30 @@ if (searchInput) {
     });
   });
 }
+
+const refreshBtn = document.getElementById("refreshBtn");
+const refreshStatus = document.getElementById("refreshStatus");
+if (refreshBtn && refreshStatus) {
+  refreshBtn.addEventListener("click", async function () {
+    refreshBtn.disabled = true;
+    refreshBtn.textContent = "Updating...";
+    refreshStatus.className = "refresh-status info";
+    refreshStatus.textContent = "Fetching latest 2026-27 matches and retraining model (~30 seconds)...";
+
+    try {
+      const res = await fetch("/refresh", { method: "POST" });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.message || "Failed to refresh predictions.");
+      }
+      refreshStatus.className = "refresh-status success";
+      refreshStatus.textContent = "Predictions updated! Reloading dashboard...";
+      window.location.reload();
+    } catch (err) {
+      refreshStatus.className = "refresh-status error";
+      refreshStatus.textContent = "Error: " + err.message;
+      refreshBtn.disabled = false;
+      refreshBtn.textContent = "Get Latest Data";
+    }
+  });
+}

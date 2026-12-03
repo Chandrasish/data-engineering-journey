@@ -38,12 +38,16 @@
 
 		<div class="controls-bar">
 			<input type="text" id="teamSearch" class="search-input" placeholder="Search team (e.g. Arsenal, Liverpool)..." aria-label="Search team">
-			<div class="legend">
-				<span class="legend-item"><span class="dot dot-home"></span>Home Win</span>
-				<span class="legend-item"><span class="dot dot-draw"></span>Draw</span>
-				<span class="legend-item"><span class="dot dot-away"></span>Away Win</span>
+			<div class="controls-right">
+				<div class="legend">
+					<span class="legend-item"><span class="dot dot-home"></span>Home Win</span>
+					<span class="legend-item"><span class="dot dot-draw"></span>Draw</span>
+					<span class="legend-item"><span class="dot dot-away"></span>Away Win</span>
+				</div>
+				<button type="button" id="refreshBtn" class="refresh-btn">Get Latest Data</button>
 			</div>
 		</div>
+		<div id="refreshStatus" class="refresh-status" role="status" aria-live="polite"></div>
 
 		<main class="matches-grid" id="matchesGrid">
 			{% if gameweeks|length == 0 %}

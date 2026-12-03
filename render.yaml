@@ -4,7 +4,7 @@ services:
     runtime: python
     plan: free
     buildCommand: pip install -r python/Football_Prediction_Project/requirements.txt
-    startCommand: gunicorn --chdir python/Football_Prediction_Project/web_server server:app --bind 0.0.0.0:$PORT
+    startCommand: gunicorn --chdir python/Football_Prediction_Project/web_server server:app --bind 0.0.0.0:$PORT --timeout 120
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.8
