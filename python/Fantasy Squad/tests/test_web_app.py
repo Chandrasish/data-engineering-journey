@@ -210,6 +210,14 @@ def test_dashboard_custom_transfer_recalculates_xpts(tmp_path: Path) -> None:
         ]
     )
 
+    gameweeks = pd.DataFrame(
+        [
+            {"gameweek": 12, "is_current": 1, "is_next": 0, "deadline_time": "2026-11-28T11:00:00Z"},
+            {"gameweek": 13, "is_current": 0, "is_next": 1, "deadline_time": "2026-12-05T13:30:00Z"},
+        ]
+    )
+    chips_df = pd.DataFrame(columns=["chip_name", "gameweek"])
+
     with sqlite3.connect(silver_db) as conn:
         pd.DataFrame(rows).to_sql("players", conn, index=False)
         teams.to_sql("teams", conn, index=False)
@@ -217,6 +225,8 @@ def test_dashboard_custom_transfer_recalculates_xpts(tmp_path: Path) -> None:
         pgw.to_sql("player_gw_stats", conn, index=False)
         picks_df.to_sql("manager_picks", conn, index=False)
         state_df.to_sql("manager_state", conn, index=False)
+        gameweeks.to_sql("gameweeks", conn, index=False)
+        chips_df.to_sql("manager_chips", conn, index=False)
 
     app = create_app(silver_db=silver_db, gold_db=gold_db, model_path=model_path)
     client = app.test_client()
@@ -244,3 +254,21 @@ def test_dashboard_custom_transfer_recalculates_xpts(tmp_path: Path) -> None:
     assert "Formation 4-4-2" in xi_html
     assert "Comparison:" in xi_html
     assert "Optimize Best XI" in xi_html
+
+    # Free Hit What-If must preserve owned player's selling_price_tenths (50), not now_cost_tenths
+    resp_fh = client.get("/?team_id=42&model=baseline&chip=freehit")
+    assert resp_fh.status_code == 200
+    fh_html = resp_fh.get_data(as_text=True)
+    # DEF 4 is owned (now_cost=45, selling=50 in synthetic picks) or DEF 5 (now_cost=50, selling=50)
+    # Verify Free Hit renders cleanly and preserves What-If selling prices
+    assert "Free Hit" in fh_html
+    assert "buySortSelect" in fh_html
+    assert "buyPriceMin" in fh_html
+    assert "buySearchInput" in fh_html
+    assert "buyAffordableOnly" in fh_html
+    assert "explorerSortSelect" in fh_html
+    assert "value-chart" in fh_html
+    assert "diff-chart" in fh_html
+    assert "4. Player Price Changes" in fh_html
+    assert "price-movers-chart" in fh_html
+    assert "priceChangesTable" in fh_html

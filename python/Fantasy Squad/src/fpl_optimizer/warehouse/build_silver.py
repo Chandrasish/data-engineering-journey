@@ -403,6 +403,7 @@ def _normalize_manager_picks(
     snapshot_dir: Path,
     manifest: dict[str, Any],
     players_df: pd.DataFrame,
+    gw1_price_map: dict[int, int] | None = None,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     team_id = manifest.get("team_id")
     current_gw = manifest.get("current_gw")
@@ -434,7 +435,9 @@ def _normalize_manager_picks(
     for pick in picks_payload.get("picks", []):
         pid = int(pick["element"])
         now_cost = int(current_price_map.get(pid, 0))
-        purchase_cost = purchase_price_map.get(pid, now_cost)
+        purchase_cost = purchase_price_map.get(
+            pid, (gw1_price_map or {}).get(pid, now_cost)
+        )
         sell_cost = compute_selling_price_tenths(purchase_cost, now_cost)
         rows.append(
             {
@@ -543,7 +546,20 @@ def build_silver_warehouse(
         else pd.DataFrame(columns=PLAYER_GW_COLUMNS)
     )
 
-    picks_df, state_df = _normalize_manager_picks(snapshot_dir, manifest, players_df)
+    gw1_price_map: dict[int, int] = {}
+    if not current_gw_df.empty and "value_tenths" in current_gw_df.columns:
+        gw1_rows = current_gw_df[current_gw_df["gameweek"] == 1]
+        gw1_price_map = dict(
+            zip(
+                gw1_rows["player_id"].astype(int),
+                gw1_rows["value_tenths"].astype(int),
+                strict=False,
+            )
+        )
+
+    picks_df, state_df = _normalize_manager_picks(
+        snapshot_dir, manifest, players_df, gw1_price_map=gw1_price_map
+    )
     team_id = manifest.get("team_id")
     chips_df = pd.DataFrame()
     if team_id is not None:

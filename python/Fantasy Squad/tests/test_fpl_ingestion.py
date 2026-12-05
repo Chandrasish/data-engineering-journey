@@ -49,7 +49,8 @@ def test_infer_gameweek_state() -> None:
     assert state.next_gw == 14
 
 
-def test_fpl_client_retries_on_500_then_succeeds() -> None:
+def test_fpl_client_retries_on_500_then_succeeds(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("fpl_optimizer.ingestion.fpl_api.time.sleep", lambda _: None)
     attempts = 0
 
     def handler(request: httpx.Request) -> httpx.Response:
@@ -67,7 +68,8 @@ def test_fpl_client_retries_on_500_then_succeeds() -> None:
     assert data["elements"][0]["web_name"] == "Salah"
 
 
-def test_fpl_client_raises_after_max_retries() -> None:
+def test_fpl_client_raises_after_max_retries(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("fpl_optimizer.ingestion.fpl_api.time.sleep", lambda _: None)
     def handler(request: httpx.Request) -> httpx.Response:
         return httpx.Response(503, json={"detail": "unavailable"})
 

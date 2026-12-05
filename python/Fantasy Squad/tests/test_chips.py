@@ -133,6 +133,7 @@ def test_dashboard_disables_used_chips_and_adjusts_planner(tmp_path: Path) -> No
     resp = client.get("/?team_id=42&model=baseline&chip=bboost")
     assert resp.status_code == 200
     html = resp.get_data(as_text=True)
-    assert "Bench Boost (Used GW12)" in html
+    assert "Played in GW12" in html
+    assert "chip-used" in html
     assert "Used (GW12)" in html
     assert "already played in GW12" in html
