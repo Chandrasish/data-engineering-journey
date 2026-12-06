@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import logging
 import sqlite3
+from contextlib import closing
 from pathlib import Path
 from typing import Any
 
@@ -588,7 +589,7 @@ def build_silver_warehouse(
     silver_root.mkdir(parents=True, exist_ok=True)
     db_path = silver_root / "fpl.db"
 
-    with sqlite3.connect(db_path) as conn:
+    with closing(sqlite3.connect(db_path)) as conn, conn:
         teams_df.to_sql("teams", conn, if_exists="replace", index=False)
         players_df.to_sql("players", conn, if_exists="replace", index=False)
         fixtures_df.to_sql("fixtures", conn, if_exists="replace", index=False)

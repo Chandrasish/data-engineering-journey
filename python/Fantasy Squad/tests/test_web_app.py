@@ -266,7 +266,20 @@ def test_dashboard_custom_transfer_recalculates_xpts(tmp_path: Path) -> None:
     assert "buyPriceMin" in fh_html
     assert "buySearchInput" in fh_html
     assert "buyAffordableOnly" in fh_html
-    assert "explorerSortSelect" in fh_html
+    assert "expMinPriceFilter" in fh_html
+    assert "sortExplorerBy" in fh_html
+
+    # Wildcard / Fresh XI with team_id must not crash (use_cached_picks initialized)
+    resp_wc = client.get("/?team_id=42&model=baseline&wildcard=1")
+    assert resp_wc.status_code == 200
+    assert "Wildcard / Fresh XI" in resp_wc.get_data(as_text=True)
+
+    # Favicon returns 204 instead of 404
+    assert client.get("/favicon.ico").status_code == 204
+
+    # Missing silver DB returns 503 with clear message instead of 500
+    missing_app = create_app(silver_db=tmp_path / "missing.db", gold_db=gold_db, model_path=model_path)
+    assert missing_app.test_client().get("/").status_code == 503
     assert "value-chart" in fh_html
     assert "diff-chart" in fh_html
     assert "4. Player Price Changes" in fh_html

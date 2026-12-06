@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import sqlite3
+from contextlib import closing
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -83,7 +84,7 @@ def analyze_chip_timing(
     """Evaluate Bench Boost, Triple Captain, Free Hit, and Wildcard over next `lookahead_gws`."""
     used = dict(used_chips or {})
 
-    with sqlite3.connect(silver_db) as conn:
+    with closing(sqlite3.connect(silver_db)) as conn:
         fixtures = pd.read_sql("SELECT * FROM fixtures", conn)
         players = pd.read_sql("SELECT season FROM players LIMIT 1", conn)
         season = str(players["season"].iloc[0])

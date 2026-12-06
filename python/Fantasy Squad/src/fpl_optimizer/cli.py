@@ -9,6 +9,7 @@ import sqlite3
 import sys
 import threading
 import webbrowser
+from contextlib import closing
 from pathlib import Path
 
 import pandas as pd
@@ -170,7 +171,7 @@ def _cmd_build_silver(_args: argparse.Namespace) -> int:
     db_path = build_silver_warehouse(bronze_root=BRONZE_DIR, silver_root=SILVER_DIR)
     print(f"Silver SQLite warehouse built: {db_path}\n")
 
-    with sqlite3.connect(db_path) as conn:
+    with closing(sqlite3.connect(db_path)) as conn:
         tables = [
             row[0]
             for row in conn.execute(
@@ -210,7 +211,7 @@ def _cmd_optimize(args: argparse.Namespace) -> int:
     bank_tenths = 0
     total_budget_tenths = DEFAULT_BUDGET_TENTHS
 
-    with sqlite3.connect(db_path) as conn:
+    with closing(sqlite3.connect(db_path)) as conn:
         tables = {
             r[0]
             for r in conn.execute(
@@ -302,7 +303,7 @@ def _cmd_build_gold(args: argparse.Namespace) -> int:
         gold_root=GOLD_DIR,
         incremental=bool(getattr(args, "current_only", False)),
     )
-    with sqlite3.connect(gold_db) as conn:
+    with closing(sqlite3.connect(gold_db)) as conn:
         count = conn.execute("SELECT COUNT(*) FROM gold_player_features").fetchone()[0]
         seasons = [
             r[0]
@@ -345,7 +346,7 @@ def _cmd_backtest(args: argparse.Namespace) -> int:
         print("Gold feature store not found. Run `build-gold` first.", file=sys.stderr)
         return 1
 
-    with sqlite3.connect(gold_db) as conn:
+    with closing(sqlite3.connect(gold_db)) as conn:
         gold_df = pd.read_sql("SELECT * FROM gold_player_features", conn)
 
     if args.model == "ml":
@@ -382,7 +383,7 @@ def _cmd_simulate(args: argparse.Namespace) -> int:
         print("Gold feature store not found. Run `build-gold` first.", file=sys.stderr)
         return 1
 
-    with sqlite3.connect(gold_db) as conn:
+    with closing(sqlite3.connect(gold_db)) as conn:
         gold_df = pd.read_sql("SELECT * FROM gold_player_features", conn)
 
     if args.model == "ml":
@@ -414,7 +415,7 @@ def _cmd_tune(args: argparse.Namespace) -> int:
     if not gold_db.exists():
         print("Gold feature store not found. Run `build-gold` first.", file=sys.stderr)
         return 1
-    with sqlite3.connect(gold_db) as conn:
+    with closing(sqlite3.connect(gold_db)) as conn:
         gold_df = pd.read_sql("SELECT * FROM gold_player_features", conn)
     best = tune_position_hyperparameters(gold_df, val_season=args.season, models_root=MODELS_DIR)
     print(f"Saved tuned hyperparameters to {MODELS_DIR / 'tuned_params.json'}:")
@@ -679,7 +680,17 @@ def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
     _configure_logging(args.verbose)
-    return args.func(args)
+    try:
+        return args.func(args)
+    except KeyboardInterrupt:
+        logger.warning("Interrupted by user.")
+        return 130
+    except Exception as exc:
+        if args.verbose:
+            logger.exception("Command failed: %s", exc)
+        else:
+            logger.error("Command failed: %s (re-run with -v for full traceback)", exc)
+        return 1
 
 
 if __name__ == "__main__":

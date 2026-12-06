@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 import sqlite3
+from contextlib import closing
 from pathlib import Path
 
 import pandas as pd
@@ -380,7 +381,7 @@ def build_gold_features(
     gold_root.mkdir(parents=True, exist_ok=True)
     gold_db = gold_root / "gold.db"
 
-    with sqlite3.connect(silver_db) as conn:
+    with closing(sqlite3.connect(silver_db)) as conn:
         tables = {
             r[0]
             for r in conn.execute(
@@ -428,7 +429,7 @@ def build_gold_features(
 
     gold_df = compute_player_features(pgw, match_odds=match_odds, understat_df=understat_df)
 
-    with sqlite3.connect(gold_db) as conn:
+    with closing(sqlite3.connect(gold_db)) as conn, conn:
         if use_incremental and current_season is not None:
             cur_df = gold_df[gold_df["season"] == current_season]
             conn.execute("DELETE FROM gold_player_features WHERE season = ?", (current_season,))
@@ -454,7 +455,7 @@ def build_gold_features(
 
 def export_current_season_gold(gold_db: Path, out_path: Path) -> Path:
     """Export only the latest season from `gold.db` into `out_path` for lightweight deploy."""
-    with sqlite3.connect(gold_db) as src:
+    with closing(sqlite3.connect(gold_db)) as src:
         row = src.execute("SELECT MAX(season) FROM gold_player_features").fetchone()
         latest_season = str(row[0]) if row and row[0] else ""
         df = pd.read_sql(
@@ -466,7 +467,7 @@ def export_current_season_gold(gold_db: Path, out_path: Path) -> Path:
     out_path.parent.mkdir(parents=True, exist_ok=True)
     if out_path.exists():
         out_path.unlink()
-    with sqlite3.connect(out_path) as dst:
+    with closing(sqlite3.connect(out_path)) as dst, dst:
         df.to_sql("gold_player_features", dst, if_exists="replace", index=False)
         dst.execute(
             "CREATE INDEX IF NOT EXISTS idx_gold_season_gw "

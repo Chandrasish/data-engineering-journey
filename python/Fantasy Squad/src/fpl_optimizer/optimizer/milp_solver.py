@@ -73,6 +73,10 @@ def solve_fpl_squad(
         Optional hard cap on number of transfers in a single GW.
     """
     df = players_df.reset_index(drop=True).copy()
+    required_cols = {"player_id", "position", "team_id", "now_cost_tenths", "xpts"}
+    missing_cols = required_cols - set(df.columns)
+    if missing_cols:
+        raise ValueError(f"Missing required player columns: {sorted(missing_cols)}.")
     n = len(df)
     if n < 15:
         raise ValueError(f"Need at least 15 players to solve, got {n}.")

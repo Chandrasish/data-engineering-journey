@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import sqlite3
+from contextlib import closing
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -76,7 +77,7 @@ def project_baseline_xpts(
     Uses a shrinkage blend of recent `lookback_gws` average points and season PPG,
     scaled by availability status and upcoming fixture difficulty / home advantage.
     """
-    with sqlite3.connect(db_path) as conn:
+    with closing(sqlite3.connect(db_path)) as conn:
         players = pd.read_sql("SELECT * FROM players", conn)
         teams = pd.read_sql("SELECT team_id, short_name FROM teams", conn)
         fixtures = pd.read_sql("SELECT * FROM fixtures", conn)

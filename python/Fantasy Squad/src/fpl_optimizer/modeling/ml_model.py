@@ -5,6 +5,7 @@ from __future__ import annotations
 import logging
 import math
 import sqlite3
+from contextlib import closing
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
@@ -357,7 +358,7 @@ def train_and_save_model(
     if not gold_db.exists():
         raise FileNotFoundError(f"Gold DB not found at {gold_db}. Run `build-gold` first.")
 
-    with sqlite3.connect(gold_db) as conn:
+    with closing(sqlite3.connect(gold_db)) as conn:
         gold_df = pd.read_sql("SELECT * FROM gold_player_features", conn)
 
     bundle = fit_two_stage_xgb(gold_df)
@@ -403,7 +404,7 @@ def project_ml_xpts(
 
     bundle: TwoStageXGBBundle = _load_bundle_cached(str(model_path), model_path.stat().st_mtime)
 
-    with sqlite3.connect(silver_db) as conn:
+    with closing(sqlite3.connect(silver_db)) as conn:
         players = pd.read_sql("SELECT * FROM players", conn)
         teams = pd.read_sql("SELECT * FROM teams", conn)
         fixtures = pd.read_sql("SELECT * FROM fixtures", conn)
@@ -422,7 +423,7 @@ def project_ml_xpts(
         if target_gw is None:
             target_gw = infer_upcoming_gw(conn, season=current_season)
 
-    with sqlite3.connect(gold_db) as conn:
+    with closing(sqlite3.connect(gold_db)) as conn:
         season_gold = pd.read_sql(
             "SELECT * FROM gold_player_features "
             "WHERE season = ? AND gameweek < ? "

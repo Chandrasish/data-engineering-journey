@@ -4,13 +4,16 @@ from __future__ import annotations
 
 import json
 import sqlite3
+import time
+from contextlib import closing
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
+from typing import Any
 
 import pandas as pd
-import plotly.express as px
 import plotly.graph_objects as go
 from flask import Flask, render_template_string, request
+from werkzeug.exceptions import HTTPException
 
 from fpl_optimizer.config import (
     DEFAULT_BUDGET_TENTHS,
@@ -468,6 +471,10 @@ DASHBOARD_HTML = """<!doctype html>
       background: linear-gradient(90deg, rgba(244,63,94,0.35), rgba(251,113,133,0.55));
     }
     .prog-pill span { position: relative; z-index: 1; }
+    .sortable-th { cursor: pointer; user-select: none; transition: color 0.15s ease; }
+    .sortable-th:hover { color: var(--text); }
+    .sortable-th.sort-active { color: var(--accent); }
+    .sort-arrow { font-size: 0.68rem; margin-left: 4px; opacity: 0.85; }
     table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
     th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--border); }
     th {
@@ -1103,32 +1110,7 @@ DASHBOARD_HTML = """<!doctype html>
       <div class="card">
         <h2>Player Projections Explorer</h2>
         <div class="filter-bar">
-          <div class="ctrl-group">
-            <label>Sort by</label>
-            <select id="explorerSortSelect" onchange="filterTable()">
-              <option value="xpts">GW{{ target_gw }} xPts</option>
-              <option value="hxpts">{{ horizon }}GW xPts</option>
-              <option value="p80">P80 Ceiling</option>
-              <option value="price_desc">Price (High &rarr; Low)</option>
-              <option value="price_asc">Price (Low &rarr; High)</option>
-              <option value="own">Ownership %</option>
-              <option value="val">xPts / &pound;m</option>
-            </select>
-          </div>
-          <div class="dual-range-wrap">
-            <label style="font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted);">Price</label>
-            <div class="dual-range-row">
-              <span class="price-pill-badge" id="expPriceMinBadge">&pound;{{ "%.1f"|format(min_price_tenths / 10) }}m</span>
-              <div class="dual-slider">
-                <div class="dual-track"></div>
-                <div class="dual-fill" id="expPriceFill"></div>
-                <input type="range" id="expPriceMin" min="{{ min_price_tenths }}" max="{{ max_price_tenths }}" value="{{ min_price_tenths }}" step="1" />
-                <input type="range" id="expPriceMax" min="{{ min_price_tenths }}" max="{{ max_price_tenths }}" value="{{ max_price_tenths }}" step="1" />
-              </div>
-              <span class="price-pill-badge" id="expPriceMaxBadge">&pound;{{ "%.1f"|format(max_price_tenths / 10) }}m</span>
-            </div>
-          </div>
-          <div class="ctrl-group" style="flex:1; min-width:210px;">
+          <div class="ctrl-group" style="flex:1; min-width:220px;">
             <label>Search</label>
             <div class="search-wrap">
               <span class="search-ico">&#128269;</span>
@@ -1136,27 +1118,34 @@ DASHBOARD_HTML = """<!doctype html>
             </div>
           </div>
           <div class="ctrl-group">
-            <label>Position</label>
-            <select id="posFilter" onchange="filterTable()">
-              <option value="">All Positions</option>
-              <option value="GKP">GKP</option>
-              <option value="DEF">DEF</option>
-              <option value="MID">MID</option>
-              <option value="FWD">FWD</option>
+            <label>Price</label>
+            <select id="expMinPriceFilter" onchange="filterTable()">
+              <option value="">All Prices</option>
+              {% for pt in range(40, 165, 5) %}
+                <option value="{{ pt }}">&le; &pound;{{ "%.1f"|format(pt / 10) if pt % 10 != 0 else (pt // 10) }}m</option>
+              {% endfor %}
             </select>
           </div>
-          <label class="chk-pill">
-            <input type="checkbox" id="affordableOnlyFilter" data-max-affordable="{{ '%.1f'|format(max_affordable_tenths / 10) }}" onchange="filterTable()" />
-            Affordable only (&le; &pound;{{ "%.1f"|format(max_affordable_tenths / 10) }}m)
-          </label>
         </div>
         <table id="playersTable">
           <thead>
-            <tr><th>#</th><th>Player</th><th>Team</th><th>Pos</th><th>Next 3 GWs</th><th>Price</th><th>GW{{ target_gw }} xPts</th><th>P80 Ceiling</th><th>{{ horizon }}GW xPts</th><th>Own %</th><th>xPts / &pound;m</th></tr>
+            <tr>
+              <th>#</th>
+              <th class="sortable-th" onclick="sortExplorerBy('name', this)">Player <span class="sort-arrow"></span></th>
+              <th class="sortable-th" onclick="sortExplorerBy('team', this)">Team <span class="sort-arrow"></span></th>
+              <th class="sortable-th" onclick="sortExplorerBy('pos', this)">Pos <span class="sort-arrow"></span></th>
+              <th>Next 3 GWs</th>
+              <th class="sortable-th" onclick="sortExplorerBy('price', this)">Price <span class="sort-arrow"></span></th>
+              <th class="sortable-th sort-active" onclick="sortExplorerBy('xpts', this)">GW{{ target_gw }} xPts <span class="sort-arrow">&#9660;</span></th>
+              <th class="sortable-th" onclick="sortExplorerBy('p80', this)">P80 Ceiling <span class="sort-arrow"></span></th>
+              <th class="sortable-th" onclick="sortExplorerBy('hxpts', this)">{{ horizon }}GW xPts <span class="sort-arrow"></span></th>
+              <th class="sortable-th" onclick="sortExplorerBy('own', this)">Own % <span class="sort-arrow"></span></th>
+              <th class="sortable-th" onclick="sortExplorerBy('val', this)">xPts / &pound;m <span class="sort-arrow"></span></th>
+            </tr>
           </thead>
           <tbody>
             {% for row in explorer_rows %}
-            <tr data-name="{{ row.web_name|lower }} {{ row.short_name|lower }}" data-pos="{{ row.position }}" data-price="{{ '%.1f'|format(row.now_cost_tenths / 10) }}" data-price-tenths="{{ row.now_cost_tenths }}" data-xpts="{{ '%.2f'|format(row.xpts) }}" data-hxpts="{{ '%.2f'|format(row.horizon_xpts) }}" data-p80="{{ '%.2f'|format(row.xpts_p80|default(row.xpts)) }}" data-own="{{ '%.1f'|format(row.ownership_pct|default(0.0)) }}" data-val="{{ '%.2f'|format(row.val_per_m) }}">
+            <tr data-name="{{ row.web_name|lower }} {{ row.short_name|lower }}" data-team="{{ row.short_name|lower }}" data-pos="{{ row.position }}" data-price="{{ '%.1f'|format(row.now_cost_tenths / 10) }}" data-price-tenths="{{ row.now_cost_tenths }}" data-xpts="{{ '%.2f'|format(row.xpts) }}" data-hxpts="{{ '%.2f'|format(row.horizon_xpts) }}" data-p80="{{ '%.2f'|format(row.xpts_p80|default(row.xpts)) }}" data-own="{{ '%.1f'|format(row.ownership_pct|default(0.0)) }}" data-val="{{ '%.2f'|format(row.val_per_m) }}">
               <td>{{ loop.index }}</td>
               <td>
                 <strong>{{ row.web_name }}</strong>
@@ -1191,41 +1180,53 @@ DASHBOARD_HTML = """<!doctype html>
       <div class="kpis">
         <div class="kpi-card">
           <div class="kpi-label">Best Bench Boost</div>
-          {% if chip_plan.best_bench_boost_gw %}
+          {% if 'bboost' in used_chips %}
+            <div class="kpi-val" style="color:var(--muted); font-size:1.25rem;">Used (GW{{ used_chips['bboost'] }})</div>
+            <div class="kpi-sub">{% if chip_plan.best_bench_boost_gw %}Resets GW20 (next best: GW{{ chip_plan.best_bench_boost_gw }}){% else %}Already played this half (resets GW20){% endif %}</div>
+          {% elif chip_plan.best_bench_boost_gw %}
             <div class="kpi-val" style="color:var(--accent);">GW{{ chip_plan.best_bench_boost_gw }}</div>
             <div class="kpi-sub">Highest projected 4-man bench score</div>
           {% else %}
-            <div class="kpi-val" style="color:var(--muted); font-size:1.25rem;">Used (GW{{ used_chips['bboost'] }})</div>
+            <div class="kpi-val" style="color:var(--muted); font-size:1.25rem;">Unavailable</div>
             <div class="kpi-sub">Already played this half (resets GW20)</div>
           {% endif %}
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Best Triple Captain</div>
-          {% if chip_plan.best_triple_captain_gw %}
+          {% if '3xc' in used_chips %}
+            <div class="kpi-val" style="color:var(--muted); font-size:1.25rem;">Used (GW{{ used_chips['3xc'] }})</div>
+            <div class="kpi-sub">{% if chip_plan.best_triple_captain_gw %}Resets GW20 (next best: GW{{ chip_plan.best_triple_captain_gw }}){% else %}Already played this half (resets GW20){% endif %}</div>
+          {% elif chip_plan.best_triple_captain_gw %}
             <div class="kpi-val" style="color:var(--accent);">GW{{ chip_plan.best_triple_captain_gw }}</div>
             <div class="kpi-sub">Highest single-player xPts ceiling</div>
           {% else %}
-            <div class="kpi-val" style="color:var(--muted); font-size:1.25rem;">Used (GW{{ used_chips['3xc'] }})</div>
+            <div class="kpi-val" style="color:var(--muted); font-size:1.25rem;">Unavailable</div>
             <div class="kpi-sub">Already played this half (resets GW20)</div>
           {% endif %}
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Best Free Hit</div>
-          {% if chip_plan.best_free_hit_gw %}
+          {% if 'freehit' in used_chips %}
+            <div class="kpi-val" style="color:var(--muted); font-size:1.25rem;">Used (GW{{ used_chips['freehit'] }})</div>
+            <div class="kpi-sub">{% if chip_plan.best_free_hit_gw %}Resets GW20 (next best: GW{{ chip_plan.best_free_hit_gw }}){% else %}Already played this half (resets GW20){% endif %}</div>
+          {% elif chip_plan.best_free_hit_gw %}
             <div class="kpi-val" style="color:var(--accent);">GW{{ chip_plan.best_free_hit_gw }}</div>
             <div class="kpi-sub">Largest gap vs. fresh unconstrained XI</div>
           {% else %}
-            <div class="kpi-val" style="color:var(--muted); font-size:1.25rem;">Used (GW{{ used_chips['freehit'] }})</div>
+            <div class="kpi-val" style="color:var(--muted); font-size:1.25rem;">Unavailable</div>
             <div class="kpi-sub">Already played this half (resets GW20)</div>
           {% endif %}
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Best Wildcard</div>
-          {% if chip_plan.best_wildcard_gw %}
+          {% if 'wildcard' in used_chips %}
+            <div class="kpi-val" style="color:var(--muted); font-size:1.25rem;">Used (GW{{ used_chips['wildcard'] }})</div>
+            <div class="kpi-sub">{% if chip_plan.best_wildcard_gw %}Resets GW20 (next best: GW{{ chip_plan.best_wildcard_gw }}){% else %}Already played this half (resets GW20){% endif %}</div>
+          {% elif chip_plan.best_wildcard_gw %}
             <div class="kpi-val" style="color:var(--accent);">GW{{ chip_plan.best_wildcard_gw }}</div>
             <div class="kpi-sub">Optimal squad reset window</div>
           {% else %}
-            <div class="kpi-val" style="color:var(--muted); font-size:1.25rem;">Used (GW{{ used_chips['wildcard'] }})</div>
+            <div class="kpi-val" style="color:var(--muted); font-size:1.25rem;">Unavailable</div>
             <div class="kpi-sub">Already played this half (resets GW20)</div>
           {% endif %}
         </div>
@@ -1321,36 +1322,16 @@ DASHBOARD_HTML = """<!doctype html>
             </div>
             <input type="hidden" id="pricePosFilter" value="" />
           </div>
-          <div class="ctrl-group">
-            <label>Prediction</label>
-            <select id="priceDirFilter" onchange="filterPriceTable()">
-              <option value="all">All Movers</option>
-              <option value="risers">Increase (&ge;20%)</option>
-              <option value="fallers">Decrease (&le;-20%)</option>
-              <option value="tonight">Tonight Only</option>
-              <option value="owned">My Squad Only</option>
-            </select>
-          </div>
-          <div class="ctrl-group">
-            <label>Sort by</label>
-            <select id="priceSortSelect" onchange="filterPriceTable()">
-              <option value="tonight_first">Change time (Tonight first)</option>
-              <option value="target_desc">Progress (High &rarr; Low)</option>
-              <option value="target_asc">Progress (Low &rarr; High)</option>
-              <option value="hourly_desc">Hourly change</option>
-              <option value="price_desc">Price (High &rarr; Low)</option>
-            </select>
-          </div>
         </div>
         <table id="priceChangesTable">
           <thead>
             <tr>
-              <th>Player</th>
-              <th>Progress</th>
-              <th>Price</th>
-              <th>Price prediction</th>
-              <th>Hourly change</th>
-              <th>Change time</th>
+              <th class="sortable-th" onclick="sortPriceBy('name', this)">Player <span class="sort-arrow"></span></th>
+              <th class="sortable-th" onclick="sortPriceBy('target', this)">Progress <span class="sort-arrow"></span></th>
+              <th class="sortable-th" onclick="sortPriceBy('price', this)">Price <span class="sort-arrow"></span></th>
+              <th class="sortable-th" onclick="sortPriceBy('prediction', this)">Price prediction <span class="sort-arrow"></span></th>
+              <th class="sortable-th" onclick="sortPriceBy('hourly', this)">Hourly change <span class="sort-arrow"></span></th>
+              <th class="sortable-th sort-active" onclick="sortPriceBy('time', this)">Change time <span class="sort-arrow">&#9650;</span></th>
             </tr>
           </thead>
           <tbody>
@@ -1421,11 +1402,25 @@ DASHBOARD_HTML = """<!doctype html>
   </div>
 
   <script>
+    const stagedTransfers = [];
+
+    function escHtml(s) {
+      return String(s ?? '').replace(/[&<>"']/g, ch => (
+        {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[ch]
+      ));
+    }
+
     function switchTab(panelId, btn) {
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById(panelId).classList.add('active');
-      btn.classList.add('active');
+      const panel = document.getElementById(panelId);
+      if (panel) panel.classList.add('active');
+      if (btn) btn.classList.add('active');
+      if (typeof Plotly !== 'undefined' && panel) {
+        panel.querySelectorAll('.js-plotly-plot').forEach(el => {
+          try { Plotly.Plots.resize(el); } catch (e) {}
+        });
+      }
       window.dispatchEvent(new Event('resize'));
     }
 
@@ -1460,39 +1455,56 @@ DASHBOARD_HTML = """<!doctype html>
       sync(null);
     }
 
+    let explorerSortCol = 'xpts';
+    let explorerSortAsc = false;
+
+    function sortExplorerBy(col, thEl) {
+      if (explorerSortCol === col) {
+        explorerSortAsc = !explorerSortAsc;
+      } else {
+        explorerSortCol = col;
+        explorerSortAsc = (col === 'name' || col === 'team' || col === 'pos');
+      }
+      document.querySelectorAll('#playersTable thead th.sortable-th').forEach(th => {
+        th.classList.remove('sort-active');
+        const sp = th.querySelector('.sort-arrow');
+        if (sp) sp.textContent = '';
+      });
+      if (thEl) {
+        thEl.classList.add('sort-active');
+        const sp = thEl.querySelector('.sort-arrow');
+        if (sp) sp.textContent = explorerSortAsc ? '▲' : '▼';
+      }
+      filterTable();
+    }
+
     function filterTable() {
       const q = (document.getElementById('searchInput')?.value || '').toLowerCase().trim();
-      const pos = document.getElementById('posFilter')?.value || '';
-      const minTenths = parseInt(document.getElementById('expPriceMin')?.value || '0', 10);
-      const maxTenths = parseInt(document.getElementById('expPriceMax')?.value || '9999', 10);
-      const affChk = document.getElementById('affordableOnlyFilter');
-      const affOnly = affChk && affChk.checked;
-      const affMax = affChk ? parseFloat(affChk.dataset.maxAffordable || '999') : 999;
-      const sortBy = document.getElementById('explorerSortSelect')?.value || 'xpts';
+      const minVal = document.getElementById('expMinPriceFilter')?.value || '';
+      const minTenths = minVal ? parseInt(minVal, 10) : 0;
       const tbody = document.querySelector('#playersTable tbody');
       if (!tbody) return;
       const rows = Array.from(tbody.querySelectorAll('tr'));
+      const dirMult = explorerSortAsc ? 1 : -1;
       rows.sort((a, b) => {
-        if (sortBy === 'price_desc') return parseFloat(b.dataset.price || '0') - parseFloat(a.dataset.price || '0');
-        if (sortBy === 'price_asc') return parseFloat(a.dataset.price || '0') - parseFloat(b.dataset.price || '0');
-        if (sortBy === 'hxpts') return parseFloat(b.dataset.hxpts || '0') - parseFloat(a.dataset.hxpts || '0');
-        if (sortBy === 'p80') return parseFloat(b.dataset.p80 || '0') - parseFloat(a.dataset.p80 || '0');
-        if (sortBy === 'own') return parseFloat(b.dataset.own || '0') - parseFloat(a.dataset.own || '0');
-        if (sortBy === 'val') return parseFloat(b.dataset.val || '0') - parseFloat(a.dataset.val || '0');
-        return parseFloat(b.dataset.xpts || '0') - parseFloat(a.dataset.xpts || '0');
+        if (explorerSortCol === 'name') return dirMult * (a.dataset.name || '').localeCompare(b.dataset.name || '');
+        if (explorerSortCol === 'team') return dirMult * (a.dataset.team || '').localeCompare(b.dataset.team || '');
+        if (explorerSortCol === 'pos') return dirMult * (a.dataset.pos || '').localeCompare(b.dataset.pos || '');
+        if (explorerSortCol === 'price') return dirMult * (parseInt(a.dataset.priceTenths || '0', 10) - parseInt(b.dataset.priceTenths || '0', 10));
+        if (explorerSortCol === 'hxpts') return dirMult * (parseFloat(a.dataset.hxpts || '0') - parseFloat(b.dataset.hxpts || '0'));
+        if (explorerSortCol === 'p80') return dirMult * (parseFloat(a.dataset.p80 || '0') - parseFloat(b.dataset.p80 || '0'));
+        if (explorerSortCol === 'own') return dirMult * (parseFloat(a.dataset.own || '0') - parseFloat(b.dataset.own || '0'));
+        if (explorerSortCol === 'val') return dirMult * (parseFloat(a.dataset.val || '0') - parseFloat(b.dataset.val || '0'));
+        return dirMult * (parseFloat(a.dataset.xpts || '0') - parseFloat(b.dataset.xpts || '0'));
       });
       let rank = 1;
       rows.forEach(tr => {
         tbody.appendChild(tr);
         const name = tr.dataset.name || '';
-        const rPos = tr.dataset.pos || '';
-        const rPrice = parseFloat(tr.dataset.price || '0');
         const rTenths = parseInt(tr.dataset.priceTenths || '0', 10);
         const matchQ = !q || name.includes(q);
-        const matchPos = !pos || rPos === pos;
-        const matchPrice = rTenths >= minTenths && rTenths <= maxTenths;
-        const matchAff = !affOnly || rPrice <= affMax;
-        const show = matchQ && matchPos && matchPrice && matchAff;
+        const matchPrice = !minVal || rTenths <= minTenths;
+        const show = matchQ && matchPrice;
         tr.style.display = show ? '' : 'none';
         if (show && tr.firstElementChild) tr.firstElementChild.textContent = String(rank++);
       });
@@ -1561,7 +1573,6 @@ DASHBOARD_HTML = """<!doctype html>
       }
     }
     initDualSlider('buyPriceMin', 'buyPriceMax', 'buyPriceFill', 'buyPriceMinBadge', 'buyPriceMaxBadge', filterBuyOptions);
-    initDualSlider('expPriceMin', 'expPriceMax', 'expPriceFill', 'expPriceMinBadge', 'expPriceMaxBadge', filterTable);
     filterBuyOptions();
 
     function updateLineupStatus() {
@@ -1747,8 +1758,6 @@ DASHBOARD_HTML = """<!doctype html>
       return `<svg class="kit-svg" viewBox="0 0 36 32" aria-hidden="true"><path d="M11 3 L14 6 L22 6 L25 3 L33 7 L30 14 L26 12 L26 29 L10 29 L10 12 L6 14 L3 7 Z" fill="${spec.p}" stroke="${spec.b}" stroke-width="1.5" stroke-linejoin="round"/>${pat}</svg>`;
     }
 
-    const stagedTransfers = [];
-
     function renderStagedTransfers() {
       const listEl = document.getElementById('stagedTransfersList');
       const msgEl = document.getElementById('stagedValidationMsg');
@@ -1771,7 +1780,7 @@ DASHBOARD_HTML = """<!doctype html>
       const overClubs = Object.entries(clubCounts).filter(([, c]) => c > 3).map(([t, c]) => `${t} (${c}/3)`);
       let html = stagedTransfers.map((tr, idx) => `
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:7px 10px; border-radius:9px; background:rgba(15,23,42,0.85); border:1px solid var(--border); font-size:0.78rem;">
-          <span><strong style="color:var(--danger);">${tr.outName}</strong> (${tr.outTeam}) &rarr; <strong style="color:var(--accent);">${tr.inName}</strong> (${tr.inTeam})</span>
+          <span><strong style="color:var(--danger);">${escHtml(tr.outName)}</strong> (${escHtml(tr.outTeam)}) &rarr; <strong style="color:var(--accent);">${escHtml(tr.inName)}</strong> (${escHtml(tr.inTeam)})</span>
           <button type="button" onclick="removeStagedTransfer(${idx})" style="background:none; border:none; color:var(--muted); cursor:pointer; font-weight:800;">&times;</button>
         </div>
       `).join('');
@@ -1900,23 +1909,11 @@ DASHBOARD_HTML = """<!doctype html>
 
     function validateStagedTransfers() {
       const msgEl = document.getElementById('stagedValidationMsg');
-      const baseBank = {{ base_bank_tenths|default(0) }};
-      let netBank = baseBank;
       const clubCounts = {};
       document.querySelectorAll('.player-tile[data-team]').forEach(t => {
         const tm = t.dataset.team || '';
         if (tm) clubCounts[tm] = (clubCounts[tm] || 0) + 1;
       });
-      if (netBank < 0) {
-        if (msgEl) { msgEl.textContent = `Insufficient funds across staged transfers: short by £${(Math.abs(netBank) / 10).toFixed(1)}m.`; msgEl.style.display = 'block'; }
-        return false;
-      }
-      let projectedBank = baseBank;
-      stagedTransfers.forEach(tr => { projectedBank += (tr.outSell - tr.inPrice); });
-      if (projectedBank < 0) {
-        if (msgEl) { msgEl.textContent = `Insufficient funds across staged transfers: short by £${(Math.abs(projectedBank) / 10).toFixed(1)}m.`; msgEl.style.display = 'block'; }
-        return false;
-      }
       const overClubs = Object.entries(clubCounts).filter(([, c]) => c > 3).map(([t, c]) => `${t} (${c}/3)`);
       if (overClubs.length > 0) {
         if (msgEl) { msgEl.textContent = `Club limit exceeded (max 3 per club): ${overClubs.join(', ')}. Stage another swap out from that club first.`; msgEl.style.display = 'block'; }
@@ -1993,7 +1990,7 @@ DASHBOARD_HTML = """<!doctype html>
       if (disp) {
         disp.style.borderColor = 'var(--accent)';
         disp.style.color = 'var(--text)';
-        disp.innerHTML = `<span><strong style="color:var(--danger);">Selling:</strong> <strong>${pName}</strong> (${pPos}, ${pTeam} &bull; &pound;${(pSell / 10).toFixed(1)}m)</span><button type="button" id="clearSellBtn" onclick="clearSelectedSell()" style="background:rgba(244,63,94,0.14); color:#fda4af; border:1px solid rgba(244,63,94,0.4); border-radius:8px; padding:3px 9px; font-size:0.75rem; font-weight:700; cursor:pointer; flex-shrink:0;">&times; Clear</button>`;
+        disp.innerHTML = `<span><strong style="color:var(--danger);">Selling:</strong> <strong>${escHtml(pName)}</strong> (${escHtml(pPos)}, ${escHtml(pTeam)} &bull; &pound;${(pSell / 10).toFixed(1)}m)</span><button type="button" id="clearSellBtn" onclick="clearSelectedSell()" style="background:rgba(244,63,94,0.14); color:#fda4af; border:1px solid rgba(244,63,94,0.4); border-radius:8px; padding:3px 9px; font-size:0.75rem; font-weight:700; cursor:pointer; flex-shrink:0;">&times; Clear</button>`;
       }
       filterBuyOptions();
       drawer.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -2017,6 +2014,29 @@ DASHBOARD_HTML = """<!doctype html>
     const priceTrendData = {{ price_trend_json | safe }};
     Plotly.newPlot("price-trend-chart", priceTrendData.data, priceTrendData.layout, {responsive: true});
 
+    let priceSortCol = 'time';
+    let priceSortAsc = true;
+
+    function sortPriceBy(col, thEl) {
+      if (priceSortCol === col) {
+        priceSortAsc = !priceSortAsc;
+      } else {
+        priceSortCol = col;
+        priceSortAsc = (col === 'name' || col === 'time');
+      }
+      document.querySelectorAll('#priceChangesTable thead th.sortable-th').forEach(th => {
+        th.classList.remove('sort-active');
+        const sp = th.querySelector('.sort-arrow');
+        if (sp) sp.textContent = '';
+      });
+      if (thEl) {
+        thEl.classList.add('sort-active');
+        const sp = thEl.querySelector('.sort-arrow');
+        if (sp) sp.textContent = priceSortAsc ? '▲' : '▼';
+      }
+      filterPriceTable();
+    }
+
     function setPricePosFilter(pos, btn) {
       const inp = document.getElementById('pricePosFilter');
       if (inp) inp.value = pos;
@@ -2026,40 +2046,37 @@ DASHBOARD_HTML = """<!doctype html>
     }
 
     function filterPriceTable() {
-      const dir = document.getElementById('priceDirFilter')?.value || 'all';
-      const sortBy = document.getElementById('priceSortSelect')?.value || 'tonight_first';
       const pos = document.getElementById('pricePosFilter')?.value || '';
       const q = (document.getElementById('priceSearchInput')?.value || '').toLowerCase().trim();
       const tbody = document.querySelector('#priceChangesTable tbody');
       if (!tbody) return;
       const rows = Array.from(tbody.querySelectorAll('tr'));
+      const dirMult = priceSortAsc ? 1 : -1;
       rows.sort((a, b) => {
-        if (sortBy === 'target_desc') return parseFloat(b.dataset.target || '0') - parseFloat(a.dataset.target || '0');
-        if (sortBy === 'target_asc') return parseFloat(a.dataset.target || '0') - parseFloat(b.dataset.target || '0');
-        if (sortBy === 'hourly_desc') return Math.abs(parseFloat(b.dataset.hourly || '0')) - Math.abs(parseFloat(a.dataset.hourly || '0'));
-        if (sortBy === 'price_desc') return parseInt(b.dataset.price || '0', 10) - parseInt(a.dataset.price || '0', 10);
+        if (priceSortCol === 'name') {
+          return dirMult * (a.dataset.name || '').localeCompare(b.dataset.name || '');
+        }
+        if (priceSortCol === 'target' || priceSortCol === 'prediction') {
+          return dirMult * (parseFloat(a.dataset.target || '0') - parseFloat(b.dataset.target || '0'));
+        }
+        if (priceSortCol === 'price') {
+          return dirMult * (parseInt(a.dataset.price || '0', 10) - parseInt(b.dataset.price || '0', 10));
+        }
+        if (priceSortCol === 'hourly') {
+          return dirMult * (parseFloat(a.dataset.hourly || '0') - parseFloat(b.dataset.hourly || '0'));
+        }
         const trA = parseInt(a.dataset.timeRank || '9', 10);
         const trB = parseInt(b.dataset.timeRank || '9', 10);
-        if (trA !== trB) return trA - trB;
+        if (trA !== trB) return dirMult * (trA - trB);
         return parseFloat(b.dataset.absTarget || '0') - parseFloat(a.dataset.absTarget || '0');
       });
       rows.forEach(tr => {
         tbody.appendChild(tr);
-        const tgt = parseFloat(tr.dataset.target || '0');
-        const timeRank = parseInt(tr.dataset.timeRank || '9', 10);
-        const owned = tr.dataset.owned === '1';
         const rPos = tr.dataset.pos || '';
         const name = tr.dataset.name || '';
-        const matchDir =
-          dir === 'all' ||
-          (dir === 'risers' && tgt >= 20) ||
-          (dir === 'fallers' && tgt <= -20) ||
-          (dir === 'tonight' && timeRank === 1) ||
-          (dir === 'owned' && owned);
         const matchPos = !pos || rPos === pos;
         const matchQ = !q || name.includes(q);
-        const show = matchDir && matchPos && matchQ;
-        tr.style.display = show ? '' : 'none';
+        tr.style.display = (matchPos && matchQ) ? '' : 'none';
       });
     }
   </script>
@@ -2095,7 +2112,7 @@ def _get_gw_header_info(
     current_gw_num: int | None = None
     deadline_iso: str | None = None
 
-    with sqlite3.connect(silver_db) as conn:
+    with closing(sqlite3.connect(silver_db)) as conn:
         tables = {
             r[0]
             for r in conn.execute(
@@ -2115,8 +2132,8 @@ def _get_gw_header_info(
             if nxt and nxt[0]:
                 deadline_iso = str(nxt[0])
 
-        if current_gw_num is None and target_gw > 1:
-            current_gw_num = target_gw - 1
+        if target_gw > 1:
+            current_gw_num = max(current_gw_num or 0, target_gw - 1)
 
         if deadline_iso is None:
             fx = conn.execute(
@@ -2158,9 +2175,21 @@ def _fetch_live_manager_context(
         picks_payload = client.get_entry_picks(team_id, current_gw)
         transfers = client.get_entry_transfers(team_id)
         history = client.get_entry_history(team_id)
+        chips_played = list(history.get("chips", []))
+        freehit_last_gw = (
+            picks_payload.get("active_chip") == "freehit"
+            or any(
+                str(c.get("name")) == "freehit" and int(c.get("event") or 0) == current_gw
+                for c in chips_played
+            )
+        ) and current_gw > 1
+        if freehit_last_gw:
+            picks_payload = client.get_entry_picks(team_id, current_gw - 1)
 
     purchase_price_map: dict[int, int] = {}
     for tr in sorted(transfers, key=lambda x: x.get("time", "")):
+        if freehit_last_gw and int(tr.get("event") or 0) == current_gw:
+            continue
         purchase_price_map[int(tr["element_in"])] = int(tr["element_in_cost"])
 
     current_price_map = dict(
@@ -2186,7 +2215,6 @@ def _fetch_live_manager_context(
     bank_tenths = int(eh.get("bank") or 0)
     total_budget_tenths = int(eh.get("value") or DEFAULT_BUDGET_TENTHS)
     team_name = str(entry.get("name") or f"Team {team_id}")
-    chips_played = list(history.get("chips", []))
     return squad_ids, selling_prices, bank_tenths, total_budget_tenths, team_name, chips_played
 
 
@@ -2277,6 +2305,36 @@ def create_app(
     proj_cache: dict[tuple[str, int, float, float, float], tuple[int, pd.DataFrame]] = {}
     chip_cache: dict[tuple, object] = {}
     opt_bench_cache: dict[tuple, OptimizationResult] = {}
+    bootstrap_cache: dict[str, tuple[float, int, dict[int, dict[str, int]]]] = {}
+
+    @app.get("/favicon.ico")
+    def favicon() -> tuple[str, int]:
+        return "", 204
+
+    @app.errorhandler(Exception)
+    def handle_unexpected_error(exc: Exception):
+        if isinstance(exc, HTTPException):
+            return exc
+        app.logger.exception("Unhandled error while serving request: %s", exc)
+        err_html = """<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8" /><title>FPL Squad Studio — Error</title>
+<style>
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+         background:#060913; color:#f8fafc; font-family:system-ui,-apple-system,sans-serif; padding:24px; }
+  .box { max-width:520px; width:100%; background:#11192d; border:1px solid rgba(244,63,94,0.4);
+         border-radius:16px; padding:28px; box-shadow:0 20px 50px rgba(0,0,0,0.5); }
+  h1 { margin:0 0 10px 0; font-size:1.25rem; color:#fda4af; }
+  p { margin:0 0 18px 0; color:#94a3b8; font-size:0.92rem; line-height:1.5; }
+  a { display:inline-block; background:#00ff87; color:#032414; font-weight:800;
+      text-decoration:none; padding:10px 18px; border-radius:10px; font-size:0.88rem; }
+</style></head>
+<body><div class="box">
+  <h1>Something went wrong</h1>
+  <p>{{ msg }}</p>
+  <a href="/">Return to Dashboard</a>
+</div></body></html>"""
+        return render_template_string(err_html, msg=str(exc) or "Unexpected server error."), 500
 
     def _get_projections(selected_model: str, horizon: int) -> tuple[str, str, int, pd.DataFrame]:
         use_ml = selected_model == "ml" and model_path.exists() and gold_db.exists()
@@ -2290,12 +2348,18 @@ def create_app(
         cache_key = (resolved_model, horizon, s_mtime, g_mtime, m_mtime)
         if cache_key not in proj_cache:
             if use_ml:
-                gw, df_proj = project_ml_xpts(
-                    silver_db=silver_db,
-                    gold_db=gold_db,
-                    model_path=model_path,
-                    horizon=horizon,
-                )
+                try:
+                    gw, df_proj = project_ml_xpts(
+                        silver_db=silver_db,
+                        gold_db=gold_db,
+                        model_path=model_path,
+                        horizon=horizon,
+                    )
+                except Exception as exc:
+                    app.logger.warning("ML projection failed (%s); falling back to baseline.", exc)
+                    resolved_model = "baseline"
+                    resolved_label = "Form & Fixture Formula"
+                    gw, df_proj = project_baseline_xpts(db_path=silver_db, horizon=horizon)
             else:
                 gw, df_proj = project_baseline_xpts(db_path=silver_db, horizon=horizon)
             proj_cache.clear()
@@ -2325,9 +2389,15 @@ def create_app(
             else "Form & Fixture Formula"
         )
 
+        if not silver_db.exists():
+            return (
+                "Database not initialized. Run ingestion and build-silver first.",
+                503,
+            )
+
         # If neither a Team ID nor Wildcard mode was submitted, show the blank prompt
         if not raw_team_id and not wildcard:
-            with sqlite3.connect(silver_db) as conn:
+            with closing(sqlite3.connect(silver_db)) as conn:
                 target_gw = infer_upcoming_gw(conn)
             current_gw_num, deadline_countdown = _get_gw_header_info(silver_db, target_gw)
             return render_template_string(
@@ -2363,7 +2433,7 @@ def create_app(
         team_label: str | None = None
         chips_played: list[dict[str, object]] = []
 
-        with sqlite3.connect(silver_db) as conn:
+        with closing(sqlite3.connect(silver_db)) as conn:
             tables = {
                 r[0]
                 for r in conn.execute(
@@ -2416,11 +2486,23 @@ def create_app(
                 except Exception:
                     gw1_price_map = {}
 
+            use_cached_picks = False
             if not wildcard and requested_team_id is not None:
+                fh_in_cached_gw = False
+                if "manager_chips" in tables:
+                    try:
+                        fh_row = conn.execute(
+                            "SELECT 1 FROM manager_chips WHERE chip_name = 'freehit' AND gameweek = ? LIMIT 1",
+                            (live_picks_gw,),
+                        ).fetchone()
+                        fh_in_cached_gw = fh_row is not None
+                    except Exception:
+                        fh_in_cached_gw = False
                 use_cached_picks = (
                     requested_team_id == cached_team_id
                     and cached_gw == live_picks_gw
                     and "manager_picks" in tables
+                    and not fh_in_cached_gw
                 )
                 if not use_cached_picks:
                     try:
@@ -2547,16 +2629,34 @@ def create_app(
                 wildcard = request.args.get("wildcard", "0") == "1"
             active_chip = None
 
-        ai_res = solve_fpl_squad(
-            proj_df,
-            current_squad_ids=current_squad_ids,
-            selling_prices_tenths=selling_prices,
-            bank_tenths=bank_tenths,
-            free_transfers=ft,
-            total_budget_tenths=total_budget_tenths,
-            active_chip=active_chip,
-            risk_mode=risk_mode,
-        )
+        try:
+            ai_res = solve_fpl_squad(
+                proj_df,
+                current_squad_ids=current_squad_ids,
+                selling_prices_tenths=selling_prices,
+                bank_tenths=bank_tenths,
+                free_transfers=ft,
+                total_budget_tenths=total_budget_tenths,
+                active_chip=active_chip,
+                risk_mode=risk_mode,
+            )
+        except (ValueError, RuntimeError) as exc:
+            if current_squad_ids is not None:
+                error_msg = (
+                    f"Could not optimize around your current squad ({exc}). "
+                    "Showing Wildcard / Fresh XI instead."
+                )
+                current_squad_ids = None
+                ai_res = solve_fpl_squad(
+                    proj_df,
+                    current_squad_ids=None,
+                    free_transfers=ft,
+                    total_budget_tenths=total_budget_tenths,
+                    active_chip=active_chip,
+                    risk_mode=risk_mode,
+                )
+            else:
+                raise
 
         # Base squad for What-If transfers: displayed Free Hit / Wildcard XI when active, else owned squad
         use_ai_base = active_chip in ("freehit", "wildcard") or current_squad_ids is None
@@ -2655,15 +2755,13 @@ def create_app(
                 error_msg = swap_err
                 custom_out = None
                 custom_in = None
-            elif new_bank < 0:
-                error_msg = f"Insufficient funds for custom transfers: short by £{abs(new_bank) / 10:.1f}m."
-                custom_out = None
-                custom_in = None
             elif (club_counts > MAX_PLAYERS_PER_CLUB).any():
                 error_msg = f"Club limit exceeded: max {MAX_PLAYERS_PER_CLUB} players allowed per club."
                 custom_out = None
                 custom_in = None
             else:
+                if new_bank < 0:
+                    error_msg = f"Warning: Budget exceeded by £{abs(new_bank) / 10:.1f}m (remaining bank: -£{abs(new_bank) / 10:.1f}m)."
                 hits_for_custom = (
                     0
                     if (wildcard or active_chip in ("freehit", "wildcard"))
@@ -2677,7 +2775,7 @@ def create_app(
                         proj_df,
                         current_squad_ids=new_squad_ids,
                         selling_prices_tenths=new_sell_prices,
-                        bank_tenths=new_bank,
+                        bank_tenths=max(0, new_bank),
                         free_transfers=0,
                         max_transfers=0,
                         risk_mode=risk_mode,
@@ -2938,8 +3036,8 @@ def create_app(
             if sub.empty:
                 continue
             hover_labels = [
-                f"<b>{r['web_name']}</b> ({r['short_name']} • {r['position']})"
-                for _, r in sub.iterrows()
+                f"<b>{r.web_name}</b> ({r.short_name} • {r.position})"
+                for r in sub.itertuples(index=False)
             ]
             fig_scatter.add_trace(
                 go.Scatter(
@@ -3106,34 +3204,41 @@ def create_app(
         diff_json = json.dumps(fig_diff.to_plotly_json(), default=str)
 
         owned_set = set(current_squad_ids or set())
-        bs_total_players = 10_000_000
-        bs_elements: dict[int, dict[str, int]] = {}
-        bs_payload: dict[str, Any] | None = None
-        if requested_team_id is not None and not use_cached_picks:
-            try:
-                with FPLClient(timeout=3.0, max_retries=1) as client:
-                    bs_payload = client.get_bootstrap_static()
-            except Exception:
-                bs_payload = None
-        if bs_payload is None:
-            try:
-                bronze_fpl = silver_db.parent.parent / "bronze" / "fpl"
-                if bronze_fpl.exists():
-                    bs_files = sorted(bronze_fpl.glob("**/bootstrap_static.json"))
-                    if bs_files:
-                        bs_payload = json.loads(bs_files[-1].read_text(encoding="utf-8"))
-            except Exception:
-                bs_payload = None
-        if bs_payload:
-            bs_total_players = int(bs_payload.get("total_players") or 10_000_000)
-            for el in bs_payload.get("elements", []):
-                bs_elements[int(el["id"])] = {
-                    "now_cost": int(el.get("now_cost") or 0),
-                    "transfers_in_event": int(el.get("transfers_in_event") or 0),
-                    "transfers_out_event": int(el.get("transfers_out_event") or 0),
-                    "cost_change_event": int(el.get("cost_change_event") or 0),
-                    "cost_change_start": int(el.get("cost_change_start") or 0),
-                }
+        bs_cache_key = "live" if (requested_team_id is not None and not use_cached_picks) else "bronze"
+        cached_bs = bootstrap_cache.get(bs_cache_key)
+        now_ts = time.monotonic()
+        if cached_bs and (now_ts - cached_bs[0]) < 300.0:
+            bs_total_players, bs_elements = cached_bs[1], cached_bs[2]
+        else:
+            bs_total_players = 10_000_000
+            bs_elements = {}
+            bs_payload: dict[str, Any] | None = None
+            if requested_team_id is not None and not use_cached_picks:
+                try:
+                    with FPLClient(timeout=3.0, max_retries=1) as client:
+                        bs_payload = client.get_bootstrap_static()
+                except Exception:
+                    bs_payload = None
+            if bs_payload is None:
+                try:
+                    bronze_fpl = silver_db.parent.parent / "bronze" / "fpl"
+                    if bronze_fpl.exists():
+                        bs_files = sorted(bronze_fpl.glob("**/bootstrap_static.json"))
+                        if bs_files:
+                            bs_payload = json.loads(bs_files[-1].read_text(encoding="utf-8"))
+                except Exception:
+                    bs_payload = None
+            if bs_payload:
+                bs_total_players = int(bs_payload.get("total_players") or 10_000_000)
+                for el in bs_payload.get("elements", []):
+                    bs_elements[int(el["id"])] = {
+                        "now_cost": int(el.get("now_cost") or 0),
+                        "transfers_in_event": int(el.get("transfers_in_event") or 0),
+                        "transfers_out_event": int(el.get("transfers_out_event") or 0),
+                        "cost_change_event": int(el.get("cost_change_event") or 0),
+                        "cost_change_start": int(el.get("cost_change_start") or 0),
+                    }
+            bootstrap_cache[bs_cache_key] = (now_ts, bs_total_players, bs_elements)
 
         rise_threshold = max(50_000, int(0.015 * bs_total_players))
         price_rows: list[dict[str, object]] = []
