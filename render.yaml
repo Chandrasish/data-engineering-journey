@@ -3,8 +3,8 @@ services:
     name: smart-football-predictor
     runtime: python
     plan: free
-    buildCommand: pip install -r python/Football_Prediction_Project/requirements.txt
-    startCommand: gunicorn --chdir python/Football_Prediction_Project/web_server server:app --bind 0.0.0.0:$PORT --timeout 120
+    buildCommand: pip install -r playground/Football_Prediction_Project/requirements.txt
+    startCommand: gunicorn --chdir playground/Football_Prediction_Project/web_server server:app --bind 0.0.0.0:$PORT --timeout 120
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.8
@@ -14,15 +14,15 @@ services:
     runtime: python
     plan: free
     buildCommand: |
-      pip install -r "python/Fantasy Squad/requirements.txt"
-      mkdir -p "python/Fantasy Squad/data/gold" "python/Fantasy Squad/models"
-      curl -fSL "https://github.com/Chandrasish/data-engineering-journey/releases/download/fpl-ml-assets/gold.db" -o "python/Fantasy Squad/data/gold/gold.db"
-      curl -fSL "https://github.com/Chandrasish/data-engineering-journey/releases/download/fpl-ml-assets/fpl_xgb_bundle.joblib" -o "python/Fantasy Squad/models/fpl_xgb_bundle.joblib"
-      PYTHONPATH="python/Fantasy Squad/src" python -m fpl_optimizer.cli ingest
-      PYTHONPATH="python/Fantasy Squad/src" python -m fpl_optimizer.cli ingest-history --min-minutes 1
-      PYTHONPATH="python/Fantasy Squad/src" python -m fpl_optimizer.cli ingest-odds --seasons 2026-27
-      PYTHONPATH="python/Fantasy Squad/src" python -m fpl_optimizer.cli build-silver
-    startCommand: gunicorn --chdir "python/Fantasy Squad" wsgi:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120
+      pip install -r "playground/Fantasy Squad/requirements.txt"
+      mkdir -p "playground/Fantasy Squad/data/gold" "playground/Fantasy Squad/models"
+      curl -fSL "https://github.com/Chandrasish/data-engineering-journey/releases/download/fpl-ml-assets/gold.db" -o "playground/Fantasy Squad/data/gold/gold.db"
+      curl -fSL "https://github.com/Chandrasish/data-engineering-journey/releases/download/fpl-ml-assets/fpl_xgb_bundle.joblib" -o "playground/Fantasy Squad/models/fpl_xgb_bundle.joblib"
+      PYTHONPATH="playground/Fantasy Squad/src" python -m fpl_optimizer.cli ingest
+      PYTHONPATH="playground/Fantasy Squad/src" python -m fpl_optimizer.cli ingest-history --min-minutes 1
+      PYTHONPATH="playground/Fantasy Squad/src" python -m fpl_optimizer.cli ingest-odds --seasons 2026-27
+      PYTHONPATH="playground/Fantasy Squad/src" python -m fpl_optimizer.cli build-silver
+    startCommand: gunicorn --chdir "playground/Fantasy Squad" wsgi:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120
     envVars:
       - key: PYTHON_VERSION
         value: 3.13.2
@@ -31,8 +31,8 @@ services:
     name: pl-match-predictor
     runtime: python
     plan: free
-    buildCommand: pip install -r python/2026_PL_Predictions/requirements.txt
-    startCommand: gunicorn --chdir python/2026_PL_Predictions wsgi:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120
+    buildCommand: pip install -r playground/2026_PL_Predictions/requirements.txt
+    startCommand: gunicorn --chdir playground/2026_PL_Predictions wsgi:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120
     envVars:
       - key: PYTHON_VERSION
         value: 3.13.2
