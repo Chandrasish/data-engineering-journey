@@ -2186,9 +2186,13 @@ def _fetch_live_manager_context(
         if freehit_last_gw:
             picks_payload = client.get_entry_picks(team_id, current_gw - 1)
 
+    sorted_transfers = sorted(transfers, key=lambda x: x.get("time", ""))
     purchase_price_map: dict[int, int] = {}
-    for tr in sorted(transfers, key=lambda x: x.get("time", "")):
-        if freehit_last_gw and int(tr.get("event") or 0) == current_gw:
+    for tr in sorted_transfers:
+        tr_ev = int(tr.get("event") or 0)
+        if tr_ev > current_gw:
+            continue
+        if freehit_last_gw and tr_ev == current_gw:
             continue
         purchase_price_map[int(tr["element_in"])] = int(tr["element_in_cost"])
 
@@ -2214,6 +2218,24 @@ def _fetch_live_manager_context(
     eh = picks_payload.get("entry_history") or {}
     bank_tenths = int(eh.get("bank") or 0)
     total_budget_tenths = int(eh.get("value") or DEFAULT_BUDGET_TENTHS)
+
+    pending_transfers = [tr for tr in sorted_transfers if int(tr.get("event") or 0) > current_gw]
+    for tr in pending_transfers:
+        out_id = int(tr["element_out"])
+        in_id = int(tr["element_in"])
+        out_sell = selling_prices.pop(
+            out_id,
+            int(tr.get("element_out_cost") or current_price_map.get(out_id, 0)),
+        )
+        in_cost = int(tr.get("element_in_cost") or current_price_map.get(in_id, 0))
+        bank_tenths += out_sell - in_cost
+        squad_ids.discard(out_id)
+        squad_ids.add(in_id)
+        now_cost_in = current_price_map.get(in_id, in_cost)
+        selling_prices[in_id] = compute_selling_price_tenths(in_cost, now_cost_in)
+    if pending_transfers:
+        total_budget_tenths = sum(current_price_map.get(pid, 0) for pid in squad_ids) + bank_tenths
+
     team_name = str(entry.get("name") or f"Team {team_id}")
     return squad_ids, selling_prices, bank_tenths, total_budget_tenths, team_name, chips_played
 
@@ -2342,10 +2364,12 @@ def create_app(
         resolved_label = (
             "AI Predictor (XGB + HGB + Poisson)" if use_ml else "Form & Fixture Formula"
         )
+        with closing(sqlite3.connect(silver_db)) as conn:
+            live_target_gw = infer_upcoming_gw(conn)
         s_mtime = silver_db.stat().st_mtime if silver_db.exists() else 0.0
         g_mtime = gold_db.stat().st_mtime if (use_ml and gold_db.exists()) else 0.0
         m_mtime = model_path.stat().st_mtime if (use_ml and model_path.exists()) else 0.0
-        cache_key = (resolved_model, horizon, s_mtime, g_mtime, m_mtime)
+        cache_key = (resolved_model, horizon, live_target_gw, s_mtime, g_mtime, m_mtime)
         if cache_key not in proj_cache:
             if use_ml:
                 try:
@@ -2353,15 +2377,20 @@ def create_app(
                         silver_db=silver_db,
                         gold_db=gold_db,
                         model_path=model_path,
+                        target_gw=live_target_gw,
                         horizon=horizon,
                     )
                 except Exception as exc:
                     app.logger.warning("ML projection failed (%s); falling back to baseline.", exc)
                     resolved_model = "baseline"
                     resolved_label = "Form & Fixture Formula"
-                    gw, df_proj = project_baseline_xpts(db_path=silver_db, horizon=horizon)
+                    gw, df_proj = project_baseline_xpts(
+                        db_path=silver_db, target_gw=live_target_gw, horizon=horizon
+                    )
             else:
-                gw, df_proj = project_baseline_xpts(db_path=silver_db, horizon=horizon)
+                gw, df_proj = project_baseline_xpts(
+                    db_path=silver_db, target_gw=live_target_gw, horizon=horizon
+                )
             proj_cache.clear()
             proj_cache[cache_key] = (gw, df_proj)
         gw, cached_df = proj_cache[cache_key]
@@ -2441,6 +2470,13 @@ def create_app(
                 ).fetchall()
             }
             teams_df = pd.read_sql("SELECT team_id, short_name FROM teams", conn)
+            price_players_df = pd.read_sql(
+                "SELECT p.player_id, p.web_name, p.position, p.now_cost_tenths, "
+                "COALESCE(p.selected_by_percent, 0.0) AS ownership_pct, "
+                "COALESCE(t.short_name, '') AS short_name "
+                "FROM players p LEFT JOIN teams t ON p.team_id = t.team_id",
+                conn,
+            )
             team_short_map = dict(
                 zip(teams_df["team_id"].astype(int), teams_df["short_name"], strict=False)
             )
@@ -2705,7 +2741,19 @@ def create_app(
         custom_out = ",".join(str(x) for x in custom_out_ids) if custom_out_ids else None
         custom_in = ",".join(str(x) for x in custom_in_ids) if custom_in_ids else None
 
-        res = ai_res
+        if use_ai_base:
+            res = ai_res
+        else:
+            res = solve_fpl_squad(
+                proj_df,
+                current_squad_ids=current_squad_ids,
+                selling_prices_tenths=selling_prices,
+                bank_tenths=bank_tenths,
+                free_transfers=0,
+                max_transfers=0,
+                active_chip=active_chip,
+                risk_mode=risk_mode,
+            )
         custom_active = False
         ai_net_xpts: float | None = None
         custom_transfers_list: list[dict] = []
@@ -2994,12 +3042,12 @@ def create_app(
         )
 
         transfers = custom_transfers_list if custom_active else []
-        if not custom_active and not res.transfers_out.empty and not res.transfers_in.empty:
+        if not custom_active and not ai_res.transfers_out.empty and not ai_res.transfers_in.empty:
             for pos_name in ("GKP", "DEF", "MID", "FWD"):
-                pos_out = res.transfers_out[res.transfers_out["position"] == pos_name].sort_values(
+                pos_out = ai_res.transfers_out[ai_res.transfers_out["position"] == pos_name].sort_values(
                     "horizon_xpts", ascending=True
                 )
-                pos_in = res.transfers_in[res.transfers_in["position"] == pos_name].sort_values(
+                pos_in = ai_res.transfers_in[ai_res.transfers_in["position"] == pos_name].sort_values(
                     "horizon_xpts", ascending=False
                 )
                 for (_, t_out), (_, t_in) in zip(
@@ -3242,7 +3290,7 @@ def create_app(
 
         rise_threshold = max(50_000, int(0.015 * bs_total_players))
         price_rows: list[dict[str, object]] = []
-        for r in proj_df.itertuples(index=False):
+        for r in price_players_df.itertuples(index=False):
             pid = int(r.player_id)
             el_info = bs_elements.get(pid, {})
             now_t = int(el_info.get("now_cost") or r.now_cost_tenths)

@@ -1,21 +1,21 @@
 Team,Points,Goal_Diff,Win_Rate
 Arsenal,64,10.0,0.8
-Man City,60,10.0,0.76
-Liverpool,56,9.0,0.68
-Brentford,51,13.0,0.6
+Man City,57,10.0,0.72
+Brentford,52,13.0,0.6
+Liverpool,52,6.0,0.64
 Brighton,51,16.0,0.64
-Bournemouth,49,5.0,0.6
-Aston Villa,47,-2.0,0.52
-Leeds,37,6.0,0.4
-Newcastle,35,-1.0,0.4
-Chelsea,35,0.0,0.44
-Hull,33,3.0,0.36
+Aston Villa,44,-2.0,0.48
+Bournemouth,43,3.0,0.52
+Chelsea,43,3.0,0.56
+Leeds,42,7.0,0.48
+Hull,37,5.0,0.4
+Newcastle,31,-2.0,0.36
 Everton,29,-3.0,0.28
 Tottenham,29,3.0,0.32
-Man United,26,-14.0,0.28
-Nott'm Forest,25,-5.0,0.28
-Coventry,23,-9.0,0.28
-Sunderland,18,-12.0,0.2
-Fulham,18,-3.0,0.16
-Ipswich,12,-9.0,0.12
-Crystal Palace,7,-17.0,0.08
+Man United,26,-12.0,0.28
+Nott'm Forest,24,-5.0,0.24
+Sunderland,20,-11.0,0.2
+Coventry,19,-11.0,0.24
+Fulham,19,-3.0,0.16
+Ipswich,12,-10.0,0.12
+Crystal Palace,9,-17.0,0.08

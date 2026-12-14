@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import sqlite3
 from contextlib import closing
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import numpy as np
@@ -44,14 +44,27 @@ def infer_upcoming_gw(conn: sqlite3.Connection, season: str | None = None) -> in
         if not next_rows.empty:
             return int(next_rows["gameweek"].iloc[0])
 
-    query = "SELECT MIN(gameweek) FROM fixtures WHERE finished = 0 AND gameweek IS NOT NULL"
+    query = (
+        "SELECT gameweek, MIN(kickoff_time) FROM fixtures "
+        "WHERE finished = 0 AND gameweek IS NOT NULL"
+    )
     params: tuple[object, ...] = ()
     if season:
         query += " AND season = ?"
         params = (season,)
-    row = conn.execute(query, params).fetchone()
-    if row and row[0] is not None:
-        return int(row[0])
+    query += " GROUP BY gameweek ORDER BY gameweek"
+    rows = conn.execute(query, params).fetchall()
+    if rows:
+        now_utc = datetime.now(UTC)
+        for gw_val, ko_raw in rows:
+            if ko_raw:
+                try:
+                    ko = datetime.fromisoformat(str(ko_raw).replace("Z", "+00:00"))
+                    if (ko - timedelta(minutes=90)) > now_utc:
+                        return int(gw_val)
+                except ValueError:
+                    pass
+        return int(rows[0][0])
     raise ValueError("No upcoming unfinished fixtures found.")
 
 
