@@ -1,6 +1,7 @@
 Flask
 gunicorn
 pandas
+pyarrow
 numpy
 scikit-learn
 requests
