@@ -1,28 +1,15 @@
-# ==============================================================================
-# 1. SHARED CORE (Databases, Configuration, Testing & Utilities)
-# ==============================================================================
+# Data manipulation & analysis
+pandas
+numpy
 
 # SQL Server & database connectivity
 pyodbc
 SQLAlchemy
 
-# Environment configuration & structured logging
+# Environment configuration
 python-dotenv
-loguru
 
-# Testing
-pytest
-
-# Interactive notebooks & utilities
-jupyter
-ipykernel
-pickleshare
-
-# ==============================================================================
-# 2. DATA ENGINEERING (Ingestion, Validation, Transformation & Orchestration)
-# ==============================================================================
-
-# API & unstructured file ingestion
+# API data ingestion
 requests
 
 # Excel ingestion
@@ -35,51 +22,30 @@ pdfplumber
 # Word document ingestion
 python-docx
 
-# Data validation & columnar storage (Local Parquet Data Lake)
-pydantic
-pyarrow
+# Jupyter
+jupyter
+ipykernel
 
-# SQL transformation & data modeling (dbt for SQL Server)
-dbt-core
-dbt-sqlserver
+# Testing
+pytest
 
-# Workflow orchestration (Lightweight Python option if not using Docker/Airflow)
-prefect
-
-# ==============================================================================
-# 3. DATA ANALYTICS & VISUALIZATION
-# ==============================================================================
-
-# Data manipulation & numerical computing
-pandas
-numpy
-
-# Static & interactive charting
-plotly
-matplotlib
-seaborn
-
-# ==============================================================================
-# 4. DATA SCIENCE & MACHINE LEARNING
-# ==============================================================================
-
-# Modeling, statistics & serialization
+# Machine Learning & Visualization
 scikit-learn
 xgboost
 scipy
 joblib
+plotly
+matplotlib
+seaborn
 
-# ==============================================================================
-# 5. WEB SCRAPING, API SERVING & MEDIA (Pet Projects)
-# ==============================================================================
-
-# Web scraping
-selenium
-webdriver-manager
-
-# Web & API serving
+# Web & API Serving
 Flask
 gunicorn
 
-# Media utilities
+# Web Scraping
+selenium
+webdriver-manager
+
+# Utilities
+pickleshare
 imageio-ffmpeg

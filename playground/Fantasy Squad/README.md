@@ -1,132 +1,149 @@
-# FPL Squad Studio — Optimizer & ML Engine
+# FPL Squad Studio — AI Assistant & Team Optimizer
 
-End-to-end Fantasy Premier League (FPL) data engineering, hybrid machine learning forecasting, and Mixed-Integer Linear Programming (MILP) squad optimization with an interactive **Flask + Plotly** web dashboard.
-
----
-
-## Architecture (Medallion + ML + MILP)
-1. **Bronze (`data/bronze/`)**: Raw JSON snapshots from the official FPL API, historical season CSVs (Vaastav's FPL archive), and historical/live bookmaker odds.
-2. **Silver (`data/silver/fpl.db`)**: Normalized SQLite warehouse (`teams`, `players`, `gameweeks`, `fixtures`, `player_gw_stats`, `match_odds`, `live_match_odds`, `manager_picks`, `manager_state`, `manager_chips`) with official FPL selling-price logic.
-3. **Gold (`data/gold/gold.db`)**: Strictly causal (`.shift(1)`) rolling player form, xG/xA overperformance, opponent strength, and implied odds features.
-4. **ML Engine (`models/fpl_xgb_bundle.joblib`)**: Position-specific Hybrid ML Ensemble (Two-Stage XGBoost + HistGradientBoosting + Dixon-Coles Poisson clean-sheet calibration) with walk-forward temporal backtesting.
-5. **MILP Optimizer (`scipy.optimize.milp`)**: Sparse MILP solver for exact 15-man squad selection, Starting XI, Captain/VC, Bench auto-sub order, transfer/hit optimization, chips (`bboost`, `3xc`, `freehit`, `wildcard`), and risk profiles (`balanced`, `safe`, `differential`).
-6. **Web Dashboard (`Flask + Plotly`)**: Dark-glass interactive studio at `http://127.0.0.1:5050` (with in-memory projection, chip-plan, and benchmark caching) featuring:
-   - **KPIs & Squad Rating %**: Projected Starting XI xPts, Net xPts, **Squad Rating %** vs. optimal AI squad, Captain/Vice, and Hits/Bank Left.
-   - **Pitch & Transfers**: Tactical pitch with distinct 20-club SVG jersey kits, 3-GW FDR fixture strips, injury/availability badges, quick `1 / 3 / 5 GW` horizon switcher, position-matched `SELL -> BUY` recommendations, custom lineup/captain override, and What-If transfer simulator.
-   - **Player Explorer & Value**: Interactive Price-vs-xPts scatter, top projected players chart, **Next 3 GWs** FDR strip, **Affordable only** filter, and searchable projections table.
-   - **Chip Timing Planner**: 6-GW lookahead for Bench Boost, Triple Captain, Free Hit, and Wildcard, automatically respecting chips already played in the active half-season.
+**FPL Squad Studio** is a web app that helps you manage your Fantasy Premier League (FPL) team. It downloads live FPL data, predicts how many points each player is likely to score, and finds the best **transfers, Starting XI, Captain, Bench order, and Chips** for your budget — all inside an interactive dashboard in your browser.
 
 ---
 
-## Prerequisites & Setup
+## Before You Start
 
-- **Python 3.13+**
+- **Python 3.13+** installed on your computer.
+- **Your FPL Team ID** (a number like `1484231`):
+  1. Go to the official FPL website and log in.
+  2. Click **Points** or **Pick Team**.
+  3. Look at the website address bar: `https://fantasy.premierleague.com/entry/YOUR_ID/event/...` — that number is your Team ID.
 
-From the `python/Fantasy Squad` directory:
+---
+
+## Step 1: One-Time Setup
+
+Open a terminal in the repository root (`data-engineering-journey`) and run these commands once:
 
 ```powershell
-# 1. Create and activate a virtual environment (if not already active)
-python -m venv .venv
+# 1. Turn on the project's Python environment
 .\.venv\Scripts\Activate.ps1
 
-# 2. Install the package and dependencies
+# 2. Go into the Fantasy Squad folder
+cd "playground\Fantasy Squad"
+
+# 3. Install this app into the Python environment (only needed once)
 pip install -e .
 ```
 
-*(Alternatively, if running from the repository root with an existing `.venv`, set `$env:PYTHONPATH = "python\Fantasy Squad\src"`.)*
+> **Note:** After running `pip install -e .` once, you won't need to repeat it unless you create a brand-new `.venv`.
 
 ---
 
-## How to Launch the App
+## Step 2: Launch the App
 
-### Option A: One-Command Weekly Pipeline + Launch (Recommended)
-Run this from `python/Fantasy Squad` (replace `YOUR_TEAM_ID` with your numeric FPL entry ID):
+### If you already have `data/` and `models/` ready
+You can open the dashboard right away:
 
 ```powershell
-# 1. Ingest data, build Silver & Gold layers, train the ML model, and print recommendations
-python -m fpl_optimizer.cli run-weekly --team-id YOUR_TEAM_ID --free-transfers 1
-
-# 2. Launch the web dashboard (automatically opens http://127.0.0.1:5050 in your browser)
 python -m fpl_optimizer.cli serve
 ```
 
-### Option B: Step-by-Step First-Time Setup
-If you are setting up the databases and models from scratch:
+Your browser will open **`http://127.0.0.1:5050`** automatically. *(Add `--port 8080` to use a different port, or `--no-browser` if you don't want a tab to open automatically.)*
+
+### Weekly Update (Recommended)
+Run this from `playground\Fantasy Squad` whenever you want fresh prices, injuries, fixtures, and recommendations (replace `YOUR_TEAM_ID` with your number):
 
 ```powershell
-# 1. Fetch live FPL bootstrap, fixtures, and your manager squad/chips
+# 1. Download latest FPL data, update stats, retrain the AI model, and print top moves
+python -m fpl_optimizer.cli run-weekly --team-id YOUR_TEAM_ID --free-transfers 1
+
+# 2. Open the web dashboard in your browser
+python -m fpl_optimizer.cli serve
+```
+
+### First-Time Data Build (Only if `data/` and `models/` are empty)
+If you are starting completely from scratch with no saved data or model yet, run these in order:
+
+```powershell
+# 1. Download current FPL players, fixtures, and your squad
 python -m fpl_optimizer.cli ingest --team-id YOUR_TEAM_ID
 
-# 2. (Optional, recommended for ML training) Fetch multi-season historical data & odds
+# 2. Download historical seasons & betting odds (helps the AI learn)
 python -m fpl_optimizer.cli ingest-history --seasons 2024-25 2025-26
 python -m fpl_optimizer.cli ingest-odds --seasons 2024-25 2025-26
 
-# 3. Build Silver SQLite warehouse and Gold feature store
+# 3. Clean the data and calculate player form stats
 python -m fpl_optimizer.cli build-silver
 python -m fpl_optimizer.cli build-gold
 
-# 4. Train the ML ensemble bundle
+# 4. Train the AI points predictor
 python -m fpl_optimizer.cli train
 
-# 5. Launch the web dashboard
+# 5. Open the web dashboard
 python -m fpl_optimizer.cli serve
 ```
-
-> **Already have `data/` and `models/` built?**
-> You can launch the dashboard immediately with:
-> ```powershell
-> python -m fpl_optimizer.cli serve
-> ```
-> Use `--port 8080` to change the port, or `--no-browser` to start the server without auto-opening a tab.
 
 ---
 
 ## Using the Dashboard
-1. Open **`http://127.0.0.1:5050`** in your browser.
-2. Enter your **FPL Team ID** and click **Fetch Data** (or click **Build Optimal Wildcard / Fresh XI** to explore without a Team ID).
-   - *Where to find your Team ID*: On the official FPL website under **Points** or **Pick Team**, check the URL: `https://fantasy.premierleague.com/entry/YOUR_ID/event/...`
-3. Adjust **Model** (`Hybrid ML` vs `Baseline Heuristic`), **Horizon** (`1`, `3`, or `5` GWs), **Free Transfers** (`1`–`5`), **Risk Profile**, **Chip**, or **Strategy**, and the dashboard recalculates automatically.
 
-### Weekly Refresh (New Gameweek)
-When a new gameweek finishes, keep your 10 historical seasons intact and refresh only the current season:
+1. Open **`http://127.0.0.1:5050`** in your browser.
+2. Type your **FPL Team ID** and click **Fetch Data** (or click **Build Optimal Wildcard / Fresh XI** to see the best possible team from scratch).
+3. Use the controls at the top to test different scenarios — the dashboard updates automatically:
+   - **Model**: Compare the AI predictor (**Hybrid ML**) vs. a simpler **Baseline Heuristic**.
+   - **Horizon**: Plan for just the next **1 GW**, **3 GWs**, or **5 GWs**.
+   - **Free Transfers**: Set how many free transfers you have (`1`–`5`).
+   - **Risk Profile**: Choose **Balanced**, **Safe** (popular picks), or **Differential** (low-ownership picks).
+   - **Chip**: Preview using Bench Boost, Triple Captain, Free Hit, or Wildcard.
+
+### What's Inside Each Tab
+- **KPIs & Squad Rating %**: Your expected points, how close your team is to the AI's ideal squad (**Squad Rating %**), best Captain/Vice-Captain, and remaining bank/hits.
+- **Pitch & Transfers**: Visual pitch with all 20 club kits, next 3 fixture difficulty badges, injury flags, `SELL -> BUY` transfer suggestions, custom lineup/captain overrides, and a What-If transfer simulator.
+- **Player Explorer & Value**: Charts comparing player price vs. expected points, an **Affordable only** filter, and a searchable player table.
+- **Chip Timing Planner**: Looks 6 gameweeks ahead to suggest the best week to play your remaining chips.
+
+---
+
+## Refreshing After a Gameweek Finishes
+
+When a new gameweek ends, you can refresh only the current season (much faster than re-downloading everything):
+
 ```powershell
-python -m fpl_optimizer.cli ingest --team-id YOUR_TEAM_ID
-python -m fpl_optimizer.cli ingest-history --min-minutes 1
-python -m fpl_optimizer.cli build-silver
-python -m fpl_optimizer.cli build-gold --current-only
+python -m fpl_optimizer.cli run-weekly --team-id YOUR_TEAM_ID --skip-train
 python -m fpl_optimizer.cli serve
 ```
-*(Or run `python -m fpl_optimizer.cli run-weekly --team-id YOUR_TEAM_ID --skip-train` in one command. Re-run `train` only every ~4–5 GWs or when adding new features.)*
 
-*(The web app also checks the current GW and fetches your latest live squad from the FPL API automatically if your local Silver cache is from an earlier gameweek.)*
+*(Tip: You only need to re-train the AI model without `--skip-train` every 4–5 gameweeks.)*  
+*(The web app also automatically checks the live FPL API and updates your squad if your saved data is from an older gameweek.)*
+
+---
+
+## How It Works (Behind the Scenes)
+
+The app processes data in stages (often called a **Medallion** pipeline):
+1. **Bronze (`data/bronze/`)**: Raw data downloaded straight from the FPL API, historical FPL archives (Vaastav), and bookmaker odds.
+2. **Silver (`data/silver/fpl.db`)**: Cleaned and organized into a local SQLite database (teams, players, fixtures, gameweek stats, and your squad/selling prices).
+3. **Gold (`data/gold/gold.db`)**: Player form features (rolling averages, xG/xA, opponent strength, and odds) built without peeking at future matches.
+4. **AI Points Predictor (`models/fpl_xgb_bundle.joblib`)**: Position-specific ensemble (XGBoost + HistGradientBoosting + Dixon-Coles clean-sheet math) trained to estimate expected points (`xPts`).
+5. **Squad Optimizer (`scipy.optimize.milp`)**: A mathematical solver that picks the highest-scoring legal 15-man squad (respecting budget, max 3 players per club, and formation rules).
 
 ---
 
 ## Deploying on Render
-The repository root `render.yaml` and `wsgi.py` deploy **FPL Squad Studio** on Render without committing large `data/` or `models/` binaries to Git:
-- During `buildCommand`, Render downloads `gold.db` (current season) and `fpl_xgb_bundle.joblib` from the `fpl-ml-assets` GitHub Release, then ingests live `2026-27` fixtures/player histories/odds and builds `fpl.db`.
-- Locally running `build-gold`, `train`, or `run-weekly` automatically syncs `dist/fpl-ml-assets/` when that folder exists, ready to upload to the `fpl-ml-assets` GitHub Release.
+
+The repository root `render.yaml` and `wsgi.py` deploy **FPL Squad Studio** on Render without storing large `data/` or `models/` files in Git:
+- During `buildCommand`, Render downloads `gold.db` and `fpl_xgb_bundle.joblib` from the `fpl-ml-assets` GitHub Release, then fetches live `2026-27` fixtures/histories/odds and builds `fpl.db`.
+- Locally running `build-gold`, `train`, or `run-weekly` automatically syncs `dist/fpl-ml-assets/` when that folder exists, ready to upload to the GitHub Release.
 
 ---
 
-## Additional CLI Commands
+## Advanced Commands & Tests
 
 ```powershell
-# Print transfer & Starting XI recommendations in the terminal
+# Print transfer & Starting XI recommendations directly in the terminal
 python -m fpl_optimizer.cli optimize --model ml --free-transfers 1
 
-# Run walk-forward temporal backtest on a season
+# Run walk-forward temporal backtest on a past season
 python -m fpl_optimizer.cli backtest --season 2025-26 --model ml
-
-# Simulate a full season with the MILP portfolio optimizer
 python -m fpl_optimizer.cli simulate-season --season 2025-26
 
-# Hyperparameter tuning
+# Tune AI model settings
 python -m fpl_optimizer.cli tune --season 2025-26
-```
 
-## Running Tests
-
-```powershell
+# Run automated tests
 python -m pytest tests -v
 ```

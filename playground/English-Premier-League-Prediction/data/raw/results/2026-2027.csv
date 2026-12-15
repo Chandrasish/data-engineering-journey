@@ -139,15 +139,15 @@ Date,HomeTeam,AwayTeam,FTHG,FTAG,FTR
 2026-12-06,Newcastle,Sunderland,0.0,1.0,A
 2026-12-06,Everton,Fulham,2.0,2.0,D
 2026-12-06,Tottenham,Arsenal,1.0,1.0,D
-2026-12-12,Ipswich,Newcastle,,,
-2026-12-12,Liverpool,Leeds,,,
-2026-12-12,Fulham,Brentford,,,
-2026-12-12,Man City,Chelsea,,,
-2026-12-13,Sunderland,Nott'm Forest,,,
-2026-12-13,Brighton,Everton,,,
-2026-12-13,Arsenal,Bournemouth,,,
-2026-12-13,Coventry,Aston Villa,,,
-2026-12-13,Crystal Palace,Man United,,,
+2026-12-12,Ipswich,Newcastle,0.0,3.0,A
+2026-12-12,Liverpool,Leeds,0.0,0.0,D
+2026-12-12,Fulham,Brentford,0.0,2.0,A
+2026-12-12,Man City,Chelsea,3.0,3.0,D
+2026-12-13,Sunderland,Nott'm Forest,2.0,2.0,D
+2026-12-13,Brighton,Everton,2.0,1.0,H
+2026-12-13,Arsenal,Bournemouth,4.0,1.0,H
+2026-12-13,Coventry,Aston Villa,0.0,6.0,A
+2026-12-13,Crystal Palace,Man United,2.0,1.0,H
 2026-12-14,Hull,Tottenham,,,
 2026-12-19,Brentford,Newcastle,,,
 2026-12-19,Leeds,Fulham,,,

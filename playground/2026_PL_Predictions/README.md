@@ -1,6 +1,6 @@
 # 2026–27 Premier League Match Predictor
 
-A Python machine learning CLI tool that predicts English Premier League match outcomes (Home Win, Draw, Away Win) and win probabilities using chronological Elo ratings, rolling team form, and shot-on-target statistics.
+A Python machine learning web app and predictor that forecasts English Premier League match outcomes (Home Win, Draw, Away Win) and win probabilities using chronological Elo ratings, rolling team form, and shot-on-target statistics.
 
 ---
 
@@ -13,15 +13,18 @@ A Python machine learning CLI tool that predicts English Premier League match ou
   - Venue-specific rolling form (`home_venue_form`, `away_venue_form`).
   - Rolling averages and differentials for goals scored/conceded and shots on target (`HST`/`AST`).
 - **Model Selection**: Evaluates `LogisticRegression`, `RandomForestClassifier`, and `HistGradientBoostingClassifier` on a chronological 80/20 train/test split (after a warmup period), selects the highest-accuracy model, and refits it on all available training data before predicting.
-- **Interactive CLI**: Lists all clubs from the latest season and prompts you to select Home and Away teams by number.
+- **Interactive Web Dashboard & WSGI App**:
+  - Local HTTP dashboard (`dashboard.py`) with `/`, `/api/predict`, and `/api/retrain` endpoints.
+  - Optional official club crests via `football-data.org` v4 API when `FOOTBALL_DATA_API_KEY` is set in the repository root `.env` (falls back to built-in SVG crests if unset).
+  - Production WSGI entrypoint (`wsgi.py`) for `gunicorn` (configured in [`render.yaml`](../../render.yaml)).
 
 ---
 
 ## Prerequisites
 
-- Python 3.10+
+- Python 3.10+ (Render config targets `3.13.2`)
 - Internet connection (to download CSVs from `football-data.co.uk`)
-- Packages: `numpy`, `pandas`, `requests`, `scikit-learn` (all included in the repository root [`requirements.txt`](../../requirements.txt))
+- Packages: `gunicorn`, `pandas`, `numpy`, `scikit-learn`, `requests`, `python-dotenv` (listed in [`requirements.txt`](requirements.txt) and included in [`playground/requirements.txt`](../requirements.txt))
 
 ---
 
@@ -31,18 +34,22 @@ A Python machine learning CLI tool that predicts English Premier League match ou
    ```powershell
    .\.venv\Scripts\Activate.ps1
    ```
-   *(If you haven't installed dependencies yet, run `pip install -r requirements.txt` from the repository root.)*
+   *(If you haven't installed dependencies yet, run `pip install -r playground\2026_PL_Predictions\requirements.txt` or `pip install -r playground\requirements.txt` from the repository root.)*
 
-2. **Navigate to the project folder and run the predictor**:
+2. **Optional — Enable official club crests**:
+   Add `FOOTBALL_DATA_API_KEY=<your_key>` to `.env` in the repository root. Without it, the dashboard uses fallback SVG crests.
+
+3. **Run the local dashboard**:
    ```powershell
-   cd python\2026_PL_Predictions
+   cd playground\2026_PL_Predictions
    python pl_match_predictor.py
    ```
+   The script downloads the latest match data, trains and selects the best model, starts a local server (`http://127.0.0.1:<port>/`, or `PORT` if set), and opens the dashboard in your browser.
 
-3. **Select teams when prompted**:
-   - Enter the serial number for the **Home** team.
-   - Enter a different serial number for the **Away** team.
-   - The script will train and evaluate the candidate models, then output the predicted outcome and class probabilities.
+4. **Run via Gunicorn (WSGI / Render)**:
+   ```powershell
+   gunicorn --chdir playground/2026_PL_Predictions wsgi:app --bind 0.0.0.0:8000 --workers 1 --threads 4 --timeout 120
+   ```
 
 ---
 
@@ -64,5 +71,8 @@ if predictor.get_football_data() and predictor.train_model():
 
 | File | Description |
 |---|---|
-| `pl_match_predictor.py` | `PLPredictor` class, feature engineering, model evaluation/selection, and interactive CLI |
+| `pl_match_predictor.py` | `PLPredictor` class, feature engineering, model evaluation/selection, and local dashboard launcher |
+| `dashboard.py` | HTTP dashboard UI, `/api/predict` and `/api/retrain` handlers, and optional `football-data.org` crest fetcher |
+| `wsgi.py` | WSGI entrypoint (`app`) for `gunicorn` / Render deployment |
+| `requirements.txt` | Project-specific Python dependencies |
 | `README.md` | Project documentation |

@@ -53,6 +53,8 @@ from fpl_optimizer.optimizer.milp_solver import solve_fpl_squad
 from fpl_optimizer.warehouse.build_silver import build_silver_warehouse
 from fpl_optimizer.web.app import create_app
 
+logger = logging.getLogger(__name__)
+
 
 def _configure_logging(verbose: bool) -> None:
     level = logging.DEBUG if verbose else logging.INFO

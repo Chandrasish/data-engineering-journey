@@ -1,0 +1,19 @@
+﻿# Ingestion & Data Handling
+requests
+pandas
+openpyxl
+pyarrow
+pydantic
+
+# SQL Server Connectivity
+pyodbc
+SQLAlchemy
+
+# SQL Transformation & Testing
+dbt-core
+dbt-sqlserver
+
+# Engineering Best Practices
+python-dotenv
+loguru
+pytest

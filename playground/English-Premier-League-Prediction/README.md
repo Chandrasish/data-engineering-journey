@@ -7,19 +7,24 @@ Apply machine learning to predict English Premier League match outcomes and seas
 ## Prerequisites
 
 - Python 3.10+
-- Dependencies listed in the repository root [`requirements.txt`](../../requirements.txt)
-- Optional: a `football-data.org` v4 API token set as `FOOTBALL_DATA_API_KEY` in your environment (or `.env`)
+- Dependencies listed in [`playground/requirements.txt`](../requirements.txt)
+- Optional: a `football-data.org` v4 API token set as `FOOTBALL_DATA_API_KEY` in your environment (or repository root `.env`)
 
 ---
 
 ## To Run
 
-### 1. Install Dependencies
-From the repository root (or inside this directory):
+### 1. Activate Environment & Install Dependencies
+From the repository root:
 ```powershell
-python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install -r ..\..\requirements.txt
+# If dependencies aren't installed yet:
+pip install -r playground\requirements.txt
+```
+
+Then navigate to this project folder:
+```powershell
+cd playground\English-Premier-League-Prediction
 ```
 
 ### 2. Run the ML Pipeline
@@ -64,7 +69,7 @@ Runs the 7 unit test suites in `tests/` covering data cleaning, Elo ratings, fea
 4. **`standings.py`** *(formerly `rankings.py`)* — Calculates league points and generates round-by-round standings.
 5. **`elo_ratings.py`** — Computes chronological pre-match Elo ratings (`HomeElo`, `AwayElo`, `Elo_diff`) directly from historical match results (replaces `sofifa_scraper.py`).
 6. **`train_and_predict.py`** *(formerly `predict.py`)* — Evaluates classifiers with 10-fold CV and predicts remaining season fixtures round-by-round.
-7. **`run_pipeline.py`** *(formerly `model.py`)* — Main pipeline orchestrator.
+7. **`run_pipeline.py`** *(formerly `model.py`)* — Main pipeline orchestrator (processes history/Elo from `1993` onward and trains on `2006+` matches).
 8. **`file_utils.py`** *(formerly `helpers.py`)* — File, directory, and CSV utility helpers.
 9. **`config.py`** *(formerly `constants.py`)* — Dynamic season year (`CURRENT_YEAR`) and file path configuration.
 10. **`web_dashboard.py`** *(formerly `app.py`)* — Flask web dashboard and REST API serving predictions and standings from `data/database.db`.
@@ -73,8 +78,7 @@ Runs the 7 unit test suites in `tests/` covering data cleaning, Elo ratings, fea
 
 ## Data
 
-- `data/raw/results/` — Historical and current-season match results.
-- `data/raw/OVAs/` — Legacy scraped team overall rating CSVs (superseded by `elo_ratings.py`).
+- `data/raw/results/` — Historical and current-season match results (from `1993-1994` onward).
 - `data/cleaned/standings/` — Historical league standings calculated by `standings.py`.
 - `data/cleaned/results/` — Cleaned match results.
 - `data/train_data/results/` — Feature-engineered match datasets.

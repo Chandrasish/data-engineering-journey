@@ -9,10 +9,10 @@ A machine learning pipeline and Flask web application that predicts upcoming **2
 ## Live 2026–27 Pipeline: Prerequisites & Setup
 
 1. **Python & Dependencies**:
-   Use Python 3.10+ and install dependencies from the repository root [`requirements.txt`](../../requirements.txt) (or this directory's `requirements.txt`):
+   Use Python 3.10+ and install dependencies from [`requirements.txt`](requirements.txt) (or [`playground/requirements.txt`](../requirements.txt)) from the repository root:
    ```powershell
    .\.venv\Scripts\Activate.ps1
-   pip install -r requirements.txt
+   pip install -r playground\Football_Prediction_Project\requirements.txt
    ```
 
 2. **API Key Configuration**:
@@ -27,7 +27,7 @@ A machine learning pipeline and Flask web application that predicts upcoming **2
 
 ### Step 1: Generate Predictions & Team Form Stats
 ```powershell
-cd python\Football_Prediction_Project
+cd playground\Football_Prediction_Project
 python live_2026_pipeline.py
 ```
 What this does:
