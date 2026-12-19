@@ -31,10 +31,10 @@ results_dict_saved_name = '2019_2020_2021_2022_2023_2024_additional_stats_dict.t
 
 #---------- LOADING DATA ----------
 
-with open(f'../prem_clean_fixtures_and_dataframes/{stats_dict_saved_name}', 'rb') as myFile:
+with open(f'prem_clean_fixtures_and_dataframes/{stats_dict_saved_name}', 'rb') as myFile:
     game_stats = pickle.load(myFile)
     
-fixtures_clean = pd.read_csv(f'../prem_clean_fixtures_and_dataframes/{fixtures_saved_name}')
+fixtures_clean = pd.read_csv(f'prem_clean_fixtures_and_dataframes/{fixtures_saved_name}')
 
 
 #---------- STATS DICT MANIPULATION ----------
@@ -176,7 +176,7 @@ for team in teams:
     results_dict[team] = df
 
     
-with open(f'../prem_clean_fixtures_and_dataframes/{results_dict_saved_name}', 'wb') as myFile:
+with open(f'prem_clean_fixtures_and_dataframes/{results_dict_saved_name}', 'wb') as myFile:
     pickle.dump(results_dict, myFile)
 
 

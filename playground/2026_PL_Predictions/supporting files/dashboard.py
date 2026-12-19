@@ -48,7 +48,7 @@ ORG_TO_UK_TEAM = {
 
 def fetch_official_crests(season_year=2026):
     """Fetch official club crest URLs from football-data.org v4 using .env API key."""
-    repo_root = Path(__file__).resolve().parents[2]
+    repo_root = Path(__file__).resolve().parents[3]
     load_dotenv(repo_root / ".env")
     api_key = os.getenv("FOOTBALL_DATA_API_KEY")
     if not api_key:
@@ -971,6 +971,12 @@ class DashboardState:
 
     def refresh_and_retrain(self):
         """Fetch latest match data, retrain a fresh predictor, and swap state atomically."""
+        import sys
+
+        project_dir = str(Path(__file__).resolve().parents[1])
+        if project_dir not in sys.path:
+            sys.path.insert(0, project_dir)
+
         from pl_match_predictor import PLPredictor
 
         with self._retrain_lock:

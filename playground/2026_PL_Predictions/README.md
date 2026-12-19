@@ -14,9 +14,9 @@ A Python machine learning web app and predictor that forecasts English Premier L
   - Rolling averages and differentials for goals scored/conceded and shots on target (`HST`/`AST`).
 - **Model Selection**: Evaluates `LogisticRegression`, `RandomForestClassifier`, and `HistGradientBoostingClassifier` on a chronological 80/20 train/test split (after a warmup period), selects the highest-accuracy model, and refits it on all available training data before predicting.
 - **Interactive Web Dashboard & WSGI App**:
-  - Local HTTP dashboard (`dashboard.py`) with `/`, `/api/predict`, and `/api/retrain` endpoints.
+  - Local HTTP dashboard (`supporting files/dashboard.py`) with `/`, `/api/predict`, and `/api/retrain` endpoints.
   - Optional official club crests via `football-data.org` v4 API when `FOOTBALL_DATA_API_KEY` is set in the repository root `.env` (falls back to built-in SVG crests if unset).
-  - Production WSGI entrypoint (`wsgi.py`) for `gunicorn` (configured in [`render.yaml`](../../render.yaml)).
+  - Production WSGI entrypoint (`supporting files/wsgi.py`) for `gunicorn` (configured in [`render.yaml`](../../render.yaml)).
 
 ---
 
@@ -48,7 +48,7 @@ A Python machine learning web app and predictor that forecasts English Premier L
 
 4. **Run via Gunicorn (WSGI / Render)**:
    ```powershell
-   gunicorn --chdir playground/2026_PL_Predictions wsgi:app --bind 0.0.0.0:8000 --workers 1 --threads 4 --timeout 120
+   gunicorn --chdir "playground/2026_PL_Predictions/supporting files" wsgi:app --bind 0.0.0.0:8000 --workers 1 --threads 4 --timeout 120
    ```
 
 ---
@@ -72,7 +72,7 @@ if predictor.get_football_data() and predictor.train_model():
 | File | Description |
 |---|---|
 | `pl_match_predictor.py` | `PLPredictor` class, feature engineering, model evaluation/selection, and local dashboard launcher |
-| `dashboard.py` | HTTP dashboard UI, `/api/predict` and `/api/retrain` handlers, and optional `football-data.org` crest fetcher |
-| `wsgi.py` | WSGI entrypoint (`app`) for `gunicorn` / Render deployment |
+| `supporting files/dashboard.py` | HTTP dashboard UI, `/api/predict` and `/api/retrain` handlers, and optional `football-data.org` crest fetcher |
+| `supporting files/wsgi.py` | WSGI entrypoint (`app`) for `gunicorn` / Render deployment |
 | `requirements.txt` | Project-specific Python dependencies |
 | `README.md` | Project documentation |

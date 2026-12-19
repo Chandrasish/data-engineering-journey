@@ -32,7 +32,7 @@ MAX_STAT_REQUESTS_PER_RUN = 90
 REQUEST_DELAY_SECONDS = 6.5
 
 PROJECT_DIR = Path(__file__).resolve().parent
-REPO_ROOT = PROJECT_DIR.parent.parent
+REPO_ROOT = PROJECT_DIR.parent.parent.parent
 CLEAN_DIR = PROJECT_DIR / 'prem_clean_fixtures_and_dataframes'
 STATS_DIR = PROJECT_DIR / 'prem_game_stats_json_files'
 
@@ -42,9 +42,10 @@ load_dotenv(REPO_ROOT / '.env')
 api_key = os.getenv('API_FOOTBALL_KEY')
 
 if not api_key:
-    api_key_file = PROJECT_DIR / 'api_key.txt'
-    if api_key_file.exists():
-        api_key = api_key_file.read_text(encoding='utf-8').strip()
+    for candidate in (PROJECT_DIR / 'api_key.txt', PROJECT_DIR.parent / 'api_key.txt'):
+        if candidate.exists():
+            api_key = candidate.read_text(encoding='utf-8').strip()
+            break
 
 if not api_key:
     raise RuntimeError(

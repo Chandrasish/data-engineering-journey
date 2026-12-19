@@ -63,16 +63,19 @@ Runs the 7 unit test suites in `tests/` covering data cleaning, Elo ratings, fea
 
 ## Scripts
 
-1. **`data_cleaning.py`** *(formerly `clean_data.py`)* — Cleans raw CSVs, computes head-to-head stats, and persists data to SQLite.
-2. **`feature_engineering.py`** *(formerly `current_status.py`)* — Builds rolling features (standings, goal difference, win/loss streaks, last 5 matches).
-3. **`fetch_matches.py`** *(formerly `match_history.py`)* — Downloads historical CSVs from `football-data.co.uk` (from `1993` onward) and current fixtures from `football-data.org` v4.
-4. **`standings.py`** *(formerly `rankings.py`)* — Calculates league points and generates round-by-round standings.
-5. **`elo_ratings.py`** — Computes chronological pre-match Elo ratings (`HomeElo`, `AwayElo`, `Elo_diff`) directly from historical match results (replaces `sofifa_scraper.py`).
-6. **`train_and_predict.py`** *(formerly `predict.py`)* — Evaluates classifiers with 10-fold CV and predicts remaining season fixtures round-by-round.
-7. **`run_pipeline.py`** *(formerly `model.py`)* — Main pipeline orchestrator (processes history/Elo from `1993` onward and trains on `2006+` matches).
-8. **`file_utils.py`** *(formerly `helpers.py`)* — File, directory, and CSV utility helpers.
-9. **`config.py`** *(formerly `constants.py`)* — Dynamic season year (`CURRENT_YEAR`) and file path configuration.
-10. **`web_dashboard.py`** *(formerly `app.py`)* — Flask web dashboard and REST API serving predictions and standings from `data/database.db`.
+### Entrypoints (Project Root)
+- **`run_pipeline.py`** *(formerly `model.py`)* — Main pipeline orchestrator (processes history/Elo from `1993` onward and trains on `2006+` matches).
+- **`web_dashboard.py`** *(formerly `app.py`)* — Flask web dashboard and REST API serving predictions and standings from `data/database.db`.
+
+### Supporting Modules (`supporting files/`)
+1. **`supporting files/data_cleaning.py`** *(formerly `clean_data.py`)* — Cleans raw CSVs, computes head-to-head stats, and persists data to SQLite.
+2. **`supporting files/feature_engineering.py`** *(formerly `current_status.py`)* — Builds rolling features (standings, goal difference, win/loss streaks, last 5 matches).
+3. **`supporting files/fetch_matches.py`** *(formerly `match_history.py`)* — Downloads historical CSVs from `football-data.co.uk` (from `1993` onward) and current fixtures from `football-data.org` v4.
+4. **`supporting files/standings.py`** *(formerly `rankings.py`)* — Calculates league points and generates round-by-round standings.
+5. **`supporting files/elo_ratings.py`** — Computes chronological pre-match Elo ratings (`HomeElo`, `AwayElo`, `Elo_diff`) directly from historical match results (replaces `sofifa_scraper.py`).
+6. **`supporting files/train_and_predict.py`** *(formerly `predict.py`)* — Evaluates classifiers with 10-fold CV and predicts remaining season fixtures round-by-round.
+7. **`supporting files/file_utils.py`** *(formerly `helpers.py`)* — File, directory, and CSV utility helpers.
+8. **`supporting files/config.py`** *(formerly `constants.py`)* — Dynamic season year (`CURRENT_YEAR`) and file path configuration.
 
 ---
 

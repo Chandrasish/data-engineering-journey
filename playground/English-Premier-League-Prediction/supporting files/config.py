@@ -8,7 +8,7 @@ def get_current_season():
     return now.year if now > new_season_start else now.year - 1
 
 # Constants
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CURRENT_YEAR = get_current_season()
 CURRENT_FILE = '{}-{}.csv'.format(CURRENT_YEAR, CURRENT_YEAR + 1)
 

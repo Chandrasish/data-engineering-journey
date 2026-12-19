@@ -16,11 +16,17 @@ import webbrowser
 
 from flask import Flask, jsonify, render_template
 
-app = Flask(__name__, static_url_path='/static')
-
 BASE_DIR = Path(__file__).resolve().parent
-PROJECT_DIR = BASE_DIR.parent
+PROJECT_DIR = BASE_DIR
+SUPPORTING_DIR = PROJECT_DIR / 'supporting files'
 IST = ZoneInfo('Asia/Kolkata')
+
+app = Flask(
+    __name__,
+    static_folder=str(SUPPORTING_DIR / 'static'),
+    template_folder=str(SUPPORTING_DIR / 'templates'),
+    static_url_path='/static',
+)
 
 MAX_DISPLAY_GAMES = 50
 MAX_ADDITIONAL_DISPLAY_GAMES = 5
@@ -36,9 +42,9 @@ _cache = {'date': None, 'pl_pred': None, 'gameweeks': None}
 def load_data():
     """Load pickled predictions and team form stats into memory and reset the day cache."""
     global _RAW_PREDICTIONS, additional_stats_dict, iterator2
-    with open(PROJECT_DIR / 'predictions' / 'pl_predictions.csv', 'rb') as f:
+    with open(SUPPORTING_DIR / 'predictions' / 'pl_predictions.csv', 'rb') as f:
         raw_pred = pickle.load(f)
-    with open(PROJECT_DIR / 'prem_clean_fixtures_and_dataframes' / '2019_2020_2021_2022_2023_2024_additional_stats_dict.txt', 'rb') as f:
+    with open(SUPPORTING_DIR / 'prem_clean_fixtures_and_dataframes' / '2019_2020_2021_2022_2023_2024_additional_stats_dict.txt', 'rb') as f:
         stats_dict = pickle.load(f)
 
     min_len = min((len(df) for df in stats_dict.values()), default=0)

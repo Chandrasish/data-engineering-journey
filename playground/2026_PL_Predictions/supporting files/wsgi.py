@@ -2,6 +2,14 @@
 
 from http import HTTPStatus
 import json
+from pathlib import Path
+import sys
+
+_SUPPORTING_DIR = Path(__file__).resolve().parent
+_PROJECT_DIR = _SUPPORTING_DIR.parent
+for _path in (str(_SUPPORTING_DIR), str(_PROJECT_DIR)):
+    if _path not in sys.path:
+        sys.path.insert(0, _path)
 
 from dashboard import DashboardState, MAX_REQUEST_BYTES
 from pl_match_predictor import PLPredictor

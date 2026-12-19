@@ -253,10 +253,11 @@ def main():
     pred_df = pd.DataFrame(upcoming_rows).sort_values(['Matchday', 'Game Date']).reset_index(drop=True)
     print(f'Generated predictions for {len(pred_df)} upcoming 2026-27 fixtures.')
 
-    with open(PROJECT_DIR / 'predictions' / 'pl_predictions.csv', 'wb') as f:
+    supporting_dir = PROJECT_DIR / 'supporting files'
+    with open(supporting_dir / 'predictions' / 'pl_predictions.csv', 'wb') as f:
         pickle.dump(pred_df, f)
 
-    stats_path = PROJECT_DIR / 'prem_clean_fixtures_and_dataframes' / '2019_2020_2021_2022_2023_2024_additional_stats_dict.txt'
+    stats_path = supporting_dir / 'prem_clean_fixtures_and_dataframes' / '2019_2020_2021_2022_2023_2024_additional_stats_dict.txt'
     with open(stats_path, 'wb') as f:
         pickle.dump(additional_stats_dict, f)
 

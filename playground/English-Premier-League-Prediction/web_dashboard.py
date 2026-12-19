@@ -1,3 +1,10 @@
+import os
+import sys
+
+_SUPPORTING_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'supporting files')
+if _SUPPORTING_DIR not in sys.path:
+    sys.path.insert(0, _SUPPORTING_DIR)
+
 from run_pipeline import magic
 from flask import Flask, request, Response
 import sqlite3

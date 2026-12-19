@@ -398,6 +398,13 @@ class PLPredictor:
 
 
 def main():
+    from pathlib import Path
+    import sys
+
+    supporting_dir = str(Path(__file__).resolve().parent / "supporting files")
+    if supporting_dir not in sys.path:
+        sys.path.insert(0, supporting_dir)
+
     from dashboard import launch_dashboard
 
     predictor = PLPredictor()

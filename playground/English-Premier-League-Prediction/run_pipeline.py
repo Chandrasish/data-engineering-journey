@@ -1,3 +1,10 @@
+import os
+import sys
+
+_SUPPORTING_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'supporting files')
+if _SUPPORTING_DIR not in sys.path:
+    sys.path.insert(0, _SUPPORTING_DIR)
+
 from elo_ratings import add_elo_ratings_all
 from config import (
     CURRENT_YEAR,
