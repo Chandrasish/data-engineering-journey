@@ -5,12 +5,14 @@ from io import BytesIO
 import numpy as np
 import pandas as pd
 import requests
+from requests.adapters import HTTPAdapter
 from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score
 from sklearn.model_selection import train_test_split
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
+from urllib3.util.retry import Retry
 
 
 class PLPredictor:
@@ -72,14 +74,24 @@ class PLPredictor:
             '2026-27': 'https://www.football-data.co.uk/mmz4281/2627/E0.csv',
         }
 
+        retry = Retry(
+            total=3,
+            read=3,
+            connect=3,
+            backoff_factor=1.0,
+            status_forcelist=[429, 500, 502, 503, 504],
+        )
+
         def fetch_season(season, url):
             try:
-                response = requests.get(
-                    url,
-                    headers={'User-Agent': 'PLPredictor/1.0'},
-                    timeout=10,
-                )
-                response.raise_for_status()
+                with requests.Session() as session:
+                    session.mount("https://", HTTPAdapter(max_retries=retry))
+                    response = session.get(
+                        url,
+                        headers={'User-Agent': 'PLPredictor/1.0'},
+                        timeout=(10, 25),
+                    )
+                    response.raise_for_status()
                 season_data = pd.read_csv(BytesIO(response.content), encoding_errors='replace')
                 return self.clean_season_data(season_data, season)
             except (requests.RequestException, pd.errors.ParserError, UnicodeDecodeError) as e:
@@ -87,7 +99,7 @@ class PLPredictor:
                 return pd.DataFrame()
 
         all_matches = []
-        with ThreadPoolExecutor(max_workers=5) as executor:
+        with ThreadPoolExecutor(max_workers=3) as executor:
             futures = {
                 executor.submit(fetch_season, season, url): season
                 for season, url in season_urls.items()

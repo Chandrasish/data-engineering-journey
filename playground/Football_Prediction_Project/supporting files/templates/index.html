@@ -16,7 +16,12 @@
 	<div class="container">
 		<header class="site-header">
 			<div class="header-top">
-				<span class="season-badge">Premier League 2026/27</span>
+				<div class="header-badges">
+					<span class="season-badge">Premier League 2026/27</span>
+					{% if last_updated %}
+					<span class="updated-badge" id="lastUpdatedBadge" data-utc="{{ last_updated_utc }}">Data fetched: {{ last_updated }}</span>
+					{% endif %}
+				</div>
 				<div class="media_links">
 					<a class="social-btn" href="https://www.linkedin.com/in/chandrasish-chakraborty/" target="_blank" rel="noopener noreferrer" title="LinkedIn">
 						<img class="linkedin" src="/static/images/Linkedin_logo_b.png" alt="LinkedIn">
@@ -71,8 +76,8 @@
 					{% for n in gw.indices %}
 			<article class="game" data-teams="{{ (pl_pred['Home Team'][n] ~ ' ' ~ pl_pred['Away Team'][n])|lower }}">
 				<div class="match-meta">
-					<span class="meta-pill">
-						{{ pl_pred['Game Date'][n] }}{% if 'Kickoff IST' in pl_pred.columns and pl_pred['Kickoff IST'][n] %} at {{ pl_pred['Kickoff IST'][n] }}{% endif %}
+					<span class="meta-pill local-time" {% if 'UTC Date' in pl_pred.columns and pl_pred['UTC Date'][n] %}data-utc="{{ pl_pred['UTC Date'][n] }}"{% endif %}>
+						{{ pl_pred['Game Date'][n] }}{% if 'Kickoff UTC' in pl_pred.columns and pl_pred['Kickoff UTC'][n] %} at {{ pl_pred['Kickoff UTC'][n] }}{% elif 'Kickoff IST' in pl_pred.columns and pl_pred['Kickoff IST'][n] %} at {{ pl_pred['Kickoff IST'][n] }}{% endif %}
 					</span>
 					<span class="meta-venue">{{ pl_pred['Venue'][n] }}</span>
 				</div>

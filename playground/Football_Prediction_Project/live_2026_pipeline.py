@@ -13,9 +13,8 @@ import os
 import pickle
 import time
 from collections import defaultdict, deque
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
-from zoneinfo import ZoneInfo
 
 import numpy as np
 import pandas as pd
@@ -230,8 +229,8 @@ def main():
         away_win, draw, home_win = round_probabilities(model.predict_proba(feat_row)[0])
 
         utc_str = m['utcDate']
-        ist_dt = datetime.fromisoformat(utc_str.replace('Z', '+00:00')).astimezone(ZoneInfo('Asia/Kolkata'))
-        kickoff_ist = 'Time TBD' if utc_str.endswith('T00:00:00Z') else ist_dt.strftime('%I:%M %p IST')
+        utc_dt = datetime.fromisoformat(utc_str.replace('Z', '+00:00')).astimezone(timezone.utc)
+        kickoff_utc = 'Time TBD' if utc_str.endswith('T00:00:00Z') else utc_dt.strftime('%I:%M %p UTC')
 
         upcoming_rows.append({
             'Matchday': m.get('matchday'),
@@ -240,8 +239,9 @@ def main():
             'Home Win': home_win,
             'Draw': draw,
             'Away Win': away_win,
-            'Game Date': ist_dt.strftime('%Y-%m-%d'),
-            'Kickoff IST': kickoff_ist,
+            'Game Date': utc_dt.strftime('%Y-%m-%d'),
+            'UTC Date': utc_str,
+            'Kickoff UTC': kickoff_utc,
             'Venue': m.get('venue') or 'Premier League',
             'Home Team Logo': home_info.get('crest', ''),
             'Away Team Logo': away_info.get('crest', ''),
@@ -260,6 +260,9 @@ def main():
     stats_path = supporting_dir / 'prem_clean_fixtures_and_dataframes' / '2019_2020_2021_2022_2023_2024_additional_stats_dict.txt'
     with open(stats_path, 'wb') as f:
         pickle.dump(additional_stats_dict, f)
+
+    fetched_at = datetime.now(timezone.utc).isoformat()
+    (supporting_dir / 'predictions' / 'last_updated.txt').write_text(fetched_at, encoding='utf-8')
 
     print('Saved predictions and team form stats for web_server/server.py.')
     print(f'Script runtime: {(time.time() - start) / 60:.2f} minutes')
